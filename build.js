@@ -1,4 +1,6 @@
-// Сборка сайта: склеивает src/ и data/calendar-data.json в один файл index.html.
+// Сборка сайта: склеивает src/ и data/calendar-data.json в две самодостаточные страницы:
+//   src/page.html      -> index.html (ученическая)
+//   src/full-page.html -> full.html  (полная, для преподавателя)
 // Запуск: node build.js   (нужен Node.js 16+, больше ничего ставить не надо)
 const fs = require('fs');
 const path = require('path');
@@ -14,27 +16,28 @@ try { JSON.parse(dataText); } catch (e) {
   process.exit(1);
 }
 
-const page = read('page.html')
-  .replace('/*__UICSS__*/', () => read('ui.css'))
-  .replace('/*__CORE__*/', () => read('core.js'))
-  .replace('/*__UIJS__*/', () => read('ui.js'))
-  .replace('__DATA__', () => dataText.replace(/</g, '\\u003c'));
-
-// Всё до <main> (title, meta, шрифты, стили) уходит в <head>, остальное в <body>.
-const cut = page.indexOf('<main');
-const headPart = page.slice(0, cut).trim();
-const body = page.slice(cut);
-
-// Заголовок страницы и описание берём из page.html для превью ссылки в мессенджерах.
-const title = (headPart.match(/<title>([^<]*)<\/title>/) || [])[1] || 'Олимпиады по физике';
-const desc = (headPart.match(/<meta name="description" content="([^"]*)"/) || [])[1] || '';
-
 const favicon = "data:image/svg+xml," + encodeURIComponent(
   '<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 32 32"><rect width="32" height="32" rx="8" fill="#2342C2"/>' +
   '<path d="M16 6c-4 0-7.2 3.2-7.2 7.1 0 5.2 7.2 12.9 7.2 12.9s7.2-7.7 7.2-12.9C23.2 9.2 20 6 16 6z" fill="none" stroke="#fff" stroke-width="2.2"/>' +
   '<circle cx="16" cy="13.2" r="2.6" fill="#fff"/></svg>');
 
-const html = `<!doctype html>
+function build(template, out) {
+  const page = read(template)
+    .replace('/*__UICSS__*/', () => read('ui.css'))
+    .replace('/*__CORE__*/', () => read('core.js'))
+    .replace('/*__UIJS__*/', () => read('ui.js'))
+    .replace('__DATA__', () => dataText.replace(/</g, '\\u003c'));
+
+  // Всё до <main> (title, meta, шрифты, стили) уходит в <head>, остальное в <body>.
+  const cut = page.indexOf('<main');
+  const headPart = page.slice(0, cut).trim();
+  const body = page.slice(cut);
+
+  // Заголовок страницы и описание берём из шаблона для превью ссылки в мессенджерах.
+  const title = (headPart.match(/<title>([^<]*)<\/title>/) || [])[1] || 'Олимпиады по физике';
+  const desc = (headPart.match(/<meta name="description" content="([^"]*)"/) || [])[1] || '';
+
+  const html = `<!doctype html>
 <html lang="ru">
 <head>
 <meta charset="utf-8">
@@ -53,5 +56,9 @@ ${body}
 </html>
 `;
 
-fs.writeFileSync(path.join(dir, 'index.html'), html);
-console.log('Готово: index.html (' + Math.round(html.length / 1024) + ' КБ)');
+  fs.writeFileSync(path.join(dir, out), html);
+  console.log('Готово: ' + out + ' (' + Math.round(html.length / 1024) + ' КБ)');
+}
+
+build('page.html', 'index.html');
+build('full-page.html', 'full.html');
