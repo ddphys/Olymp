@@ -265,6 +265,19 @@ h1{font-family:var(--display);font-weight:600;font-size:clamp(24px,6.6vw,32px);l
 .trips .muted{color:var(--muted)}
 .near .flist{border-radius:12px}
 .fl .d .nd{font-size:11px;color:var(--muted);text-align:center;line-height:1.2}
+/* Можно пропустить: финала у нас, скорее всего, не будет */
+.skipbox{display:grid;gap:8px;margin-top:4px}
+.skip-h{font-size:13.5px;color:var(--muted);line-height:1.45}
+.skip-h b{color:var(--ink);font-weight:600}
+.card.skip{background:transparent;border-style:dashed;border-color:var(--line-2);padding-block:11px}
+.card.skip .olymp,.card.skip .verb,.card.skip .due-date{color:var(--muted)}
+.card.skip .verb{font-size:15px;font-weight:600}
+.card.skip .num{background:var(--sunk);color:var(--muted)}
+.card.skip .due-date{font-size:16px}
+.card.skip .why{font-size:13.5px;color:var(--muted);line-height:1.45}
+.btn.ghost{background:transparent;color:var(--muted);border:1px solid var(--line-2);min-height:44px}
+.gr.skip .gl b{color:var(--muted)}
+.gr.skip .gb,.gr.skip .gcap{opacity:.4}
 .foot{font-size:12.5px;color:var(--muted);border-top:1px solid var(--line);padding-top:14px;display:grid;gap:3px}
 @media (prefers-reduced-motion:reduce){*{transition:none!important;animation:none!important}}
 </style>
@@ -673,10 +686,20 @@ h1{font-family:var(--display);font-weight:600;font-size:clamp(24px,6.6vw,32px);l
         {
           "title": "ОФ ПРОШЛ: площадки 2018/19",
           "url": "https://olymp.msu.ru/rus/event/5250/page/1335"
+        },
+        {
+          "title": "ОФ ПРОШЛ: площадки физики 2022/23 (МГУ и Астана)",
+          "url": "https://olymp.msu.ru/rus/event/7726/page/3502"
+        },
+        {
+          "title": "ОФ ПРОШЛ: физика 2023/24, МГУ",
+          "url": "https://olymp.msu.ru/rus/event/8526/"
         }
       ],
       "primary": "https://olymp.msu.ru/rus/event/11026/",
-      "extraLinks": []
+      "extraLinks": [],
+      "localOdds": "unlikely",
+      "localOddsNote": "Екатеринбурга и Тюмени не было среди площадок финала по физике ни в одном найденном сезоне (2018/19, 2022/23-2025/26)."
     },
     {
       "id": 4,
@@ -1045,11 +1068,17 @@ h1{font-family:var(--display);font-weight:600;font-size:clamp(24px,6.6vw,32px);l
         {
           "title": "UCH ОБЩ: список финала",
           "url": "https://omsk.ucheba.ru/for-abiturients/olympiads/60"
+        },
+        {
+          "title": "ОФ: площадки олимпиады (Екатеринбурга и Тюмени нет)",
+          "url": "https://sesc.nsu.ru/olymp-vsesib/location/"
         }
       ],
       "primary": "https://olimpiada.ru/activity/319",
       "extraLinks": [],
-      "track": "reserve"
+      "track": "reserve",
+      "localOdds": "unlikely",
+      "localOddsNote": "Финал по физике в Екатеринбурге или Тюмени не подтверждён ни за один найденный сезон. На сайте олимпиады этих городов нет даже среди площадок отбора."
     },
     {
       "id": 9,
@@ -1484,12 +1513,12 @@ h1{font-family:var(--display);font-weight:600;font-size:clamp(24px,6.6vw,32px);l
           "url": "https://olymp.spbu.ru/",
           "mode": "register",
           "due": "2026-12-01",
-          "time": null,
+          "time": "16:00",
           "openFrom": null,
           "text": "Физика, 8-11 кл. Зарегистрироваться в ЛК и написать отбор до 1 декабря.",
           "cta": "Личный кабинет",
           "source": "https://sch-olymp.spbu.ru/",
-          "note": "Время закрытия не указано: сделать 30.11. Резерв: местный финал не подтверждён.",
+          "note": "Регистрация до 16:00 1 декабря (часовой пояс на сайте не указан, ориентир 16:00 по-нашему). Финал у нас, скорее всего, не будет.",
           "uncertain": false,
           "cities": null,
           "rank": 2
@@ -1527,10 +1556,20 @@ h1{font-family:var(--display);font-weight:600;font-size:clamp(24px,6.6vw,32px);l
         {
           "title": "Ботай: площадки прошлого сезона",
           "url": "https://botay.pro/bvi/#olimpiady"
+        },
+        {
+          "title": "ОФ ПРОШЛ: регламент 2022/23, финал заочно с дистанционными технологиями",
+          "url": "https://olympiada.spbu.ru/images/docs/reglament_2022.pdf"
+        },
+        {
+          "title": "ОФ: график 2026/27, регистрация до 16:00 1 декабря",
+          "url": "https://olympiada.spbu.ru/"
         }
       ],
       "primary": "https://sch-olymp.spbu.ru/",
-      "extraLinks": []
+      "extraLinks": [],
+      "localOdds": "unlikely",
+      "localOddsNote": "Последний раз финал был в Екатеринбурге в 2019/20. Потом финал шёл дистанционно, в 2025/26 только в Санкт-Петербурге и Москве."
     },
     {
       "id": 15,
@@ -1843,10 +1882,20 @@ h1{font-family:var(--display);font-weight:600;font-size:clamp(24px,6.6vw,32px);l
         {
           "title": "ОФ ПРОШЛ: 2019/20, СОШ № 64 Екатеринбург",
           "url": "https://www.energy-hope.ru/arch_xix/grafik.html"
+        },
+        {
+          "title": "ОФ ПРОШЛ: 2020/21, финал дистанционно с ВКС",
+          "url": "https://www.energy-hope.ru/arch_xx/grafik.html"
+        },
+        {
+          "title": "ОФ ПРОШЛ: 2021/22, финал с дистанционным контролем",
+          "url": "https://www.energy-hope.ru/arch_xxi/grafik.html"
         }
       ],
       "primary": "https://www.energy-hope.ru/actual/grafik.html",
-      "extraLinks": []
+      "extraLinks": [],
+      "localOdds": "unlikely",
+      "localOddsNote": "Последний раз финал был в Екатеринбурге в 2019/20. В 2020/21-2021/22 финал дистанционный, в 2023/24-2025/26 Екатеринбурга среди площадок нет."
     },
     {
       "id": 19,
@@ -1950,18 +1999,18 @@ h1{font-family:var(--display);font-weight:600;font-size:clamp(24px,6.6vw,32px);l
       "level": 3,
       "venues": {
         "ekb": {
-          "state": "reserve",
-          "name": "Екатеринбург",
-          "detail": "ОФ (ТГУ, места ОРМО 2026/27, общие для отбора и финала): Екатеринбурга и Тюмени нет. Город есть только у Учёбы.ру и Ботая. Утверждённый план-график финала к 12.02.2027."
+          "state": "previous",
+          "name": "ФТИ УрФУ, ул. Мира, 21",
+          "detail": "Финал ОРМО по физике на площадке ФТИ УрФУ: 2019/20 (07.03.2020), 2021/22 (20.03.2022), 2022/23 (18.03.2023), 2023/24 (02.03.2024), 2024/25 (01.03.2025), 2025/26 (14.02.2026). План-график финала 2026/27 ТГУ утвердит к 12.02.2027."
         }
       },
-      "category": "reserve",
+      "category": "previous",
       "qual": "1 октября – 10 января - онлайн; очные отборы по отдельным школам. Для нашего плана - дистанционный.",
       "final": "26-28.02.2027 (ОФ, общий период); физика 27.02 только по UCH",
       "finalDate": "2027-02-27",
       "finalQuality": "ОФ период / UCH день",
-      "evidence": "Официальная страница мест ОРМО 2026/27 (ТГУ, АлтГУ, ТУСУР) перечисляет Сибирь, ХМАО, Казахстан и др.; Екатеринбурга и Тюмени нет. Учёба.ру и Ботай называют Екатеринбург: это вторичные источники.",
-      "notes": "Слабый резерв: официальный список против агрегаторов. Онлайн-отбор до 10.01 стоит делать, только если остаётся время после основных олимпиад. Список финальных мест проверить к 12.02.",
+      "evidence": "ФТИ УрФУ по соглашению с ТГУ проводит заключительный этап ОРМО по физике в Екатеринбурге каждый найденный сезон с 2019/20 (страницы ОРМО-2022...ОРМО 2026 на fizteh.urfu.ru). Страница ТГУ «Региональные площадки» 2026/27 пока перечисляет площадки отборочного этапа; список мест финала утвердят к 12.02.2027.",
+      "notes": "Финал очно 26-28.02.2027, физика в Томске 27.02 в 15:00; на региональных площадках по тому же расписанию, время местное. Регистрация на финал не требуется. Площадку в Екатеринбурге подтвердить к 12.02.2027 (сайт ФТИ УрФУ, fizteh.olymp@urfu.ru).",
       "events": [
         {
           "s": "2026-10-01",
@@ -1999,7 +2048,7 @@ h1{font-family:var(--display);font-weight:600;font-size:clamp(24px,6.6vw,32px);l
           "text": "Выбрать физику и 9 класс. Онлайн-отбор уже идёт.",
           "cta": "Регистрация",
           "source": "https://info.abiturient.tsu.ru/ru/node/16411",
-          "note": "Слабый резерв: в официальном списке мест 2026/27 Екатеринбурга нет. Время закрытия 10.01 не найдено.",
+          "note": "Финал прошлых лет по физике был в Екатеринбурге (ФТИ УрФУ). Время закрытия 10.01 не найдено.",
           "uncertain": false,
           "cities": null,
           "rank": 9
@@ -2015,13 +2064,37 @@ h1{font-family:var(--display);font-weight:600;font-size:clamp(24px,6.6vw,32px);l
           "url": "https://info.abiturient.tsu.ru/content/place-ORMO"
         },
         {
+          "title": "ОФ ПРОШЛ: ОРМО 2025/26, финал в ФТИ УрФУ",
+          "url": "https://fizteh.urfu.ru/ru/prospective/olympiads/ormo-2026/"
+        },
+        {
+          "title": "ОФ ПРОШЛ: ОРМО 2024/25, финал в Екатеринбурге",
+          "url": "https://fizteh.urfu.ru/ru/prospective/olympiads/ormo-2025/"
+        },
+        {
+          "title": "ОФ ПРОШЛ: ОРМО 2023/24",
+          "url": "https://fizteh.urfu.ru/ru/prospective/olympiads/ormo-2024/"
+        },
+        {
+          "title": "ОФ ПРОШЛ: ОРМО 2022/23",
+          "url": "https://fizteh.urfu.ru/ormo-2023/"
+        },
+        {
+          "title": "ОФ ПРОШЛ: ОРМО 2021/22",
+          "url": "https://fizteh.urfu.ru/ormo-2022/"
+        },
+        {
+          "title": "ОФ ПРОШЛ: ОРМО 2019/20",
+          "url": "https://fizteh.urfu.ru/ru/prospective/olympiads/arkhiv/ormo/"
+        },
+        {
           "title": "UCH ОБЩ: Екатеринбург в финале",
           "url": "https://orenburg.ucheba.ru/for-abiturients/olympiads/130"
         }
       ],
       "primary": "https://info.abiturient.tsu.ru/ru/content/ormo",
       "extraLinks": [],
-      "track": "reserve"
+      "track": "main"
     },
     {
       "id": 22,
@@ -2232,7 +2305,7 @@ h1{font-family:var(--display);font-weight:600;font-size:clamp(24px,6.6vw,32px);l
     }
   ],
   "auditedAt": "2026-11-29",
-  "auditNote": "Независимый аудит 29.11.2026. Перечень: приказ Минобрнауки № 521 от 31.08.2026 (рег. Минюст 30.09.2026 № 88530, в силе с 11.10.2026), 23 профиля «физика»: 7 I, 7 II, 9 III. Порядок проведения олимпиад (приказ № 16 от 16.01.2026, в силе с 07.03.2026): заключительный этап только очно. Сайты МИФИ, МФТИ, УрФУ, ТИУ, МГТУ при проверке 29.11 не открылись: их данные взяты из среза 28.11 и помечены.",
+  "auditNote": "Независимый аудит 29.11.2026. Перечень: приказ Минобрнауки № 521 от 31.08.2026 (рег. Минюст 30.09.2026 № 88530, в силе с 11.10.2026), 23 профиля «физика»: 7 I, 7 II, 9 III. Порядок проведения олимпиад (приказ № 16 от 16.01.2026, в силе с 07.03.2026): заключительный этап только очно. Сайты МИФИ, МФТИ, УрФУ, ТИУ, МГТУ при проверке 29.11 не открылись: их данные взяты из среза 28.11 и помечены. 30.11.2026: проверена история площадок за 6 сезонов у резерва и наблюдения; ОРМО переведена в основные (финал в ФТИ УрФУ каждый сезон).",
   "borderline": [
     {
       "short": "Звезда",
@@ -2351,12 +2424,12 @@ h1{font-family:var(--display);font-weight:600;font-size:clamp(24px,6.6vw,32px);l
      calStart: начало события в календаре; calFromEvent: в календарь ставится сам тур. */
   var COPY = {
     'sibir': { verb: 'Зарегистрироваться', line: 'Время закрытия не указано: успеть 30 ноября. Сам отбор 6 декабря, онлайн, 120 минут.' },
-    'spbu': { verb: 'Написать отбор', line: 'Сначала регистрация в личном кабинете. Время закрытия не указано: успеть 30 ноября.' },
+    'spbu': { verb: 'Написать отбор', line: 'Сначала регистрация в личном кабинете, она закрывается в 16:00.' },
     'lomonosov': { verb: 'Написать отбор', line: 'Заявка и работа до 12:00 по Москве, у нас это 14:00. Категория 7–9 класс.' },
     'step': { verb: 'Выбрать волну', line: 'Выбрать II волну до её начала 5 декабря. Решать 235 минут в любой из дней 5–7 декабря.' },
     'bibn': { verb: 'Записаться на отбор', line: 'Очно на физтехе УрФУ, 5 или 6 декабря: день для 9 класса уточнить. Записываться только в Екатеринбурге, финал будет там же, где отбор.', contact: 'fizteh.olymp@urfu.ru', calFromEvent: true },
     'rosatom': { verb: 'Написать тур', line: 'Дистанционный тур: 3 часа, одна попытка. Время закрытия не найдено, не тянуть до последнего дня.' },
-    'ormo': { verb: 'Написать отбор', line: 'Физика, 9 класс. Делать, если остаётся время после остальных.' },
+    'ormo': { verb: 'Написать отбор', line: 'Физика, 9 класс. Финал прошлых лет был в Екатеринбурге, в ФТИ УрФУ.' },
     'bel': { verb: 'Написать отбор', line: '150 минут, одна попытка без паузы. В последний день начать не позже 12:30.', calStart: '12:30' },
     'gaz': { verb: 'Написать отбор', line: 'Создать личный кабинет, профиль «Физика», 9 класс.' },
     'engineer': { verb: 'Проверить сроки', line: 'Дистанционный тур будет, но даты пока не опубликованы. Смотреть в личном кабинете МИФИ.' },
@@ -2875,6 +2948,13 @@ h1{font-family:var(--display);font-weight:600;font-size:clamp(24px,6.6vw,32px);l
     if (done) {
       return '<li class="' + cls + '"><div class="cbody">' + top + '<h3 class="verb">' + esc(verb) + '</h3><div class="acts"><button type="button" class="done-btn" data-done="' + esc(x.key) + '" aria-pressed="true">' + U.ICON.check + 'Готово</button></div></div></li>';
     }
+    if (isSkip(x)) {
+      return '<li class="card skip"><div class="cbody">' + top + '<h3 class="verb">' + esc(verb) + '</h3>' +
+        (due ? '<div class="due"><span class="due-date">' + esc(due) + '</span><span class="left">' + esc(left) + '</span></div>' : '') +
+        '<p class="why">' + esc(o.localOddsNote || '') + '</p>' +
+        '<div class="acts">' + U.extLink(url, cta, 'btn ghost') + '<button type="button" class="done-btn" data-done="' + esc(x.key) + '" aria-pressed="false" aria-label="Отметить: готово">' + U.ICON.check + '</button></div>' +
+        '</div></li>';
+    }
     var flag = x.it && x.it.a.mode === 'finalReg' ? ' <span class="chk">если отбор пройден</span>' : '';
     return '<li class="' + cls + '"><div class="cbody">' + top +
       '<h3 class="verb">' + esc(verb) + flag + '</h3>' +
@@ -2888,6 +2968,18 @@ h1{font-family:var(--display);font-weight:600;font-size:clamp(24px,6.6vw,32px);l
   function list(arr, c, emptyText) {
     return arr.length ? arr.map(function (x, i) { return card(x, i + 1, c); }).join('') : '<li class="empty">' + esc(emptyText) + '</li>';
   }
+  /* Финала в Екатеринбурге и Тюмени, скорее всего, не будет: по истории площадок за последние сезоны (localOdds в данных). */
+  function isSkip(x) { return x.o.localOdds === 'unlikely'; }
+  function keep(arr) { return arr.filter(function (x) { return !isSkip(x); }); }
+  function skips(arr) { return arr.filter(isSkip); }
+  function mainRows(rowsList) { return rowsList.filter(function (ctx) { return ctx.o.localOdds !== 'unlikely'; }); }
+  /* Обычные карточки, под ними серый блок «Можно пропустить». */
+  function cardsWithSkip(arr, c, emptyText) {
+    var m = keep(arr), s = skips(arr);
+    return '<ol class="cards">' + (m.length || emptyText ? list(m, c, emptyText) : '') + '</ol>' +
+      (s.length ? '<div class="skipbox"><p class="skip-h"><b>Можно пропустить.</b> Финала в Екатеринбурге и Тюмени, скорее всего, не будет.</p><ol class="cards">' +
+        s.map(function (x, i) { return card(x, m.length + i + 1, c); }).join('') + '</ol></div>' : '');
+  }
 
   /* ---------- Сейчас и Потом ---------- */
   /* Три уровня срочности: до 3 дней, до 7 дней, дальше. */
@@ -2900,10 +2992,10 @@ h1{font-family:var(--display);font-weight:600;font-size:clamp(24px,6.6vw,32px);l
   }
   function blk(n, title, sub, arr, c, empty, later) {
     return '<div class="blk"><div class="bh' + (later ? ' later' : '') + '"><span class="bn" aria-hidden="true">' + n + '</span><div><h2>' + esc(title) + '</h2><p>' + esc(sub) + '</p></div></div>' +
-      '<ol class="cards">' + list(arr, c, empty) + '</ol></div>';
+      cardsWithSkip(arr, c, empty) + '</div>';
   }
   function setBadge(id, arr, red) {
-    var undone = arr.filter(function (x) { return !state.done[x.key]; });
+    var undone = keep(arr).filter(function (x) { return !state.done[x.key]; });
     var b = $(id); b.textContent = undone.length || ''; b.hidden = !undone.length;
     b.className = 'badge' + (red && undone.length ? ' hot' : '');
   }
@@ -2915,26 +3007,27 @@ h1{font-family:var(--display);font-weight:600;font-size:clamp(24px,6.6vw,32px);l
   }
   function renderNow(t, c, rowsList) {
     var p = t.p;
-    $('#gone').innerHTML = p.expiredToday.length
-      ? '<p class="gone"><b>Сегодня закрылось:</b> ' + p.expiredToday.map(function (it) { return esc(it.o.short) + ', ' + esc(O.lowerFirst(it.c.verb)) + (it.a.time ? ' (в ' + esc(it.a.time) + ')' : ''); }).join('; ') + '.</p>' : '';
+    var gone = keep(p.expiredToday);
+    $('#gone').innerHTML = gone.length
+      ? '<p class="gone"><b>Сегодня закрылось:</b> ' + gone.map(function (it) { return esc(it.o.short) + ', ' + esc(O.lowerFirst(it.c.verb)) + (it.a.time ? ' (в ' + esc(it.a.time) + ')' : ''); }).join('; ') + '.</p>' : '';
     $('#hot-body').innerHTML =
       blk('1', 'Зарегистрироваться срочно', 'закрывается в ближайшие 3 дня', t.hotReg, c, 'Срочных регистраций нет.') +
-      clusterNote(rowsList, c, 3) +
+      clusterNote(mainRows(rowsList), c, 3) +
       blk('2', 'Написать отборы срочно', 'туры и дедлайны в ближайшие 3 дня', t.hotWrite, c, 'Срочных отборов нет. Смотрите вкладку «На этой неделе».');
     $('#week-body').innerHTML =
       blk('1', 'Зарегистрироваться на этой неделе', 'закрывается через 4–7 дней', t.weekReg, c, 'На этой неделе больше регистраций нет.') +
-      clusterNote(rowsList, c, 7) +
+      clusterNote(mainRows(rowsList), c, 7) +
       blk('2', 'Написать отборы на этой неделе', 'туры и дедлайны через 4–7 дней', t.weekWrite, c, 'На этой неделе больше отборов нет.');
     setBadge('#b-hot', t.hotReg.concat(t.hotWrite), true);
     setBadge('#b-week', t.weekReg.concat(t.weekWrite), false);
   }
   function renderLater(p, c) {
     var asX = function (it) { return { kind: 'action', it: it, o: it.o, ctx: it.ctx, key: it.a.key }; };
-    var part = function (t, arr) { return arr.length ? '<div class="blk"><h3 class="sub">' + t + '</h3><ol class="cards">' + list(arr, c, '') + '</ol></div>' : ''; };
+    var part = function (t, arr) { return arr.length ? '<div class="blk"><h3 class="sub">' + t + '</h3>' + cardsWithSkip(arr, c, '') + '</div>' : ''; };
     var html = '<div class="bh later"><span class="bn" aria-hidden="true">3</span><div><h2>Потом</h2><p>сроки дальше недели: можно спокойно запланировать</p></div></div>' +
       part('Регистрации позже', p.regLater) + part('Отборы позже', p.writeLater) + part('Если отбор пройден', p.ifPassed.map(asX)) + part('Ждём даты', p.waiting.map(asX));
     $('#later-body').innerHTML = html;
-    var n = p.regLater.length + p.writeLater.length;
+    var n = keep(p.regLater).length + keep(p.writeLater).length;
     var b = $('#b-later'); b.textContent = n || ''; b.hidden = !n; b.className = 'badge';
   }
 
@@ -2947,7 +3040,8 @@ h1{font-family:var(--display);font-weight:600;font-size:clamp(24px,6.6vw,32px);l
       if (x.tentative) notes.push('дата предварительная');
       if (!x.open) notes.push('отбор закончен');
       if (x.same.length) notes.push('в тот же день: ' + x.same.map(function (s) { return s.ctx.o.short; }).join(', '));
-      if (x.ctx.tag) notes.push(O.lowerFirst(O.tagNote(x.ctx)));
+      if (x.ctx.o.localOdds === 'unlikely') notes.push('финала у нас, скорее всего, не будет');
+      else if (x.ctx.tag) notes.push(O.lowerFirst(O.tagNote(x.ctx)));
       return '<li class="fl' + (x.ctx.tag ? ' tag' : '') + '"><span class="d"><b>' + O.dayNum(x.date) + '</b><small>' + MON[+x.date.slice(5, 7) - 1] + ', ' + O.weekday(x.date) + '</small></span>' +
         '<div><div class="nm">' + esc(o.short) + U.lvl(o) + '</div><div class="vchips">' +
         x.ctx.vs.map(function (cv) { var v = cv[1]; var place = v.state !== 'reserve' && v.name && v.name !== O.CITY[cv[0]] ? ', ' + v.name : ''; return '<span class="vc">' + U.pin(v.state) + '<span><b>' + esc(O.CITY[cv[0]]) + '</b>' + esc(place) + '</span><span class="v ' + esc(v.state) + '">' + esc(O.VLABEL[v.state]) + '</span></span>'; }).join('') +
@@ -3046,6 +3140,7 @@ h1{font-family:var(--display);font-weight:600;font-size:clamp(24px,6.6vw,32px);l
     /* накладки: дни, где идут туры двух и более олимпиад */
     var load = {};
     rowsList.forEach(function (ctx) {
+      if (ctx.o.localOdds === 'unlikely') return;
       ctx.o.events.forEach(function (e) {
         if (e.kind !== 'qual' || !e.s || !e.e || O.distance(e.e, e.s) > 6) return;
         for (var d = e.s; d <= e.e; d = O.addDays(d, 1)) { (load[d] = load[d] || {})[ctx.o.id] = 1; }
@@ -3064,14 +3159,14 @@ h1{font-family:var(--display);font-weight:600;font-size:clamp(24px,6.6vw,32px);l
     var html = '<div class="gr ghead"><div class="gl">Олимпиада</div><div class="gtrack">' + bg + head + '<i class="gnow" style="left:' + nowL + '%"></i></div></div>';
     var rows = [], nodate = [];
     rowsList.forEach(function (ctx) {
-      var o = ctx.o, marks = '', n = 0;
+      var o = ctx.o, marks = '', n = 0, sk = o.localOdds === 'unlikely';
       var add = function (e, i) {
         var past = O.expired(e.e, e.endTime || e.time, c);
         if (past || e.e < start || e.s >= end) return;
         var id = GEV.push({ o: o, ctx: ctx, e: e }) - 1;
         var lab = o.short + ': ' + e.title + ', ' + O.fmtRange(e.s, e.e);
         var common = ' data-g="' + id + '" title="' + esc(lab) + '" aria-label="' + esc(lab) + '"';
-        var hot = O.distance(e.s, c.day) <= 2 && e.e >= c.day;
+        var hot = !sk && O.distance(e.s, c.day) <= 2 && e.e >= c.day;
         if (e.kind === 'qual' || e.kind === 'finalReg') {
           var a = e.s < start ? start : e.s, b = O.addDays(e.e, 1) > end ? end : O.addDays(e.e, 1);
           var L = pos(a), Wd = Math.max(dayW * 0.6, pos(b) - L);
@@ -3080,7 +3175,7 @@ h1{font-family:var(--display);font-weight:600;font-size:clamp(24px,6.6vw,32px);l
           var cap = (e.kind === 'qual' ? O.lowerFirst(e.title) : 'запись на финал') + ' ' + (e.s === e.e ? shortD(e.s) : (e.s < start ? 'до ' + shortD(e.e) : shortD(e.s) + '–' + shortD(e.e)));
           marks += '<span class="gcap' + (e.kind === 'qual' ? '' : ' low') + '" style="left:' + L + '%">' + esc(cap) + '</span>';
         } else if (e.kind === 'reg') {
-          marks += '<button type="button" class="gb gb-d' + (e.uncertain ? ' unc' : '') + (O.distance(e.e, c.day) <= 2 ? ' hot' : '') + '" style="left:' + mid(e.e) + '%"' + common + '></button>';
+          marks += '<button type="button" class="gb gb-d' + (e.uncertain ? ' unc' : '') + (!sk && O.distance(e.e, c.day) <= 2 ? ' hot' : '') + '" style="left:' + mid(e.e) + '%"' + common + '></button>';
           marks += '<span class="gcap low" style="left:calc(' + mid(e.e) + '% + 9px)">' + esc(shortD(e.e) + (e.time ? ' ' + e.time : '')) + '</span>';
         } else if (e.kind === 'final') {
           marks += '<button type="button" class="gb gb-f"' + common.replace('style', '') + ' style="left:' + mid(e.s) + '%">' + U.pin(e.uncertain ? 'general' : 'current') + '</button>';
@@ -3095,13 +3190,13 @@ h1{font-family:var(--display);font-weight:600;font-size:clamp(24px,6.6vw,32px);l
         if (o.events.some(function (e) { return (e.kind === 'reg' || e.kind === 'qual') && e.e === a.due; })) return;
         add({ s: a.due, e: a.due, kind: 'reg', title: O.copyFor(a).verb, uncertain: a.uncertain || a.mode === 'check', time: a.time, note: O.copyFor(a).line, url: a.url }, -1);
       });
-      if (n) rows.push({ ctx: ctx, html: marks, first: Math.min.apply(null, GEV.filter(function (g) { return g.o === o && g.e.kind !== 'final'; }).map(function (g) { return O.distance(g.e.s >= c.day ? g.e.s : g.e.e, c.day); }).concat([999])) });
+      if (n) rows.push({ ctx: ctx, html: marks, skip: sk ? 1 : 0, first: Math.min.apply(null, GEV.filter(function (g) { return g.o === o && g.e.kind !== 'final'; }).map(function (g) { return O.distance(g.e.s >= c.day ? g.e.s : g.e.e, c.day); }).concat([999])) });
       else nodate.push(o.short);
     });
-    rows.sort(function (a, b) { return a.first - b.first; });
+    rows.sort(function (a, b) { return a.skip - b.skip || a.first - b.first; });
     rows.forEach(function (r) {
       var o = r.ctx.o, cities = r.ctx.vs.map(function (cv) { return (cv[0] === 'ekb' ? 'Екб' : 'Тюмень') + (cv[1].state === 'reserve' ? '?' : ''); }).join(', ');
-      html += '<div class="gr"><div class="gl"><b>' + esc(o.short) + '</b><small><span class="pips">' + pipsHtml(o) + '</span>' + esc(cities) + '</small></div><div class="gtrack">' + bg + '<i class="gnow" style="left:' + nowL + '%"></i>' + r.html + '</div></div>';
+      html += '<div class="gr' + (r.skip ? ' skip' : '') + '"><div class="gl"><b>' + esc(o.short) + '</b><small><span class="pips">' + pipsHtml(o) + '</span>' + esc(r.skip ? 'можно пропустить' : cities) + '</small></div><div class="gtrack">' + bg + '<i class="gnow" style="left:' + nowL + '%"></i>' + r.html + '</div></div>';
     });
     $('#gt').innerHTML = rows.length ? html : '<p class="empty" style="margin:12px">В этом периоде событий нет.</p>';
     $('#gnodate').textContent = nodate.length ? 'Без дат в этом периоде: ' + nodate.join(', ') + '.' : '';

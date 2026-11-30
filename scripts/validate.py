@@ -5,7 +5,7 @@
 - уровни не 7 / 7 / 9;
 - повторяются id или ключи действий (key привязан к отметке «Готово»);
 - даты не в формате ГГГГ-ММ-ДД, конец раньше начала, время не ЧЧ:ММ;
-- неизвестные значения kind / mode / state / track.
+- неизвестные значения kind / mode / state / track / localOdds.
 """
 import json, re, sys
 from collections import Counter
@@ -39,6 +39,8 @@ err += [f'ключ действия {k} повторяется' for k, c in keys
 for o in d['olympiads']:
     n = o['short']
     if o.get('track') not in TRACKS: err.append(f'{n}: track {o.get("track")}')
+    if o.get('localOdds') not in (None, 'unlikely'): err.append(f'{n}: localOdds {o.get("localOdds")}')
+    if o.get('localOdds') and not o.get('localOddsNote'): err.append(f'{n}: localOdds без localOddsNote')
     if not o['venues'] and not o.get('nearbyVenues'): err.append(f'{n}: нет ни одной площадки')
     for c, v in list(o['venues'].items()) + list(o.get('nearbyVenues', {}).items()):
         if v['state'] not in STATES: err.append(f'{n}/{c}: state {v["state"]}')
