@@ -265,17 +265,17 @@ h1{font-family:var(--display);font-weight:600;font-size:clamp(24px,6.6vw,32px);l
 .trips .muted{color:var(--muted)}
 .near .flist{border-radius:12px}
 .fl .d .nd{font-size:11px;color:var(--muted);text-align:center;line-height:1.2}
-/* Можно пропустить: финала у нас, скорее всего, не будет */
-.skipbox{display:grid;gap:8px;margin-top:4px}
-.skip-h{font-size:13.5px;color:var(--muted);line-height:1.45}
-.skip-h b{color:var(--ink);font-weight:600}
-.card.skip{background:transparent;border-style:dashed;border-color:var(--line-2);padding-block:11px}
-.card.skip .olymp,.card.skip .verb,.card.skip .due-date{color:var(--muted)}
-.card.skip .verb{font-size:15px;font-weight:600}
+/* Можно пропустить: та же карточка, но приглушённая; вместо финала плашка «Финал у нас» с перечёркнутыми городами */
+.card.skip{border-style:dashed;border-color:var(--line-2)}
+.card.skip .olymp,.card.skip .due-date{color:var(--muted)}
 .card.skip .num{background:var(--sunk);color:var(--muted)}
-.card.skip .due-date{font-size:16px}
-.card.skip .why{font-size:13.5px;color:var(--muted);line-height:1.45}
-.btn.ghost{background:transparent;color:var(--muted);border:1px solid var(--line-2);min-height:44px}
+.skip-chip{font-size:12px;font-weight:600;color:var(--muted);border:1px dashed var(--line-2);border-radius:999px;padding:0 8px;line-height:20px;white-space:nowrap}
+.fin.nofin .fin-badge{color:var(--muted)}
+.fin.nofin .fin-date{color:var(--muted)}
+.v.none{border:1px dashed var(--line-2);color:var(--muted)}
+.pin-none .pin-body{fill:none;stroke:var(--muted);stroke-dasharray:3 2.2}
+.pin-none .pin-cross{stroke:var(--muted);stroke-width:1.6;stroke-linecap:round}
+.btn.ghost{background:transparent;color:var(--ink);border:1px solid var(--line-2)}
 .gr.skip .gl b{color:var(--muted)}
 .gr.skip .gb,.gr.skip .gcap{opacity:.4}
 .foot{font-size:12.5px;color:var(--muted);border-top:1px solid var(--line);padding-top:14px;display:grid;gap:3px}
@@ -699,7 +699,11 @@ h1{font-family:var(--display);font-weight:600;font-size:clamp(24px,6.6vw,32px);l
       "primary": "https://olymp.msu.ru/rus/event/11026/",
       "extraLinks": [],
       "localOdds": "unlikely",
-      "localOddsNote": "Екатеринбурга и Тюмени не было среди площадок финала по физике ни в одном найденном сезоне (2018/19, 2022/23-2025/26)."
+      "localOddsNote": "Екатеринбурга и Тюмени не было среди площадок финала по физике ни в одном найденном сезоне (2018/19, 2022/23-2025/26).",
+      "localLast": {
+        "ekb": "never",
+        "tmn": "never"
+      }
     },
     {
       "id": 4,
@@ -1078,7 +1082,11 @@ h1{font-family:var(--display);font-weight:600;font-size:clamp(24px,6.6vw,32px);l
       "extraLinks": [],
       "track": "reserve",
       "localOdds": "unlikely",
-      "localOddsNote": "Финал по физике в Екатеринбурге или Тюмени не подтверждён ни за один найденный сезон. На сайте олимпиады этих городов нет даже среди площадок отбора."
+      "localOddsNote": "Финал по физике в Екатеринбурге или Тюмени не подтверждён ни за один найденный сезон. На сайте олимпиады этих городов нет даже среди площадок отбора.",
+      "localLast": {
+        "ekb": "never",
+        "tmn": "never"
+      }
     },
     {
       "id": 9,
@@ -1297,7 +1305,10 @@ h1{font-family:var(--display);font-weight:600;font-size:clamp(24px,6.6vw,32px);l
       "extraLinks": [],
       "track": "reserve",
       "localOdds": "unlikely",
-      "localOddsNote": "В официальных списках площадок финала КФУ (2017/18, 2022/23) Екатеринбурга и Тюмени нет; ближайшая площадка по физике в 2022/23 была в Челябинске. Тюмень называет только Учёба.ру."
+      "localOddsNote": "В официальных списках площадок финала КФУ (2017/18, 2022/23) Екатеринбурга и Тюмени нет; ближайшая площадка по физике в 2022/23 была в Челябинске. Тюмень называет только Учёба.ру.",
+      "localLast": {
+        "tmn": "never"
+      }
     },
     {
       "id": 11,
@@ -1583,7 +1594,10 @@ h1{font-family:var(--display);font-weight:600;font-size:clamp(24px,6.6vw,32px);l
       "primary": "https://sch-olymp.spbu.ru/",
       "extraLinks": [],
       "localOdds": "unlikely",
-      "localOddsNote": "Последний раз финал был в Екатеринбурге в 2019/20. Потом финал шёл дистанционно, в 2025/26 только в Санкт-Петербурге и Москве."
+      "localOddsNote": "Последний раз финал был в Екатеринбурге в 2019/20. Потом финал шёл дистанционно, в 2025/26 только в Санкт-Петербурге и Москве.",
+      "localLast": {
+        "ekb": "2019/20"
+      }
     },
     {
       "id": 15,
@@ -1909,7 +1923,10 @@ h1{font-family:var(--display);font-weight:600;font-size:clamp(24px,6.6vw,32px);l
       "primary": "https://www.energy-hope.ru/actual/grafik.html",
       "extraLinks": [],
       "localOdds": "unlikely",
-      "localOddsNote": "Последний раз финал был в Екатеринбурге в 2019/20. В 2020/21-2021/22 финал дистанционный, в 2023/24-2025/26 Екатеринбурга среди площадок нет."
+      "localOddsNote": "Последний раз финал был в Екатеринбурге в 2019/20. В 2020/21-2021/22 финал дистанционный, в 2023/24-2025/26 Екатеринбурга среди площадок нет.",
+      "localLast": {
+        "ekb": "2019/20"
+      }
     },
     {
       "id": 19,
@@ -2963,9 +2980,11 @@ h1{font-family:var(--display);font-weight:600;font-size:clamp(24px,6.6vw,32px);l
       return '<li class="' + cls + '"><div class="cbody">' + top + '<h3 class="verb">' + esc(verb) + '</h3><div class="acts"><button type="button" class="done-btn" data-done="' + esc(x.key) + '" aria-pressed="true">' + U.ICON.check + 'Готово</button></div></div></li>';
     }
     if (isSkip(x)) {
+      top = '<div class="c-top"><span class="num" aria-hidden="true">' + n + '</span><span class="olymp">' + esc(o.short) + '</span>' + U.lvl(o) + '<span class="skip-chip">можно пропустить</span></div>';
       return '<li class="card skip"><div class="cbody">' + top + '<h3 class="verb">' + esc(verb) + '</h3>' +
         (due ? '<div class="due"><span class="due-date">' + esc(due) + '</span><span class="left">' + esc(left) + '</span></div>' : '') +
-        '<p class="why">' + esc(o.localOddsNote || '') + '</p>' +
+        (line ? '<p class="key">' + esc(line) + '</p>' : '') +
+        noFinBlock(x.ctx) +
         '<div class="acts">' + U.extLink(url, cta, 'btn ghost') + '<button type="button" class="done-btn" data-done="' + esc(x.key) + '" aria-pressed="false" aria-label="Отметить: готово">' + U.ICON.check + '</button></div>' +
         '</div></li>';
     }
@@ -2987,12 +3006,26 @@ h1{font-family:var(--display);font-weight:600;font-size:clamp(24px,6.6vw,32px);l
   function keep(arr) { return arr.filter(function (x) { return !isSkip(x); }); }
   function skips(arr) { return arr.filter(isSkip); }
   function mainRows(rowsList) { return rowsList.filter(function (ctx) { return ctx.o.localOdds !== 'unlikely'; }); }
-  /* Обычные карточки, под ними серый блок «Можно пропустить». */
+  /* Перечёркнутая метка площадки: финала в городе не было. */
+  var PIN_NONE = '<svg class="pin pin-none" width="16" height="20" viewBox="0 0 16 20" aria-hidden="true"><path class="pin-body" d="M8 1.2C4.6 1.2 1.9 3.9 1.9 7.2c0 4.4 6.1 11.4 6.1 11.4s6.1-7 6.1-11.4c0-3.3-2.7-6-6.1-6z"/><path class="pin-cross" d="M2 15L14 2"/></svg>';
+  /* Плашка на месте «Заключительного этапа»: по городам, когда финал у нас был последний раз. */
+  function noFinBlock(ctx) {
+    var o = ctx.o, last = o.localLast || {};
+    var rows = ctx.vs.map(function (cv) {
+      var v = last[cv[0]], txt = !v || v === 'never' ? 'не было' : 'последний раз в ' + v;
+      return '<div class="vrow">' + PIN_NONE + '<div><div class="vline"><span class="vcity">' + esc(O.CITY[cv[0]]) + '</span><span class="v none">' + esc(txt) + '</span></div></div></div>';
+    }).join('');
+    return '<div class="fin weak nofin" role="group" aria-label="Финал у нас">' +
+      '<div class="fin-top"><div class="fin-title"><span class="fin-badge">' + PIN_NONE + '</span><div><div class="fin-label">Финал у нас</div><div class="fin-date">скорее всего, не будет</div></div></div>' + U.miniMap([]) + '</div>' +
+      '<div class="vrows">' + rows + '</div>' +
+      (o.localOddsNote ? '<p class="tag-note">' + U.ICON.dash + '<span>' + esc(o.localOddsNote) + '</span></p>' : '') + '</div>';
+  }
+  /* Обычные карточки, в конце того же списка карточки «можно пропустить». */
   function cardsWithSkip(arr, c, emptyText) {
     var m = keep(arr), s = skips(arr);
-    return '<ol class="cards">' + (m.length || emptyText ? list(m, c, emptyText) : '') + '</ol>' +
-      (s.length ? '<div class="skipbox"><p class="skip-h"><b>Можно пропустить.</b> Финала в Екатеринбурге и Тюмени, скорее всего, не будет.</p><ol class="cards">' +
-        s.map(function (x, i) { return card(x, m.length + i + 1, c); }).join('') + '</ol></div>' : '');
+    if (!m.length && !s.length) return emptyText ? '<ol class="cards">' + list([], c, emptyText) + '</ol>' : '';
+    return '<ol class="cards">' + (m.length ? list(m, c, '') : (emptyText ? list([], c, emptyText) : '')) +
+      s.map(function (x, i) { return card(x, m.length + i + 1, c); }).join('') + '</ol>';
   }
 
   /* ---------- Сейчас и Потом ---------- */

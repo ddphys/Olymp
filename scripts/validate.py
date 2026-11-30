@@ -41,6 +41,8 @@ for o in d['olympiads']:
     if o.get('track') not in TRACKS: err.append(f'{n}: track {o.get("track")}')
     if o.get('localOdds') not in (None, 'unlikely'): err.append(f'{n}: localOdds {o.get("localOdds")}')
     if o.get('localOdds') and not o.get('localOddsNote'): err.append(f'{n}: localOdds без localOddsNote')
+    for c, v in (o.get('localLast') or {}).items():
+        if c not in ('ekb', 'tmn') or not (v == 'never' or re.match(r'^\d{4}/\d{2}$', str(v))): err.append(f'{n}: localLast {c}={v}')
     if not o['venues'] and not o.get('nearbyVenues'): err.append(f'{n}: нет ни одной площадки')
     for c, v in list(o['venues'].items()) + list(o.get('nearbyVenues', {}).items()):
         if v['state'] not in STATES: err.append(f'{n}/{c}: state {v["state"]}')

@@ -742,7 +742,11 @@ h1{font-family:var(--display);font-weight:600;font-size:clamp(24px,6.6vw,32px);l
       "primary": "https://olymp.msu.ru/rus/event/11026/",
       "extraLinks": [],
       "localOdds": "unlikely",
-      "localOddsNote": "Екатеринбурга и Тюмени не было среди площадок финала по физике ни в одном найденном сезоне (2018/19, 2022/23-2025/26)."
+      "localOddsNote": "Екатеринбурга и Тюмени не было среди площадок финала по физике ни в одном найденном сезоне (2018/19, 2022/23-2025/26).",
+      "localLast": {
+        "ekb": "never",
+        "tmn": "never"
+      }
     },
     {
       "id": 4,
@@ -1121,7 +1125,11 @@ h1{font-family:var(--display);font-weight:600;font-size:clamp(24px,6.6vw,32px);l
       "extraLinks": [],
       "track": "reserve",
       "localOdds": "unlikely",
-      "localOddsNote": "Финал по физике в Екатеринбурге или Тюмени не подтверждён ни за один найденный сезон. На сайте олимпиады этих городов нет даже среди площадок отбора."
+      "localOddsNote": "Финал по физике в Екатеринбурге или Тюмени не подтверждён ни за один найденный сезон. На сайте олимпиады этих городов нет даже среди площадок отбора.",
+      "localLast": {
+        "ekb": "never",
+        "tmn": "never"
+      }
     },
     {
       "id": 9,
@@ -1340,7 +1348,10 @@ h1{font-family:var(--display);font-weight:600;font-size:clamp(24px,6.6vw,32px);l
       "extraLinks": [],
       "track": "reserve",
       "localOdds": "unlikely",
-      "localOddsNote": "В официальных списках площадок финала КФУ (2017/18, 2022/23) Екатеринбурга и Тюмени нет; ближайшая площадка по физике в 2022/23 была в Челябинске. Тюмень называет только Учёба.ру."
+      "localOddsNote": "В официальных списках площадок финала КФУ (2017/18, 2022/23) Екатеринбурга и Тюмени нет; ближайшая площадка по физике в 2022/23 была в Челябинске. Тюмень называет только Учёба.ру.",
+      "localLast": {
+        "tmn": "never"
+      }
     },
     {
       "id": 11,
@@ -1626,7 +1637,10 @@ h1{font-family:var(--display);font-weight:600;font-size:clamp(24px,6.6vw,32px);l
       "primary": "https://sch-olymp.spbu.ru/",
       "extraLinks": [],
       "localOdds": "unlikely",
-      "localOddsNote": "Последний раз финал был в Екатеринбурге в 2019/20. Потом финал шёл дистанционно, в 2025/26 только в Санкт-Петербурге и Москве."
+      "localOddsNote": "Последний раз финал был в Екатеринбурге в 2019/20. Потом финал шёл дистанционно, в 2025/26 только в Санкт-Петербурге и Москве.",
+      "localLast": {
+        "ekb": "2019/20"
+      }
     },
     {
       "id": 15,
@@ -1952,7 +1966,10 @@ h1{font-family:var(--display);font-weight:600;font-size:clamp(24px,6.6vw,32px);l
       "primary": "https://www.energy-hope.ru/actual/grafik.html",
       "extraLinks": [],
       "localOdds": "unlikely",
-      "localOddsNote": "Последний раз финал был в Екатеринбурге в 2019/20. В 2020/21-2021/22 финал дистанционный, в 2023/24-2025/26 Екатеринбурга среди площадок нет."
+      "localOddsNote": "Последний раз финал был в Екатеринбурге в 2019/20. В 2020/21-2021/22 финал дистанционный, в 2023/24-2025/26 Екатеринбурга среди площадок нет.",
+      "localLast": {
+        "ekb": "2019/20"
+      }
     },
     {
       "id": 19,
@@ -3258,7 +3275,7 @@ h1{font-family:var(--display);font-weight:600;font-size:clamp(24px,6.6vw,32px);l
       '<dt>Отбор</dt><dd>' + esc(o.qual || '') + '</dd>' +
       '<dt>Финал</dt><dd>' + esc(o.final || 'дата не объявлена') + (o.finalQuality ? '<span class="fnote"> · источник: ' + esc(o.finalQuality) + '</span>' : '') + '</dd>' +
       (venues ? '<dt>Площадки</dt><dd><div class="vrows">' + venues + '</div></dd>' : '') +
-      (o.localOddsNote ? '<dt>Финал у нас</dt><dd><b>Скорее всего, не будет.</b> ' + esc(o.localOddsNote) + '</dd>' : '') +
+      (o.localOddsNote ? '<dt>Финал у нас</dt><dd><b>Скорее всего, не будет.</b> ' + esc(Object.keys(o.localLast || {}).map(function (k) { var v = o.localLast[k]; return O.CITY[k] + ': ' + (v === 'never' ? 'не было' : 'последний раз в ' + v); }).join('; ')) + '. ' + esc(o.localOddsNote) + '</dd>' : '') +
       (o.evidence ? '<dt>Доказательство</dt><dd>' + esc(o.evidence) + '</dd>' : '') +
       (o.notes ? '<dt>Правила и оговорки</dt><dd>' + esc(o.notes) + '</dd>' : '') +
       (evs ? '<dt>Этапы</dt><dd><ul class="evs">' + evs + '</ul></dd>' : '') +
