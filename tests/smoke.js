@@ -69,6 +69,23 @@ async function open(b, file, hash, opts = {}) {
     await ctx.close();
   }
 
+  // Карточки: факты об отборе видны сразу, подробности раскрываются кнопкой, галочки «Готово» нет
+  {
+    const { ctx, p, errs } = await open(b, 'index.html', 'later-t20261130');
+    const before = await p.evaluate(() => {
+      const c = [...document.querySelectorAll('#later-body .card')].find(x => x.querySelector('.olymp').textContent === 'Бельчонок');
+      return { facts: [...c.querySelectorAll('.fact')].map(f => f.textContent), hidden: c.querySelector('.details').hidden, done: document.querySelectorAll('.done-btn, [data-done]').length };
+    });
+    check(before.facts.includes('150 мин') && before.facts.some(t => t.startsWith('1 попытка')), 'карточка Бельчонка: 150 мин и 1 попытка видны сразу');
+    check(before.hidden, 'подробности по умолчанию свёрнуты');
+    check(before.done === 0, 'галочки «Готово» нет');
+    await p.evaluate(() => [...document.querySelectorAll('#later-body .card')].find(x => x.querySelector('.olymp').textContent === 'Бельчонок').querySelector('.more').click());
+    const after = await p.evaluate(() => { const c = [...document.querySelectorAll('#later-body .card')].find(x => x.querySelector('.olymp').textContent === 'Бельчонок'); return { hidden: c.querySelector('.details').hidden, text: c.querySelector('.details').textContent }; });
+    check(!after.hidden && after.text.includes('12:30'), '«Подробнее» раскрывает советы и финал');
+    check(errs.length === 0, 'карточки: нет ошибок');
+    await ctx.close();
+  }
+
   // Фильтр городов
   for (const [city, has, hasNot] of [['ekb', 'БИБН', 'Интернет-олимпиада'], ['tmn', 'Интернет-олимпиада', 'БИБН']]) {
     const { ctx, p } = await open(b, 'index.html', city + '-finals-t20261130');
@@ -113,7 +130,7 @@ async function open(b, file, hash, opts = {}) {
     const [sw, w] = await p.evaluate(() => [document.documentElement.scrollWidth, window.innerWidth]);
     check(sw <= w, 'телефон, вкладка ' + tab + ': ширина ' + sw + ' <= ' + w);
     if (tab === 'hot') {
-      const small = await p.evaluate(() => [...document.querySelectorAll('.btn, .done-btn')].filter(x => { const h = x.getBoundingClientRect().height; return h > 0 && h < 44; }).length);
+      const small = await p.evaluate(() => [...document.querySelectorAll('.btn, .more')].filter(x => { const h = x.getBoundingClientRect().height; return h > 0 && h < 44; }).length);
       check(small === 0, 'телефон: кнопки не ниже 44 px');
     }
     await ctx.close();
