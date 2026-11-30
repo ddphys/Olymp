@@ -51,6 +51,24 @@ async function open(b, file, hash, opts = {}) {
     await ctx.close();
   }
 
+  // «Можно пропустить»: СПбГУ внизу серым и не в красном счётчике, ОРМО среди обычных
+  {
+    const { ctx, p, errs } = await open(b, 'index.html', 't20261130');
+    const r = await p.evaluate(() => ({
+      skip: [...document.querySelectorAll('#hot-body .card.skip .olymp')].map(x => x.textContent),
+      main: [...document.querySelectorAll('#hot-body .card:not(.skip) .olymp')].map(x => x.textContent),
+      badge: document.querySelector('#b-hot').textContent,
+      laterMain: [...document.querySelectorAll('#later-body .card:not(.skip) .olymp')].map(x => x.textContent),
+      laterSkip: [...document.querySelectorAll('#later-body .card.skip .olymp')].map(x => x.textContent),
+    }));
+    console.log('--- skip', JSON.stringify(r));
+    check(r.skip.includes('СПбГУ') && !r.main.includes('СПбГУ'), 'СПбГУ в сером блоке «Можно пропустить»');
+    check(r.badge === String(r.main.length), 'красный счётчик без серых (' + r.badge + ')');
+    check(r.laterMain.includes('ОРМО') && !r.laterSkip.includes('ОРМО'), 'ОРМО среди обычных карточек');
+    check(errs.length === 0, 'skip: нет ошибок');
+    await ctx.close();
+  }
+
   // Фильтр городов
   for (const [city, has, hasNot] of [['ekb', 'БИБН', 'Интернет-олимпиада'], ['tmn', 'Интернет-олимпиада', 'БИБН']]) {
     const { ctx, p } = await open(b, 'index.html', city + '-finals-t20261130');

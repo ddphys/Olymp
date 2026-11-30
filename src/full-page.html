@@ -377,6 +377,7 @@ h1{font-family:var(--display);font-weight:600;font-size:clamp(24px,6.6vw,32px);l
   /* ---------- мелкие куски разметки ---------- */
   function pill(ctx) {
     var t = ctx.tag;
+    if (ctx.o.localOdds === 'unlikely') return '<span class="tp">' + esc(TRACK_NAME[ctx.o.track] || '') + '</span><span class="tp" title="' + esc(ctx.o.localOddsNote || '') + '">у нас вряд ли</span>';
     return t ? '<span class="tp">' + esc(t === 'reserve' && ctx.o.track !== 'reserve' ? 'Финал не подтверждён' : TRACK_NAME[t]) + '</span>' : '';
   }
   function stPill(st) { return '<span class="st st-' + st + '">' + esc(ST[st] || st) + '</span>'; }
@@ -572,7 +573,8 @@ h1{font-family:var(--display);font-weight:600;font-size:clamp(24px,6.6vw,32px);l
       if (x.date < c.day) notes.push('прошёл');
       else if (!O.selectionOpen(o, c)) notes.push('отбор закончен');
       if (o.finalQuality) notes.push('источник даты: ' + o.finalQuality);
-      if (x.ctx.tag === 'reserve' || x.ctx.tag === 'watch') notes.push(O.lowerFirst(O.tagNote(x.ctx)));
+      if (o.localOdds === 'unlikely') notes.push('финала у нас, скорее всего, не будет: ' + O.lowerFirst(o.localOddsNote || ''));
+      else if (x.ctx.tag === 'reserve' || x.ctx.tag === 'watch') notes.push(O.lowerFirst(O.tagNote(x.ctx)));
       var nv = o.nearbyVenues || {};
       return '<li class="fl' + (x.ctx.tag ? ' tag' : '') + (same.length ? ' clash' : '') + '">' + dateCol(x.date) + '<div>' +
         '<div class="nm"><b>' + esc(o.short) + '</b>' + U.lvl(o) + pill(x.ctx) + '</div>' +
@@ -619,6 +621,7 @@ h1{font-family:var(--display);font-weight:600;font-size:clamp(24px,6.6vw,32px);l
       '<dt>Отбор</dt><dd>' + esc(o.qual || '') + '</dd>' +
       '<dt>Финал</dt><dd>' + esc(o.final || 'дата не объявлена') + (o.finalQuality ? '<span class="fnote"> · источник: ' + esc(o.finalQuality) + '</span>' : '') + '</dd>' +
       (venues ? '<dt>Площадки</dt><dd><div class="vrows">' + venues + '</div></dd>' : '') +
+      (o.localOddsNote ? '<dt>Финал у нас</dt><dd><b>Скорее всего, не будет.</b> ' + esc(o.localOddsNote) + '</dd>' : '') +
       (o.evidence ? '<dt>Доказательство</dt><dd>' + esc(o.evidence) + '</dd>' : '') +
       (o.notes ? '<dt>Правила и оговорки</dt><dd>' + esc(o.notes) + '</dd>' : '') +
       (evs ? '<dt>Этапы</dt><dd><ul class="evs">' + evs + '</ul></dd>' : '') +
