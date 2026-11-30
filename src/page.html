@@ -61,7 +61,7 @@ h1{font-family:var(--display);font-weight:600;font-size:clamp(24px,6.6vw,32px);l
 .card.skip .due-date,.card.skip .olymp{color:var(--muted)}
 .chk{font-size:12px;font-weight:600;color:var(--muted);border:1px dashed var(--line-2);border-radius:999px;padding:0 8px;vertical-align:middle;white-space:nowrap}
 .facts{display:flex;flex-wrap:wrap;gap:6px}
-.fact{display:inline-flex;align-items:center;gap:6px;font-size:13.5px;line-height:1.25;background:var(--sunk);border-radius:8px;padding:5px 9px}
+.fact{display:inline-flex;align-items:center;gap:5px;font-size:13px;line-height:1.25;background:var(--sunk);border-radius:8px;padding:5px 8px}
 .fact svg{color:var(--muted)}
 .finline{display:flex;align-items:flex-start;gap:7px;font-size:13.5px;line-height:1.4;color:var(--muted)}
 .finline .pin{width:13px;height:16px;margin-top:1px}
@@ -367,7 +367,7 @@ h1{font-family:var(--display);font-weight:600;font-size:clamp(24px,6.6vw,32px);l
       var e = x.e;
       verb = 'Написать: ' + O.lowerFirst(e.title);
       due = O.fmtRange(e.s, e.e) + ', ' + (e.s === e.e ? O.weekday(e.s) : O.weekday(e.s) + '–' + O.weekday(e.e));
-      left = O.roundLeft(e, c); line = e.note ? O.firstSentence(e.note) + '.' : ''; url = o.primary; cta = 'Сайт олимпиады'; tentative = e.uncertain;
+      left = O.roundLeft(e, c); line = e.note && !e.format ? O.firstSentence(e.note) + '.' : ''; url = o.primary; cta = 'Сайт олимпиады'; tentative = e.uncertain;
     } else {
       var a = x.it.a, cp = x.it.c;
       verb = cp.verb; line = cp.line; url = a.url; cta = a.cta; contact = cp.contact;
