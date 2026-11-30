@@ -44,6 +44,10 @@ h1{font-family:var(--display);font-weight:600;font-size:clamp(24px,6.6vw,32px);l
 .card{background:var(--surface);border:1px solid var(--line);border-radius:var(--r);padding:12px 14px;container-type:inline-size}
 .cbody,.cmain{display:grid;gap:9px;min-width:0}
 .side{display:none}
+/* В плашке справа подробности (почему такая метка, как проходит финал) видны только после «Подробнее». */
+.side .more-only{display:none}
+.card.open .side .more-only{display:block}
+.fin-about{font-size:12.5px;color:var(--muted);line-height:1.4}
 /* Компьютер: плашка «Заключительный этап» всегда видна справа, как раньше; строка «Финал …» и копия в «Подробнее» не нужны. */
 @container (min-width:600px){
   .card.has-side .cbody{grid-template-columns:minmax(0,1fr) 220px;column-gap:16px;align-items:start}
@@ -357,8 +361,8 @@ h1{font-family:var(--display);font-weight:600;font-size:clamp(24px,6.6vw,32px);l
     /* k.fin — плашка «Заключительный этап». На узкой карточке она в «Подробнее», на широкой (компьютер) всегда справа. */
     var rest = k.details || '', hasMore = !!(rest || k.fin);
     var details = rest + (k.fin ? '<div class="dfin">' + k.fin + '</div>' : '');
-    var finOnly = !rest && !!k.fin;
-    return '<li class="' + cls + (k.fin ? ' has-side' : '') + '"><div class="cbody"><div class="cmain">' +
+    var finOnly = !rest && !!k.fin && k.fin.indexOf('more-only') < 0;
+    return '<li class="' + cls + (k.fin ? ' has-side' : '') + (open ? ' open' : '') + '"><div class="cbody"><div class="cmain">' +
       '<div class="c-top"><span class="num" aria-hidden="true">' + k.n + '</span><span class="olymp">' + esc(k.o.short) + '</span>' + U.lvl(k.o) + chip + '</div>' +
       '<div class="what"><h3 class="verb">' + esc(k.verb) + (k.flag ? ' <span class="chk">' + esc(k.flag) + '</span>' : '') + '</h3>' +
       (k.due ? '<div class="due"><span class="due-date' + (k.tentative ? ' tentative' : '') + '">' + esc(k.due) + '</span><span class="left">' + esc(k.left || '') + '</span>' + (k.tentative ? '<span class="chk">уточнить</span>' : '') + '</div>' : '') + '</div>' +
@@ -693,6 +697,7 @@ h1{font-family:var(--display);font-weight:600;font-size:clamp(24px,6.6vw,32px);l
       var k = mo.getAttribute('data-more'), open = !state.open[k]; state.open[k] = open;
       mo.setAttribute('aria-expanded', String(open));
       var dt = document.getElementById(mo.getAttribute('aria-controls')); if (dt) dt.hidden = !open;
+      var li = mo.closest('.card'); if (li) li.classList.toggle('open', open);
       return;
     }
     var g = e.target.closest('[data-g]');
