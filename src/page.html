@@ -40,53 +40,47 @@ h1{font-family:var(--display);font-weight:600;font-size:clamp(24px,6.6vw,32px);l
 .gone{border:1px solid var(--hot);background:var(--hot-soft);color:var(--hot);border-radius:12px;padding:10px 14px;font-size:14.5px}
 .empty{border:1px dashed var(--line-2);border-radius:var(--r);padding:14px 16px;color:var(--muted);font-size:14.5px}
 .cards{display:grid;gap:10px}
-.card{container-type:inline-size;background:var(--surface);border:1px solid var(--line);border-radius:var(--r);padding:14px}
-.card.tag{border-style:dashed;border-color:var(--line-2)}
-.cbody{display:grid;gap:7px}
-.c-top{display:flex;flex-wrap:wrap;align-items:center;gap:4px 10px}
-.num{width:26px;height:26px;border-radius:50%;display:grid;place-items:center;font-family:var(--display);font-weight:600;font-size:13px;background:var(--accent-soft);color:var(--accent);flex:none;font-variant-numeric:tabular-nums}
+/* Карточка: одна схема для всех. Шапка, что сделать, срок, короткие факты, строка про финал, кнопки. Остальное под «Подробнее». */
+.card{background:var(--surface);border:1px solid var(--line);border-radius:var(--r);padding:12px 14px;display:grid;gap:9px}
+.card.tag,.card.skip{border-style:dashed;border-color:var(--line-2)}
+.c-top{display:flex;flex-wrap:wrap;align-items:center;gap:4px 8px;min-width:0}
+.num{width:24px;height:24px;border-radius:50%;display:grid;place-items:center;font-family:var(--display);font-weight:600;font-size:12px;background:var(--accent-soft);color:var(--accent);flex:none;font-variant-numeric:tabular-nums}
 .card.hot .num{background:var(--hot-soft);color:var(--hot)}
-.olymp{font-weight:700;font-size:15.5px}
-.verb{font-size:17px;font-weight:700;line-height:1.25}
+.card.skip .num{background:var(--sunk);color:var(--muted)}
+.olymp{font-weight:700;font-size:15px;min-width:0}
+.c-top .lvl{font-size:12.5px}
+.c-top .tagchip{margin-left:auto}
+.tagchip{font-size:12px;font-weight:600;color:var(--muted);border:1px dashed var(--line-2);border-radius:999px;padding:0 8px;line-height:20px;white-space:nowrap;flex:none}
+.what{display:grid;gap:1px}
+.verb{font-size:15px;font-weight:600;line-height:1.3;color:var(--muted)}
 .due{display:flex;flex-wrap:wrap;align-items:baseline;gap:0 10px}
-.due-date{font-family:var(--display);font-weight:600;font-size:21px;line-height:1.2;letter-spacing:-.01em;font-variant-numeric:tabular-nums}
+.due-date{font-family:var(--display);font-weight:600;font-size:20px;line-height:1.25;letter-spacing:-.01em;font-variant-numeric:tabular-nums}
 .due-date.tentative{text-decoration:underline dotted var(--line-2) 2px;text-underline-offset:5px}
 .left{font-size:13.5px;font-weight:600;color:var(--muted)}
 .card.hot .due-date,.card.hot .left{color:var(--hot)}
-.chk{font-size:12px;font-weight:600;color:var(--muted);border:1px dashed var(--line-2);border-radius:999px;padding:0 8px;vertical-align:middle}
-.key{font-size:14.5px;line-height:1.45}
+.card.skip .due-date,.card.skip .olymp{color:var(--muted)}
+.chk{font-size:12px;font-weight:600;color:var(--muted);border:1px dashed var(--line-2);border-radius:999px;padding:0 8px;vertical-align:middle;white-space:nowrap}
+.facts{display:flex;flex-wrap:wrap;gap:6px}
+.fact{display:inline-flex;align-items:center;gap:5px;font-size:13px;line-height:1.25;background:var(--sunk);border-radius:8px;padding:5px 8px}
+.fact svg{color:var(--muted)}
+.finline{display:flex;align-items:flex-start;gap:7px;font-size:13.5px;line-height:1.4;color:var(--muted)}
+.finline .pin{width:13px;height:16px;margin-top:1px}
+.finline b{color:var(--ink);font-weight:600}
+.acts{display:flex;gap:8px}
+.btn{flex:1;display:flex;align-items:center;justify-content:center;gap:8px;min-height:44px;padding:8px 10px;border-radius:12px;background:var(--accent);color:var(--on-accent);font-weight:600;font-size:14.5px;text-decoration:none;text-align:center}
+.btn:hover{filter:brightness(1.08)}
+.btn.ghost{background:transparent;color:var(--ink);border:1px solid var(--line-2)}
+.more{flex:none;min-height:44px;padding:0 10px;border:1px solid var(--line-2);border-radius:12px;background:transparent;font-size:13.5px;font-weight:600;display:inline-flex;align-items:center;gap:5px;white-space:nowrap}
+.more svg{transition:transform .2s}
+.more[aria-expanded="true"] svg{transform:rotate(180deg)}
+.details{display:grid;gap:10px;border-top:1px solid var(--line);padding-top:10px}
+.tips{display:grid;gap:6px;font-size:14px;line-height:1.45}
+.tips li{display:grid;grid-template-columns:12px minmax(0,1fr);gap:6px}
+.tips li::before{content:"";width:5px;height:5px;border-radius:50%;background:var(--muted);margin-top:8px}
+.key{font-size:14px;line-height:1.45}
 .contact{display:flex;flex-wrap:wrap;align-items:center;gap:4px 10px;font-size:13.5px;color:var(--muted)}
 .contact .mail{color:var(--ink);font-weight:600;user-select:all;overflow-wrap:anywhere}
 .mini{min-height:34px;padding:0 12px;border:1px solid var(--line);border-radius:10px;background:transparent;font-size:13px;font-weight:600}
-.acts{display:flex;gap:8px;margin-top:2px}
-.btn{flex:1;display:flex;align-items:center;justify-content:center;gap:8px;min-height:46px;padding:8px 14px;border-radius:12px;background:var(--accent);color:var(--on-accent);font-weight:600;font-size:15px;text-decoration:none;text-align:center}
-.btn:hover{filter:brightness(1.08)}
-.done-btn{min-width:46px;min-height:46px;border:1px solid var(--line);border-radius:12px;background:transparent;display:inline-flex;align-items:center;justify-content:center;gap:6px;padding:0 12px;font-size:14px;font-weight:500}
-.done-btn[aria-pressed="true"]{background:var(--ink);border-color:var(--ink);color:var(--bg)}
-.card.done{padding-block:10px;background:transparent}
-.card.done .verb{font-size:15px;font-weight:500;color:var(--muted);text-decoration:line-through}
-.card.done .num{background:var(--ink);color:var(--bg)}
-.card .fin{padding:9px 11px;gap:6px}
-.card .fin .minimap,.card .fin .vplace{display:none}
-.card .fin .fin-top,.card .fin .fin-title{align-items:center}
-.card .fin .fin-badge{width:24px;height:24px}
-.card .fin .fin-badge svg{width:12px;height:15px}
-.card .fin .fin-title>div{display:flex;flex-wrap:wrap;align-items:baseline;gap:0 8px}
-.card .fin .fin-date{font-size:14px;margin:0}
-.card .fin .fin-date small{display:inline;margin-left:6px}
-.card .fin .vrows{display:flex;flex-wrap:wrap;gap:4px 14px}
-.card .fin .vcity{font-size:14px}
-.card .fin .tag-note{font-size:12.5px}
-@container (min-width: 540px){
-  .cbody{grid-template-columns:minmax(0,1fr) 210px;column-gap:16px;align-items:start}
-  .cbody>*{grid-column:1}
-  .cbody>.fin{grid-column:2;grid-row:1 / span 6;padding:12px;gap:9px}
-  .card .fin .minimap,.card .fin .vplace{display:block}
-  .card .fin .vrows{display:grid;gap:7px}
-  .card .fin .fin-title>div{display:block}
-  .card .fin .fin-date small{display:block;margin-left:0}
-  .card .fin .fin-badge{width:28px;height:28px}
-}
 .flist{background:var(--surface);border:1px solid var(--line);border-radius:var(--r);overflow:hidden}
 .fl{display:grid;grid-template-columns:54px minmax(0,1fr);gap:12px;padding:12px 14px;border-top:1px solid var(--line);align-items:start}
 .fl:first-child{border-top:0}
@@ -166,17 +160,12 @@ h1{font-family:var(--display);font-weight:600;font-size:clamp(24px,6.6vw,32px);l
 .trips .muted{color:var(--muted)}
 .near .flist{border-radius:12px}
 .fl .d .nd{font-size:11px;color:var(--muted);text-align:center;line-height:1.2}
-/* Можно пропустить: та же карточка, но приглушённая; вместо финала плашка «Финал у нас» с перечёркнутыми городами */
-.card.skip{border-style:dashed;border-color:var(--line-2)}
-.card.skip .olymp,.card.skip .due-date{color:var(--muted)}
-.card.skip .num{background:var(--sunk);color:var(--muted)}
-.skip-chip{font-size:12px;font-weight:600;color:var(--muted);border:1px dashed var(--line-2);border-radius:999px;padding:0 8px;line-height:20px;white-space:nowrap}
+/* Финал у нас, скорее всего, не будет: перечёркнутая метка города */
 .fin.nofin .fin-badge{color:var(--muted)}
 .fin.nofin .fin-date{color:var(--muted)}
 .v.none{border:1px dashed var(--line-2);color:var(--muted)}
 .pin-none .pin-body{fill:none;stroke:var(--muted);stroke-dasharray:3 2.2}
 .pin-none .pin-cross{stroke:var(--muted);stroke-width:1.6;stroke-linecap:round}
-.btn.ghost{background:transparent;color:var(--ink);border:1px solid var(--line-2)}
 .gr.skip .gl b{color:var(--muted)}
 .gr.skip .gb,.gr.skip .gcap{opacity:.4}
 .foot{font-size:12.5px;color:var(--muted);border-top:1px solid var(--line);padding-top:14px;display:grid;gap:3px}
@@ -296,9 +285,8 @@ h1{font-family:var(--display);font-weight:600;font-size:clamp(24px,6.6vw,32px);l
     return r;
   }
   var h = parseHash();
-  var state = { city: h.city || store.get('city', 'both'), tab: h.tab || 'hot', span: 'month', test: h.test, testTok: h.testTok, done: store.get('done', {}), month: null, sel: null };
+  var state = { city: h.city || store.get('city', 'both'), tab: h.tab || 'hot', span: 'month', test: h.test, testTok: h.testTok, open: {}, month: null, sel: null };
   if (['both', 'ekb', 'tmn'].indexOf(state.city) < 0) state.city = 'both';
-  if (!state.done || typeof state.done !== 'object') state.done = {};
   function clock() { return state.test || O.clockAt(new Date(), TZ); }
   function writeHash() {
     var tok = [state.city !== 'both' ? state.city : '', state.tab !== 'hot' ? state.tab : '', state.testTok].filter(Boolean).join('-') || 'hot';
@@ -306,55 +294,97 @@ h1{font-family:var(--display);font-weight:600;font-size:clamp(24px,6.6vw,32px);l
   }
 
   /* ---------- Карточка ---------- */
+  var IC = {
+    time: '<svg width="14" height="14" viewBox="0 0 16 16" aria-hidden="true"><circle cx="8" cy="8" r="6.3" fill="none" stroke="currentColor" stroke-width="1.6"/><path d="M8 4.6V8l2.4 1.6" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round"/></svg>',
+    online: '<svg width="14" height="14" viewBox="0 0 16 16" aria-hidden="true"><rect x="1.5" y="2.5" width="13" height="8.5" rx="1.5" fill="none" stroke="currentColor" stroke-width="1.6"/><path d="M5.5 14h5M8 11v3" stroke="currentColor" stroke-width="1.6" stroke-linecap="round"/></svg>',
+    place: '<svg width="14" height="14" viewBox="0 0 16 16" aria-hidden="true"><path d="M2 14.5h12M3.5 14.5V6L8 2.5 12.5 6v8.5M6.5 14.5v-4h3v4" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linejoin="round"/></svg>',
+    start: '<svg width="14" height="14" viewBox="0 0 16 16" aria-hidden="true"><rect x="1.8" y="2.8" width="12.4" height="11" rx="1.8" fill="none" stroke="currentColor" stroke-width="1.6"/><path d="M1.8 6.3h12.4M5 1.5v2.6M11 1.5v2.6" stroke="currentColor" stroke-width="1.6" stroke-linecap="round"/></svg>',
+    once: '<svg width="14" height="14" viewBox="0 0 16 16" aria-hidden="true"><circle cx="8" cy="8" r="6.3" fill="none" stroke="currentColor" stroke-width="1.6"/><path d="M8 5v6M6.6 6.2L8 5" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"/></svg>',
+    chev: '<svg width="14" height="14" viewBox="0 0 16 16" aria-hidden="true"><path d="M3.5 6l4.5 4.5L12.5 6" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"/></svg>'
+  };
+  /* Перечёркнутая метка площадки: финала в городе не было. */
+  var PIN_NONE = '<svg class="pin pin-none" width="16" height="20" viewBox="0 0 16 20" aria-hidden="true"><path class="pin-body" d="M8 1.2C4.6 1.2 1.9 3.9 1.9 7.2c0 4.4 6.1 11.4 6.1 11.4s6.1-7 6.1-11.4c0-3.3-2.7-6-6.1-6z"/><path class="pin-cross" d="M2 15L14 2"/></svg>';
+  var NEAR_IN = { chel: 'Челябинске', perm: 'Перми', ntag: 'Нижнем Тагиле' };
+
+  function isSkip(x) { return x.o.localOdds === 'unlikely'; }
+  function keep(arr) { return arr.filter(function (x) { return !isSkip(x); }); }
+  function skips(arr) { return arr.filter(isSkip); }
+  function mainRows(rowsList) { return rowsList.filter(function (ctx) { return ctx.o.localOdds !== 'unlikely'; }); }
+
+  /* Формат отбора: у тура берём его собственный, у регистрации — ближайшего тура этой олимпиады. */
+  function formatFor(x, c) {
+    if (x.kind === 'round') return x.e.format || null;
+    var a = x.it && x.it.a;
+    if (!a || ['register', 'check', 'round'].indexOf(a.mode) < 0) return null;
+    var e = x.o.events.filter(function (e) { return e.kind === 'qual' && e.format && (!e.e || !O.expired(e.e, e.endTime, c)); })[0];
+    return e ? e.format : null;
+  }
+  function factsHtml(f) {
+    if (!f) return '';
+    var out = [];
+    if (f.duration) out.push([IC.time, f.duration]);
+    if (f.where) out.push([/^онлайн/.test(f.where) ? IC.online : IC.place, f.where]);
+    if (f.start) out.push([IC.start, f.start]);
+    if (f.attempts) out.push([IC.once, f.attempts]);
+    return out.length ? '<div class="facts">' + out.map(function (x) { return '<span class="fact">' + x[0] + esc(x[1]) + '</span>'; }).join('') + '</div>' : '';
+  }
+  /* Одна строка про финал: когда и где; у «можно пропустить» перечёркнутая метка. */
+  function finLine(o, vs, skip) {
+    if (skip) {
+      var last = o.localLast || {};
+      return '<p class="finline">' + PIN_NONE + '<span><b>Финал у нас вряд ли</b> · ' + esc(vs.map(function (cv) { var v = last[cv[0]]; return O.CITY[cv[0]] + (!v || v === 'never' ? ': не было' : ': последний раз ' + v); }).join(', ')) + '</span></p>';
+    }
+    var f = O.finalOf(o), when = f.date ? O.fmtDay(f.date) + (f.tentative ? ' (предв.)' : '') : (vs.length ? 'дата не объявлена' : (o.final || 'дата не объявлена'));
+    var places = vs.map(function (cv) { var st = cv[1].state; return cv[2] || O.CITY[cv[0]] + (st === 'current' ? '' : ' (' + O.VLABEL[st] + ')'); });
+    var best = vs.length ? vs.map(function (cv) { return cv[1].state; }).sort(function (a, b) { return ['current', 'previous', 'general', 'reserve'].indexOf(a) - ['current', 'previous', 'general', 'reserve'].indexOf(b); })[0] : 'general';
+    return '<p class="finline">' + U.pin(best) + '<span>Финал <b>' + esc(when) + '</b>' + (places.length ? ' · ' + esc(places.join(', ')) : '') + '</span></p>';
+  }
+  /* Общая оболочка карточки. */
+  function shell(k) {
+    var open = !!state.open[k.key], did = 'd-' + k.key.replace(/[^a-z0-9-]/gi, '');
+    var cls = 'card' + (k.hot && !k.skip ? ' hot' : '') + (k.skip ? ' skip' : k.tag ? ' tag' : '');
+    var chip = k.skip ? '<span class="tagchip">можно пропустить</span>' : k.chip ? '<span class="tagchip">' + esc(k.chip) + '</span>' : '';
+    var hasMore = !!k.details;
+    return '<li class="' + cls + '">' +
+      '<div class="c-top"><span class="num" aria-hidden="true">' + k.n + '</span><span class="olymp">' + esc(k.o.short) + '</span>' + U.lvl(k.o) + chip + '</div>' +
+      '<div class="what"><h3 class="verb">' + esc(k.verb) + (k.flag ? ' <span class="chk">' + esc(k.flag) + '</span>' : '') + '</h3>' +
+      (k.due ? '<div class="due"><span class="due-date' + (k.tentative ? ' tentative' : '') + '">' + esc(k.due) + '</span><span class="left">' + esc(k.left || '') + '</span>' + (k.tentative ? '<span class="chk">уточнить</span>' : '') + '</div>' : '') + '</div>' +
+      (k.facts || '') + (k.finline || '') +
+      '<div class="acts">' + U.extLink(k.url, k.cta || 'Сайт олимпиады', 'btn' + (k.skip ? ' ghost' : '')) +
+      (hasMore ? '<button type="button" class="more" data-more="' + esc(k.key) + '" aria-expanded="' + open + '" aria-controls="' + did + '">Подробнее' + IC.chev + '</button>' : '') + '</div>' +
+      (hasMore ? '<div class="details" id="' + did + '"' + (open ? '' : ' hidden') + '>' + k.details + '</div>' : '') +
+      '</li>';
+  }
+  function tipsHtml(f, line) {
+    var t = [];
+    if (line) t.push(line);
+    if (f && f.tips) t = t.concat(f.tips);
+    return t.length ? '<ul class="tips">' + t.map(function (x) { return '<li>' + esc(x) + '</li>'; }).join('') + '</ul>' : '';
+  }
   function card(x, n, c) {
-    var o = x.o, done = !!state.done[x.key], verb, due, left, line = '', url, cta, contact = null, tentative = false;
+    var o = x.o, verb, due = '', left = '', line = '', url, cta, contact = null, tentative = false, flag = '';
     if (x.kind === 'round') {
       var e = x.e;
       verb = 'Написать: ' + O.lowerFirst(e.title);
       due = O.fmtRange(e.s, e.e) + ', ' + (e.s === e.e ? O.weekday(e.s) : O.weekday(e.s) + '–' + O.weekday(e.e));
-      left = O.roundLeft(e, c); line = e.note ? O.firstSentence(e.note) + '.' : ''; url = o.primary; cta = 'Сайт олимпиады'; tentative = e.uncertain;
+      left = O.roundLeft(e, c); line = e.note && !e.format ? O.firstSentence(e.note) + '.' : ''; url = o.primary; cta = 'Сайт олимпиады'; tentative = e.uncertain;
     } else {
       var a = x.it.a, cp = x.it.c;
       verb = cp.verb; line = cp.line; url = a.url; cta = a.cta; contact = cp.contact;
       if (x.kind === 'opening') { due = a.due ? O.fmtRange(a.openFrom, a.due) : 'с ' + O.fmtDay(a.openFrom); left = 'запись откроется'; }
       else if (a.due) { due = 'до ' + O.fmtDay(a.due) + (a.time ? ', ' + a.time : ''); left = O.leftText(a, c); tentative = x.it.st === 'check'; }
-      else { due = ''; left = ''; }
+      if (a.mode === 'finalReg') flag = 'если отбор пройден';
     }
-    var cls = 'card' + (x.hot ? ' hot' : '') + (x.ctx.tag ? ' tag' : '') + (done ? ' done' : '');
-    var top = '<div class="c-top"><span class="num" aria-hidden="true">' + (done ? U.ICON.check : n) + '</span><span class="olymp">' + esc(o.short) + '</span>' + U.lvl(o) + '</div>';
-    if (done) {
-      return '<li class="' + cls + '"><div class="cbody">' + top + '<h3 class="verb">' + esc(verb) + '</h3><div class="acts"><button type="button" class="done-btn" data-done="' + esc(x.key) + '" aria-pressed="true">' + U.ICON.check + 'Готово</button></div></div></li>';
-    }
-    if (isSkip(x)) {
-      top = '<div class="c-top"><span class="num" aria-hidden="true">' + n + '</span><span class="olymp">' + esc(o.short) + '</span>' + U.lvl(o) + '<span class="skip-chip">можно пропустить</span></div>';
-      return '<li class="card skip"><div class="cbody">' + top + '<h3 class="verb">' + esc(verb) + '</h3>' +
-        (due ? '<div class="due"><span class="due-date">' + esc(due) + '</span><span class="left">' + esc(left) + '</span></div>' : '') +
-        (line ? '<p class="key">' + esc(line) + '</p>' : '') +
-        noFinBlock(x.ctx) +
-        '<div class="acts">' + U.extLink(url, cta, 'btn ghost') + '<button type="button" class="done-btn" data-done="' + esc(x.key) + '" aria-pressed="false" aria-label="Отметить: готово">' + U.ICON.check + '</button></div>' +
-        '</div></li>';
-    }
-    var flag = x.it && x.it.a.mode === 'finalReg' ? ' <span class="chk">если отбор пройден</span>' : '';
-    return '<li class="' + cls + '"><div class="cbody">' + top +
-      '<h3 class="verb">' + esc(verb) + flag + '</h3>' +
-      (due ? '<div class="due"><span class="due-date' + (tentative ? ' tentative' : '') + '">' + esc(due) + '</span><span class="left">' + esc(left) + '</span>' + (tentative ? '<span class="chk">уточнить</span>' : '') + '</div>' : '') +
-      (line ? '<p class="key">' + esc(line) + '</p>' : '') +
-      U.finBlock(x.ctx) +
-      (contact ? '<p class="contact">Почта оргкомитета: <span class="mail">' + esc(contact) + '</span><button type="button" class="mini" data-copy="' + esc(contact) + '">Скопировать</button></p>' : '') +
-      '<div class="acts">' + U.extLink(url, cta, 'btn') + '<button type="button" class="done-btn" data-done="' + esc(x.key) + '" aria-pressed="false" aria-label="Отметить: готово">' + U.ICON.check + '</button></div>' +
-      '</div></li>';
+    var skip = isSkip(x), f = formatFor(x, c);
+    var details = tipsHtml(f, line) + (skip ? noFinBlock(x.ctx) : U.finBlock(x.ctx)) +
+      (contact ? '<p class="contact">Почта оргкомитета: <span class="mail">' + esc(contact) + '</span><button type="button" class="mini" data-copy="' + esc(contact) + '">Скопировать</button></p>' : '');
+    return shell({ key: x.key, n: n, o: o, verb: verb, due: due, left: left, tentative: tentative, flag: flag, hot: x.hot, skip: skip, tag: !!x.ctx.tag,
+      facts: factsHtml(f), finline: finLine(o, x.ctx.vs, skip), url: url, cta: cta, details: details });
   }
   function list(arr, c, emptyText) {
     return arr.length ? arr.map(function (x, i) { return card(x, i + 1, c); }).join('') : '<li class="empty">' + esc(emptyText) + '</li>';
   }
-  /* Финала в Екатеринбурге и Тюмени, скорее всего, не будет: по истории площадок за последние сезоны (localOdds в данных). */
-  function isSkip(x) { return x.o.localOdds === 'unlikely'; }
-  function keep(arr) { return arr.filter(function (x) { return !isSkip(x); }); }
-  function skips(arr) { return arr.filter(isSkip); }
-  function mainRows(rowsList) { return rowsList.filter(function (ctx) { return ctx.o.localOdds !== 'unlikely'; }); }
-  /* Перечёркнутая метка площадки: финала в городе не было. */
-  var PIN_NONE = '<svg class="pin pin-none" width="16" height="20" viewBox="0 0 16 20" aria-hidden="true"><path class="pin-body" d="M8 1.2C4.6 1.2 1.9 3.9 1.9 7.2c0 4.4 6.1 11.4 6.1 11.4s6.1-7 6.1-11.4c0-3.3-2.7-6-6.1-6z"/><path class="pin-cross" d="M2 15L14 2"/></svg>';
-  /* Плашка на месте «Заключительного этапа»: по городам, когда финал у нас был последний раз. */
+  /* Плашка «Финал у нас» в подробностях: по городам, когда финал был последний раз. */
   function noFinBlock(ctx) {
     var o = ctx.o, last = o.localLast || {};
     var rows = ctx.vs.map(function (cv) {
@@ -388,7 +418,7 @@ h1{font-family:var(--display);font-weight:600;font-size:clamp(24px,6.6vw,32px);l
       cardsWithSkip(arr, c, empty) + '</div>';
   }
   function setBadge(id, arr, red) {
-    var undone = keep(arr).filter(function (x) { return !state.done[x.key]; });
+    var undone = keep(arr);
     var b = $(id); b.textContent = undone.length || ''; b.hidden = !undone.length;
     b.className = 'badge' + (red && undone.length ? ' hot' : '');
   }
@@ -447,7 +477,6 @@ h1{font-family:var(--display);font-weight:600;font-size:clamp(24px,6.6vw,32px);l
 
   /* ---------- Ближайшие площадки (второй приоритет после Екатеринбурга и Тюмени) ---------- */
   var FROM = { ekb: ['fromEkb', 'из Екатеринбурга'], tmn: ['fromTmn', 'из Тюмени'] };
-  var NEAR_IN = { chel: 'Челябинске', perm: 'Перми', ntag: 'Нижнем Тагиле' };
   function nearChip(k, v) {
     var nc = (DATA.nearbyCities || {})[k] || { name: k };
     var place = v.name && v.name !== nc.name ? ', ' + v.name : '';
@@ -460,29 +489,23 @@ h1{font-family:var(--display);font-weight:600;font-size:clamp(24px,6.6vw,32px);l
     return '<div class="vrow">' + U.pin(v.state) + '<div><div class="vline"><span class="vcity">' + esc(nc.name) + '</span><span class="v ' + esc(v.state) + '">' + esc(O.VLABEL[v.state] || v.state) + '</span></div>' +
       (place ? '<div class="vplace">' + esc(place) + '</div>' : '') + '</div></div>';
   }
-  /* Олимпиада, у которой финал только на ближайшей площадке (сейчас ПВГ, Челябинск). */
+  /* Олимпиада, у которой финал только на ближайшей площадке (сейчас ПВГ, Челябинск): та же карточка. */
   function nearCards(o, c, n0) {
-    var nv = o.nearbyVenues || {};
-    var where = Object.keys(nv).map(function (k) { return NEAR_IN[k]; }).filter(Boolean);
-    var when = o.finalDate ? O.fmtDay(o.finalDate) : (o.final || 'дата не объявлена');
-    var fin = '<div class="fin weak" role="group" aria-label="Заключительный этап"><div class="fin-top"><div class="fin-title"><span class="fin-badge">' + U.ICON.pinBadge + '</span><div><div class="fin-label">Заключительный этап</div><div class="fin-date">' + esc(when) + '</div></div></div></div>' +
-      '<div class="vrows">' + Object.keys(nv).map(function (k) { return nearRow(k, nv[k]); }).join('') + '</div>' +
+    var nv = o.nearbyVenues || {}, keys = Object.keys(nv);
+    var where = keys.map(function (k) { return NEAR_IN[k]; }).filter(Boolean);
+    var vs = keys.map(function (k) { var v = nv[k], nm = ((DATA.nearbyCities || {})[k] || { name: k }).name; return [k, v, nm + (v.state === 'current' ? '' : ' (' + O.VLABEL[v.state] + ')')]; });
+    var fin = '<div class="fin weak" role="group" aria-label="Заключительный этап"><div class="fin-top"><div class="fin-title"><span class="fin-badge">' + U.ICON.pinBadge + '</span><div><div class="fin-label">Заключительный этап</div><div class="fin-date">' + esc(o.finalDate ? O.fmtDay(o.finalDate) : (o.final || 'дата не объявлена')) + '</div></div></div></div>' +
+      '<div class="vrows">' + keys.map(function (k) { return nearRow(k, nv[k]); }).join('') + '</div>' +
       '<p class="tag-note">' + U.ICON.dash + '<span>В Екатеринбурге и Тюмени финала нет' + (where.length ? ', только в ' + esc(where.join(' и ')) : '') + '</span></p></div>';
     return o.actions.map(function (a, i) {
-      var st = O.status(a, c), cp = O.copyFor(a), done = !!state.done[a.key], hot = O.isHot(a, st, c);
-      var top = '<div class="c-top"><span class="num" aria-hidden="true">' + (done ? U.ICON.check : n0 + i) + '</span><span class="olymp">' + esc(o.short) + '</span>' + U.lvl(o) + '</div>';
-      if (done) return '<li class="card tag done"><div class="cbody">' + top + '<h3 class="verb">' + esc(cp.verb) + '</h3><div class="acts"><button type="button" class="done-btn" data-done="' + esc(a.key) + '" aria-pressed="true">' + U.ICON.check + 'Готово</button></div></div></li>';
-      var due, left = '', tentative = false;
+      var st = O.status(a, c), cp = O.copyFor(a), due, left = '', tentative = false;
       if (st === 'expired') { due = 'до ' + O.fmtDay(a.due); left = 'срок прошёл'; }
       else if (st === 'later' && a.openFrom) { due = 'с ' + O.fmtDay(a.openFrom); left = O.distance(a.openFrom, c.day) === 1 ? 'запись откроется завтра' : 'запись откроется'; }
       else if (a.due) { due = 'до ' + O.fmtDay(a.due) + (a.time ? ', ' + a.time : ''); left = O.leftText(a, c); tentative = st === 'check'; }
       else { due = 'запись открыта'; left = 'срок закрытия не объявлен'; }
-      return '<li class="card tag' + (hot ? ' hot' : '') + '"><div class="cbody">' + top +
-        '<h3 class="verb">' + esc(cp.verb) + '</h3>' +
-        '<div class="due"><span class="due-date' + (tentative ? ' tentative' : '') + '">' + esc(due) + '</span><span class="left">' + esc(left) + '</span>' + (tentative ? '<span class="chk">уточнить</span>' : '') + '</div>' +
-        (cp.line ? '<p class="key">' + esc(cp.line) + '</p>' : '') + fin +
-        '<div class="acts">' + U.extLink(a.url || o.primary, a.cta || 'Сайт олимпиады', 'btn') + '<button type="button" class="done-btn" data-done="' + esc(a.key) + '" aria-pressed="false" aria-label="Отметить: готово">' + U.ICON.check + '</button></div>' +
-        '</div></li>';
+      var f = formatFor({ kind: 'action', it: { a: a }, o: o }, c);
+      return shell({ key: a.key, n: n0 + i, o: o, verb: cp.verb, due: due, left: left, tentative: tentative, hot: O.isHot(a, st, c), tag: true,
+        facts: factsHtml(f), finline: finLine(o, vs, false), url: a.url || o.primary, cta: a.cta, details: tipsHtml(f, cp.line) + fin });
     }).join('');
   }
   function renderNear(c) {
@@ -651,8 +674,13 @@ h1{font-family:var(--display);font-weight:600;font-size:clamp(24px,6.6vw,32px);l
     if (r.near) openNear();
   });
   document.addEventListener('click', function (e) {
-    var d = e.target.closest('[data-done]');
-    if (d) { var k = d.getAttribute('data-done'); if (state.done[k]) delete state.done[k]; else state.done[k] = true; store.set('done', state.done); render(); return; }
+    var mo = e.target.closest('[data-more]');
+    if (mo) {
+      var k = mo.getAttribute('data-more'), open = !state.open[k]; state.open[k] = open;
+      mo.setAttribute('aria-expanded', String(open));
+      var dt = document.getElementById(mo.getAttribute('aria-controls')); if (dt) dt.hidden = !open;
+      return;
+    }
     var g = e.target.closest('[data-g]');
     if (g) { showG(+g.getAttribute('data-g')); return; }
     var sp = e.target.closest('[data-span]');
