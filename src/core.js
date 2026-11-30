@@ -9,6 +9,13 @@
   var CITY = { ekb: 'Екатеринбург', tmn: 'Тюмень' };
   var CITY_IN = { ekb: 'Екатеринбурге', tmn: 'Тюмени' };
   var VLABEL = { current: '26/27', previous: 'было в 25/26', general: 'город в общем списке', reserve: 'не подтверждено' };
+  /* Пояснение ученику под городом: почему такая метка. Своё (поле why у площадки) или общее по метке. */
+  var VWHY = {
+    previous: 'Финал по физике был здесь в 2025/26. Список площадок 2026/27 ещё не вышел.',
+    general: 'Город есть в общем списке финалов, отдельной площадки по физике пока не названо.',
+    reserve: 'Финал по физике здесь пока не подтверждён.'
+  };
+  function venueWhy(v) { return v.why || VWHY[v.state] || ''; }
   var ACTIVE = ['urgent', 'open', 'check'];
   var DAY = 86400000;
 
@@ -404,7 +411,7 @@
   }
 
   var api = {
-    MONTHS: MONTHS, ROM: ROM, CITY: CITY, VLABEL: VLABEL, ACTIVE: ACTIVE,
+    MONTHS: MONTHS, ROM: ROM, CITY: CITY, VLABEL: VLABEL, venueWhy: venueWhy, ACTIVE: ACTIVE,
     stamp: stamp, distance: distance, addDays: addDays, fmtDay: fmtDay, fmtRange: fmtRange, dayNum: dayNum, monthName: monthName, weekday: weekday,
     plural: plural, clockAt: clockAt, expired: expired, status: status, isHot: isHot, leftText: leftText,
     copyFor: copyFor, context: context, rows: rows, tagNote: tagNote, items: items, groups: groups,

@@ -41,7 +41,16 @@ h1{font-family:var(--display);font-weight:600;font-size:clamp(24px,6.6vw,32px);l
 .empty{border:1px dashed var(--line-2);border-radius:var(--r);padding:14px 16px;color:var(--muted);font-size:14.5px}
 .cards{display:grid;gap:10px}
 /* Карточка: одна схема для всех. Шапка, что сделать, срок, короткие факты, строка про финал, кнопки. Остальное под «Подробнее». */
-.card{background:var(--surface);border:1px solid var(--line);border-radius:var(--r);padding:12px 14px;display:grid;gap:9px}
+.card{background:var(--surface);border:1px solid var(--line);border-radius:var(--r);padding:12px 14px;container-type:inline-size}
+.cbody,.cmain{display:grid;gap:9px;min-width:0}
+.side{display:none}
+/* Компьютер: плашка «Заключительный этап» всегда видна справа, как раньше; строка «Финал …» и копия в «Подробнее» не нужны. */
+@container (min-width:600px){
+  .card.has-side .cbody{grid-template-columns:minmax(0,1fr) 220px;column-gap:16px;align-items:start}
+  .card.has-side .cbody>.side{display:block}
+  .card.has-side .finline,.card.has-side .dfin,.card.has-side .fin-only{display:none}
+  .side .fin-top{flex-direction:column;gap:8px}
+}
 .card.tag,.card.skip{border-style:dashed;border-color:var(--line-2)}
 .c-top{display:flex;flex-wrap:wrap;align-items:center;gap:4px 8px;min-width:0}
 .num{width:24px;height:24px;border-radius:50%;display:grid;place-items:center;font-family:var(--display);font-weight:600;font-size:12px;background:var(--accent-soft);color:var(--accent);flex:none;font-variant-numeric:tabular-nums}
@@ -345,16 +354,20 @@ h1{font-family:var(--display);font-weight:600;font-size:clamp(24px,6.6vw,32px);l
     var open = !!state.open[k.key], did = 'd-' + k.key.replace(/[^a-z0-9-]/gi, '');
     var cls = 'card' + (k.hot && !k.skip ? ' hot' : '') + (k.skip ? ' skip' : k.tag ? ' tag' : '');
     var chip = k.skip ? '<span class="tagchip">можно пропустить</span>' : k.chip ? '<span class="tagchip">' + esc(k.chip) + '</span>' : '';
-    var hasMore = !!k.details;
-    return '<li class="' + cls + '">' +
+    /* k.fin — плашка «Заключительный этап». На узкой карточке она в «Подробнее», на широкой (компьютер) всегда справа. */
+    var rest = k.details || '', hasMore = !!(rest || k.fin);
+    var details = rest + (k.fin ? '<div class="dfin">' + k.fin + '</div>' : '');
+    var finOnly = !rest && !!k.fin;
+    return '<li class="' + cls + (k.fin ? ' has-side' : '') + '"><div class="cbody"><div class="cmain">' +
       '<div class="c-top"><span class="num" aria-hidden="true">' + k.n + '</span><span class="olymp">' + esc(k.o.short) + '</span>' + U.lvl(k.o) + chip + '</div>' +
       '<div class="what"><h3 class="verb">' + esc(k.verb) + (k.flag ? ' <span class="chk">' + esc(k.flag) + '</span>' : '') + '</h3>' +
       (k.due ? '<div class="due"><span class="due-date' + (k.tentative ? ' tentative' : '') + '">' + esc(k.due) + '</span><span class="left">' + esc(k.left || '') + '</span>' + (k.tentative ? '<span class="chk">уточнить</span>' : '') + '</div>' : '') + '</div>' +
       (k.facts || '') + (k.finline || '') +
       '<div class="acts">' + U.extLink(k.url, k.cta || 'Сайт олимпиады', 'btn' + (k.skip ? ' ghost' : '')) +
-      (hasMore ? '<button type="button" class="more" data-more="' + esc(k.key) + '" aria-expanded="' + open + '" aria-controls="' + did + '">Подробнее' + IC.chev + '</button>' : '') + '</div>' +
-      (hasMore ? '<div class="details" id="' + did + '"' + (open ? '' : ' hidden') + '>' + k.details + '</div>' : '') +
-      '</li>';
+      (hasMore ? '<button type="button" class="more' + (finOnly ? ' fin-only' : '') + '" data-more="' + esc(k.key) + '" aria-expanded="' + open + '" aria-controls="' + did + '">Подробнее' + IC.chev + '</button>' : '') + '</div>' +
+      (hasMore ? '<div class="details' + (finOnly ? ' fin-only' : '') + '" id="' + did + '"' + (open ? '' : ' hidden') + '>' + details + '</div>' : '') +
+      '</div>' + (k.fin ? '<div class="side">' + k.fin + '</div>' : '') +
+      '</div></li>';
   }
   function tipsHtml(f, line) {
     var t = [];
@@ -377,10 +390,10 @@ h1{font-family:var(--display);font-weight:600;font-size:clamp(24px,6.6vw,32px);l
       if (a.mode === 'finalReg') flag = 'если отбор пройден';
     }
     var skip = isSkip(x), f = formatFor(x, c);
-    var details = tipsHtml(f, line) + (skip ? noFinBlock(x.ctx) : U.finBlock(x.ctx)) +
+    var details = tipsHtml(f, line) +
       (contact ? '<p class="contact">Почта оргкомитета: <span class="mail">' + esc(contact) + '</span><button type="button" class="mini" data-copy="' + esc(contact) + '">Скопировать</button></p>' : '');
     return shell({ key: x.key, n: n, o: o, verb: verb, due: due, left: left, tentative: tentative, flag: flag, hot: x.hot, skip: skip, tag: !!x.ctx.tag,
-      facts: factsHtml(f), finline: finLine(o, x.ctx.vs, skip), url: url, cta: cta, details: details });
+      facts: factsHtml(f), finline: finLine(o, x.ctx.vs, skip), url: url, cta: cta, details: details, fin: skip ? noFinBlock(x.ctx) : U.finBlock(x.ctx) });
   }
   function list(arr, c, emptyText) {
     return arr.length ? arr.map(function (x, i) { return card(x, i + 1, c); }).join('') : '<li class="empty">' + esc(emptyText) + '</li>';
@@ -506,7 +519,7 @@ h1{font-family:var(--display);font-weight:600;font-size:clamp(24px,6.6vw,32px);l
       else { due = 'запись открыта'; left = 'срок закрытия не объявлен'; }
       var f = formatFor({ kind: 'action', it: { a: a }, o: o }, c);
       return shell({ key: a.key, n: n0 + i, o: o, verb: cp.verb, due: due, left: left, tentative: tentative, hot: O.isHot(a, st, c), tag: true,
-        facts: factsHtml(f), finline: finLine(o, vs, false), url: a.url || o.primary, cta: a.cta, details: tipsHtml(f, cp.line) + fin });
+        facts: factsHtml(f), finline: finLine(o, vs, false), url: a.url || o.primary, cta: a.cta, details: tipsHtml(f, cp.line), fin: fin });
     }).join('');
   }
   function renderNear(c) {

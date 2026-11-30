@@ -45,7 +45,7 @@
     var place = v.state !== 'reserve' && v.name && v.name !== O.CITY[c] ? v.name : '';
     return '<div class="vrow">' + pin(v.state) + '<div><div class="vline"><span class="vcity">' + esc(O.CITY[c]) + '</span><span class="v ' + esc(v.state) + '">' + esc(O.VLABEL[v.state] || v.state) + '</span></div>' +
       (place ? '<div class="vplace">' + esc(place) + '</div>' : '') +
-      (withDetail && v.detail ? '<div class="vdetail">' + esc(v.detail) + '</div>' : '') + '</div></div>';
+      (withDetail ? (v.detail ? '<div class="vdetail">' + esc(v.detail) + '</div>' : '') : (O.venueWhy(v) ? '<div class="vdetail">' + esc(O.venueWhy(v)) + '</div>' : '')) + '</div></div>';
   }
   /* Плашка «Заключительный этап»: когда, в каком городе, насколько это надёжно. */
   function finBlock(ctx, opts) {

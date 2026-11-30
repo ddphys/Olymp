@@ -140,7 +140,16 @@ h1{font-family:var(--display);font-weight:600;font-size:clamp(24px,6.6vw,32px);l
 .empty{border:1px dashed var(--line-2);border-radius:var(--r);padding:14px 16px;color:var(--muted);font-size:14.5px}
 .cards{display:grid;gap:10px}
 /* Карточка: одна схема для всех. Шапка, что сделать, срок, короткие факты, строка про финал, кнопки. Остальное под «Подробнее». */
-.card{background:var(--surface);border:1px solid var(--line);border-radius:var(--r);padding:12px 14px;display:grid;gap:9px}
+.card{background:var(--surface);border:1px solid var(--line);border-radius:var(--r);padding:12px 14px;container-type:inline-size}
+.cbody,.cmain{display:grid;gap:9px;min-width:0}
+.side{display:none}
+/* Компьютер: плашка «Заключительный этап» всегда видна справа, как раньше; строка «Финал …» и копия в «Подробнее» не нужны. */
+@container (min-width:600px){
+  .card.has-side .cbody{grid-template-columns:minmax(0,1fr) 220px;column-gap:16px;align-items:start}
+  .card.has-side .cbody>.side{display:block}
+  .card.has-side .finline,.card.has-side .dfin,.card.has-side .fin-only{display:none}
+  .side .fin-top{flex-direction:column;gap:8px}
+}
 .card.tag,.card.skip{border-style:dashed;border-color:var(--line-2)}
 .c-top{display:flex;flex-wrap:wrap;align-items:center;gap:4px 8px;min-width:0}
 .num{width:24px;height:24px;border-radius:50%;display:grid;place-items:center;font-family:var(--display);font-weight:600;font-size:12px;background:var(--accent-soft);color:var(--accent);flex:none;font-variant-numeric:tabular-nums}
@@ -512,12 +521,14 @@ h1{font-family:var(--display);font-weight:600;font-size:clamp(24px,6.6vw,32px);l
         "ekb": {
           "state": "previous",
           "name": "СУНЦ УрФУ",
-          "detail": "В 2025/26 принимал 7–11 кл."
+          "detail": "В 2025/26 принимал 7–11 кл.",
+          "why": "В 2025/26 эта площадка принимала 7–11 классы. Список площадок 2026/27 ещё не вышел."
         },
         "tmn": {
           "state": "previous",
           "name": "ФМШ",
-          "detail": "В 2025/26 принимала 7–10 кл.; 9 класс подходит"
+          "detail": "В 2025/26 принимала 7–10 кл.; 9 класс подходит",
+          "why": "В 2025/26 эта площадка принимала 7–10 классы, 9 класс подходит. Список площадок 2026/27 ещё не вышел."
         }
       },
       "category": "previous",
@@ -889,7 +900,8 @@ h1{font-family:var(--display);font-weight:600;font-size:clamp(24px,6.6vw,32px);l
         "ekb": {
           "state": "general",
           "name": "Екатеринбург",
-          "detail": "МИФИ подтвердил город в общем перечне финалов физики и математики 2025/26"
+          "detail": "МИФИ подтвердил город в общем перечне финалов физики и математики 2025/26",
+          "why": "В 2025/26 город был в общем списке финалов по физике и математике, отдельной площадки по физике не названо."
         },
         "tmn": {
           "state": "previous",
@@ -1430,7 +1442,8 @@ h1{font-family:var(--display);font-weight:600;font-size:clamp(24px,6.6vw,32px);l
         "ekb": {
           "state": "previous",
           "name": "Школа №130",
-          "detail": "ул. Студенческая, 26; физика 8–10 кл. в 2025/26"
+          "detail": "ул. Студенческая, 26; физика 8–10 кл. в 2025/26",
+          "why": "В 2025/26 финал по физике здесь был для 8–10 классов. Список площадок 2026/27 ещё не вышел."
         }
       },
       "category": "previous",
@@ -2005,12 +2018,14 @@ h1{font-family:var(--display);font-weight:600;font-size:clamp(24px,6.6vw,32px);l
         "ekb": {
           "state": "previous",
           "name": "УрФУ",
-          "detail": "ул. Мира, 21; финал по физике был в 2025/26. Площадки финала 2026/27 объявят после отбора"
+          "detail": "ул. Мира, 21; финал по физике был в 2025/26. Площадки финала 2026/27 объявят после отбора",
+          "why": "Финал по физике был здесь в 2025/26. Площадки 2026/27 объявят после отбора."
         },
         "tmn": {
-          "state": "reserve",
+          "state": "previous",
           "name": "Гимназия ТюмГУ",
-          "detail": "ул. Пржевальского, 37/1; финал по физике был в 2025/26. Площадки финала 2026/27 объявят после отбора"
+          "detail": "ул. Пржевальского, 37/1; финал по физике был в 2025/26. Площадки финала 2026/27 объявят после отбора",
+          "why": "Финал по физике был здесь в 2025/26. В Положении 2026/27 гимназия пока названа только по химии, площадки объявят после отбора."
         }
       },
       "category": "current",
@@ -2119,7 +2134,8 @@ h1{font-family:var(--display);font-weight:600;font-size:clamp(24px,6.6vw,32px);l
         "ekb": {
           "state": "previous",
           "name": "ФТИ УрФУ, ул. Мира, 21",
-          "detail": "Финал ОРМО по физике на площадке ФТИ УрФУ: 2019/20 (07.03.2020), 2021/22 (20.03.2022), 2022/23 (18.03.2023), 2023/24 (02.03.2024), 2024/25 (01.03.2025), 2025/26 (14.02.2026). План-график финала 2026/27 ТГУ утвердит к 12.02.2027."
+          "detail": "Финал ОРМО по физике на площадке ФТИ УрФУ: 2019/20 (07.03.2020), 2021/22 (20.03.2022), 2022/23 (18.03.2023), 2023/24 (02.03.2024), 2024/25 (01.03.2025), 2025/26 (14.02.2026). План-график финала 2026/27 ТГУ утвердит к 12.02.2027.",
+          "why": "Финал по физике проходит здесь почти каждый год с 2019/20, последний раз в 2025/26. План финала 2026/27 утвердят к 12 февраля."
         }
       },
       "category": "previous",
@@ -2241,7 +2257,8 @@ h1{font-family:var(--display);font-weight:600;font-size:clamp(24px,6.6vw,32px);l
         "tmn": {
           "state": "general",
           "name": "ТИУ",
-          "detail": "Вуз-организатор; физическая площадка и адрес требуют уточнения"
+          "detail": "Вуз-организатор; физическая площадка и адрес требуют уточнения",
+          "why": "Тюменский вуз — организатор олимпиады, но площадка финала по физике и адрес пока не названы."
         }
       },
       "category": "general",
@@ -2340,7 +2357,8 @@ h1{font-family:var(--display);font-weight:600;font-size:clamp(24px,6.6vw,32px);l
         "tmn": {
           "state": "general",
           "name": "ТюмГУ (ФЭИ)",
-          "detail": "ул. Ленина, 16. Официальный предварительный список общий для предметов"
+          "detail": "ул. Ленина, 16. Официальный предварительный список общий для предметов",
+          "why": "Город есть в предварительном официальном списке, но список общий для всех предметов."
         }
       },
       "category": "general",
@@ -2577,6 +2595,13 @@ h1{font-family:var(--display);font-weight:600;font-size:clamp(24px,6.6vw,32px);l
   var CITY = { ekb: 'Екатеринбург', tmn: 'Тюмень' };
   var CITY_IN = { ekb: 'Екатеринбурге', tmn: 'Тюмени' };
   var VLABEL = { current: '26/27', previous: 'было в 25/26', general: 'город в общем списке', reserve: 'не подтверждено' };
+  /* Пояснение ученику под городом: почему такая метка. Своё (поле why у площадки) или общее по метке. */
+  var VWHY = {
+    previous: 'Финал по физике был здесь в 2025/26. Список площадок 2026/27 ещё не вышел.',
+    general: 'Город есть в общем списке финалов, отдельной площадки по физике пока не названо.',
+    reserve: 'Финал по физике здесь пока не подтверждён.'
+  };
+  function venueWhy(v) { return v.why || VWHY[v.state] || ''; }
   var ACTIVE = ['urgent', 'open', 'check'];
   var DAY = 86400000;
 
@@ -2972,7 +2997,7 @@ h1{font-family:var(--display);font-weight:600;font-size:clamp(24px,6.6vw,32px);l
   }
 
   var api = {
-    MONTHS: MONTHS, ROM: ROM, CITY: CITY, VLABEL: VLABEL, ACTIVE: ACTIVE,
+    MONTHS: MONTHS, ROM: ROM, CITY: CITY, VLABEL: VLABEL, venueWhy: venueWhy, ACTIVE: ACTIVE,
     stamp: stamp, distance: distance, addDays: addDays, fmtDay: fmtDay, fmtRange: fmtRange, dayNum: dayNum, monthName: monthName, weekday: weekday,
     plural: plural, clockAt: clockAt, expired: expired, status: status, isHot: isHot, leftText: leftText,
     copyFor: copyFor, context: context, rows: rows, tagNote: tagNote, items: items, groups: groups,
@@ -3034,7 +3059,7 @@ h1{font-family:var(--display);font-weight:600;font-size:clamp(24px,6.6vw,32px);l
     var place = v.state !== 'reserve' && v.name && v.name !== O.CITY[c] ? v.name : '';
     return '<div class="vrow">' + pin(v.state) + '<div><div class="vline"><span class="vcity">' + esc(O.CITY[c]) + '</span><span class="v ' + esc(v.state) + '">' + esc(O.VLABEL[v.state] || v.state) + '</span></div>' +
       (place ? '<div class="vplace">' + esc(place) + '</div>' : '') +
-      (withDetail && v.detail ? '<div class="vdetail">' + esc(v.detail) + '</div>' : '') + '</div></div>';
+      (withDetail ? (v.detail ? '<div class="vdetail">' + esc(v.detail) + '</div>' : '') : (O.venueWhy(v) ? '<div class="vdetail">' + esc(O.venueWhy(v)) + '</div>' : '')) + '</div></div>';
   }
   /* Плашка «Заключительный этап»: когда, в каком городе, насколько это надёжно. */
   function finBlock(ctx, opts) {
@@ -3142,16 +3167,20 @@ h1{font-family:var(--display);font-weight:600;font-size:clamp(24px,6.6vw,32px);l
     var open = !!state.open[k.key], did = 'd-' + k.key.replace(/[^a-z0-9-]/gi, '');
     var cls = 'card' + (k.hot && !k.skip ? ' hot' : '') + (k.skip ? ' skip' : k.tag ? ' tag' : '');
     var chip = k.skip ? '<span class="tagchip">можно пропустить</span>' : k.chip ? '<span class="tagchip">' + esc(k.chip) + '</span>' : '';
-    var hasMore = !!k.details;
-    return '<li class="' + cls + '">' +
+    /* k.fin — плашка «Заключительный этап». На узкой карточке она в «Подробнее», на широкой (компьютер) всегда справа. */
+    var rest = k.details || '', hasMore = !!(rest || k.fin);
+    var details = rest + (k.fin ? '<div class="dfin">' + k.fin + '</div>' : '');
+    var finOnly = !rest && !!k.fin;
+    return '<li class="' + cls + (k.fin ? ' has-side' : '') + '"><div class="cbody"><div class="cmain">' +
       '<div class="c-top"><span class="num" aria-hidden="true">' + k.n + '</span><span class="olymp">' + esc(k.o.short) + '</span>' + U.lvl(k.o) + chip + '</div>' +
       '<div class="what"><h3 class="verb">' + esc(k.verb) + (k.flag ? ' <span class="chk">' + esc(k.flag) + '</span>' : '') + '</h3>' +
       (k.due ? '<div class="due"><span class="due-date' + (k.tentative ? ' tentative' : '') + '">' + esc(k.due) + '</span><span class="left">' + esc(k.left || '') + '</span>' + (k.tentative ? '<span class="chk">уточнить</span>' : '') + '</div>' : '') + '</div>' +
       (k.facts || '') + (k.finline || '') +
       '<div class="acts">' + U.extLink(k.url, k.cta || 'Сайт олимпиады', 'btn' + (k.skip ? ' ghost' : '')) +
-      (hasMore ? '<button type="button" class="more" data-more="' + esc(k.key) + '" aria-expanded="' + open + '" aria-controls="' + did + '">Подробнее' + IC.chev + '</button>' : '') + '</div>' +
-      (hasMore ? '<div class="details" id="' + did + '"' + (open ? '' : ' hidden') + '>' + k.details + '</div>' : '') +
-      '</li>';
+      (hasMore ? '<button type="button" class="more' + (finOnly ? ' fin-only' : '') + '" data-more="' + esc(k.key) + '" aria-expanded="' + open + '" aria-controls="' + did + '">Подробнее' + IC.chev + '</button>' : '') + '</div>' +
+      (hasMore ? '<div class="details' + (finOnly ? ' fin-only' : '') + '" id="' + did + '"' + (open ? '' : ' hidden') + '>' + details + '</div>' : '') +
+      '</div>' + (k.fin ? '<div class="side">' + k.fin + '</div>' : '') +
+      '</div></li>';
   }
   function tipsHtml(f, line) {
     var t = [];
@@ -3174,10 +3203,10 @@ h1{font-family:var(--display);font-weight:600;font-size:clamp(24px,6.6vw,32px);l
       if (a.mode === 'finalReg') flag = 'если отбор пройден';
     }
     var skip = isSkip(x), f = formatFor(x, c);
-    var details = tipsHtml(f, line) + (skip ? noFinBlock(x.ctx) : U.finBlock(x.ctx)) +
+    var details = tipsHtml(f, line) +
       (contact ? '<p class="contact">Почта оргкомитета: <span class="mail">' + esc(contact) + '</span><button type="button" class="mini" data-copy="' + esc(contact) + '">Скопировать</button></p>' : '');
     return shell({ key: x.key, n: n, o: o, verb: verb, due: due, left: left, tentative: tentative, flag: flag, hot: x.hot, skip: skip, tag: !!x.ctx.tag,
-      facts: factsHtml(f), finline: finLine(o, x.ctx.vs, skip), url: url, cta: cta, details: details });
+      facts: factsHtml(f), finline: finLine(o, x.ctx.vs, skip), url: url, cta: cta, details: details, fin: skip ? noFinBlock(x.ctx) : U.finBlock(x.ctx) });
   }
   function list(arr, c, emptyText) {
     return arr.length ? arr.map(function (x, i) { return card(x, i + 1, c); }).join('') : '<li class="empty">' + esc(emptyText) + '</li>';
@@ -3303,7 +3332,7 @@ h1{font-family:var(--display);font-weight:600;font-size:clamp(24px,6.6vw,32px);l
       else { due = 'запись открыта'; left = 'срок закрытия не объявлен'; }
       var f = formatFor({ kind: 'action', it: { a: a }, o: o }, c);
       return shell({ key: a.key, n: n0 + i, o: o, verb: cp.verb, due: due, left: left, tentative: tentative, hot: O.isHot(a, st, c), tag: true,
-        facts: factsHtml(f), finline: finLine(o, vs, false), url: a.url || o.primary, cta: a.cta, details: tipsHtml(f, cp.line) + fin });
+        facts: factsHtml(f), finline: finLine(o, vs, false), url: a.url || o.primary, cta: a.cta, details: tipsHtml(f, cp.line), fin: fin });
     }).join('');
   }
   function renderNear(c) {
