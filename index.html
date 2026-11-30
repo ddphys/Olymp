@@ -2687,7 +2687,7 @@ h1{font-family:var(--display);font-weight:600;font-size:clamp(24px,6.6vw,32px);l
     if (!vs.length) return null;
     var reserveCity = !vs.some(function (x) { return x[1].state !== 'reserve'; });
     var tag = o.track === 'watch' ? 'watch' : (o.track === 'reserve' || reserveCity) ? 'reserve' : null;
-    return { o: o, vs: vs, tag: tag };
+    return { o: o, vs: vs, tag: tag, city: city };
   }
   function rows(data, city, opts) {
     return data.olympiads.map(function (o) { return context(o, city, opts); }).filter(Boolean);
@@ -3013,17 +3013,23 @@ h1{font-family:var(--display);font-weight:600;font-size:clamp(24px,6.6vw,32px);l
   function pin(state) {
     return '<svg class="pin pin-' + esc(state) + '" width="16" height="20" viewBox="0 0 16 20" aria-hidden="true"><path class="pin-body" d="M8 1.2C4.6 1.2 1.9 3.9 1.9 7.2c0 4.4 6.1 11.4 6.1 11.4s6.1-7 6.1-11.4c0-3.3-2.7-6-6.1-6z"/><circle class="pin-dot" cx="8" cy="7.2" r="2.3"/></svg>';
   }
-  /* Мини-карта: Екатеринбург на западе, Тюмень на востоке; город финала подсвечен. */
-  function miniMap(vs) {
+  /* Мини-карта: Екатеринбург на западе, Тюмень на востоке; город финала подсвечен.
+     Если выбран один город (only = 'ekb' | 'tmn'), второй город на карте не рисуется. */
+  function miniMap(vs, only) {
     var st = {};
     vs.forEach(function (x) { st[x[0]] = x[1].state; });
     function dot(cx, s) {
       if (!s) return '<circle class="mm-off" cx="' + cx + '" cy="14" r="3.5"/>';
       return (s === 'current' ? '<circle class="mm-halo" cx="' + cx + '" cy="14" r="11"/>' : '') + '<circle class="mm-' + s + '" cx="' + cx + '" cy="14" r="6"/>';
     }
+    function label(cx, c) {
+      return '<text x="' + cx + '" y="36" text-anchor="middle"' + (st[c] ? '' : ' class="off"') + '>' + (c === 'ekb' ? 'Екб' : 'Тюмень') + '</text>';
+    }
+    if (only === 'ekb' || only === 'tmn') {
+      return '<svg class="minimap one" viewBox="0 0 124 40" aria-hidden="true">' + dot(62, st[only]) + label(62, only) + '</svg>';
+    }
     return '<svg class="minimap" viewBox="0 0 124 40" aria-hidden="true"><path class="mm-road" d="M20 14 Q62 2 104 14"/>' + dot(20, st.ekb) + dot(104, st.tmn) +
-      '<text x="20" y="36" text-anchor="middle"' + (st.ekb ? '' : ' class="off"') + '>Екб</text>' +
-      '<text x="104" y="36" text-anchor="middle"' + (st.tmn ? '' : ' class="off"') + '>Тюмень</text></svg>';
+      label(20, 'ekb') + label(104, 'tmn') + '</svg>';
   }
   function venueHtml(cv, withDetail) {
     var c = cv[0], v = cv[1];
@@ -3040,7 +3046,7 @@ h1{font-family:var(--display);font-weight:600;font-size:clamp(24px,6.6vw,32px);l
     var sub = f.date && f.tentative ? 'дата предварительная' : '';
     return '<div class="fin' + (ctx.tag ? ' weak' : '') + '" role="group" aria-label="Заключительный этап">' +
       '<div class="fin-top"><div class="fin-title"><span class="fin-badge">' + ICON.pinBadge + '</span><div><div class="fin-label">Заключительный этап</div>' +
-      '<div class="fin-date">' + esc(when) + (sub ? '<small>' + esc(sub) + '</small>' : '') + '</div></div></div>' + (opts.noMap ? '' : miniMap(ctx.vs)) + '</div>' +
+      '<div class="fin-date">' + esc(when) + (sub ? '<small>' + esc(sub) + '</small>' : '') + '</div></div></div>' + (opts.noMap ? '' : miniMap(ctx.vs, ctx.city)) + '</div>' +
       '<div class="vrows">' + ctx.vs.map(function (cv) { return venueHtml(cv, opts.detail); }).join('') + '</div>' +
       (ctx.tag ? '<p class="tag-note">' + ICON.dash + '<span>' + esc(O.tagNote(ctx)) + '</span></p>' : '') + '</div>';
   }
@@ -3186,7 +3192,7 @@ h1{font-family:var(--display);font-weight:600;font-size:clamp(24px,6.6vw,32px);l
       return '<div class="vrow">' + PIN_NONE + '<div><div class="vline"><span class="vcity">' + esc(O.CITY[cv[0]]) + '</span><span class="v none">' + esc(txt) + '</span></div></div></div>';
     }).join('');
     return '<div class="fin weak nofin" role="group" aria-label="Финал у нас">' +
-      '<div class="fin-top"><div class="fin-title"><span class="fin-badge">' + PIN_NONE + '</span><div><div class="fin-label">Финал у нас</div><div class="fin-date">скорее всего, не будет</div></div></div>' + U.miniMap([]) + '</div>' +
+      '<div class="fin-top"><div class="fin-title"><span class="fin-badge">' + PIN_NONE + '</span><div><div class="fin-label">Финал у нас</div><div class="fin-date">скорее всего, не будет</div></div></div>' + U.miniMap([], ctx.city) + '</div>' +
       '<div class="vrows">' + rows + '</div>' +
       (o.localOddsNote ? '<p class="tag-note">' + U.ICON.dash + '<span>' + esc(o.localOddsNote) + '</span></p>' : '') + '</div>';
   }

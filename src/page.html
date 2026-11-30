@@ -392,7 +392,7 @@ h1{font-family:var(--display);font-weight:600;font-size:clamp(24px,6.6vw,32px);l
       return '<div class="vrow">' + PIN_NONE + '<div><div class="vline"><span class="vcity">' + esc(O.CITY[cv[0]]) + '</span><span class="v none">' + esc(txt) + '</span></div></div></div>';
     }).join('');
     return '<div class="fin weak nofin" role="group" aria-label="Финал у нас">' +
-      '<div class="fin-top"><div class="fin-title"><span class="fin-badge">' + PIN_NONE + '</span><div><div class="fin-label">Финал у нас</div><div class="fin-date">скорее всего, не будет</div></div></div>' + U.miniMap([]) + '</div>' +
+      '<div class="fin-top"><div class="fin-title"><span class="fin-badge">' + PIN_NONE + '</span><div><div class="fin-label">Финал у нас</div><div class="fin-date">скорее всего, не будет</div></div></div>' + U.miniMap([], ctx.city) + '</div>' +
       '<div class="vrows">' + rows + '</div>' +
       (o.localOddsNote ? '<p class="tag-note">' + U.ICON.dash + '<span>' + esc(o.localOddsNote) + '</span></p>' : '') + '</div>';
   }

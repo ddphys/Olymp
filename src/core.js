@@ -120,7 +120,7 @@
     if (!vs.length) return null;
     var reserveCity = !vs.some(function (x) { return x[1].state !== 'reserve'; });
     var tag = o.track === 'watch' ? 'watch' : (o.track === 'reserve' || reserveCity) ? 'reserve' : null;
-    return { o: o, vs: vs, tag: tag };
+    return { o: o, vs: vs, tag: tag, city: city };
   }
   function rows(data, city, opts) {
     return data.olympiads.map(function (o) { return context(o, city, opts); }).filter(Boolean);
