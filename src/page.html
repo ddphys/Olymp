@@ -1,0 +1,628 @@
+<title>Мои олимпиады по физике</title>
+<meta name="description" content="Что сделать сейчас: регистрации, отборы и финалы олимпиад РСОШ по физике для 9 класса, 2026/27.">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Golos+Text:wght@400;500;600;700&family=Unbounded:wght@500;600&display=swap">
+<style>
+/*__UICSS__*/
+/* Узкая колонка, вкладки, короткие карточки дел; календарь отдельной вкладкой. */
+body{font-size:16px}
+body::before{content:"";position:fixed;inset:0 0 auto;height:env(safe-area-inset-top,0px);z-index:30;background:var(--bg)}
+.page{max-width:720px;margin:0 auto;padding-left:max(16px, env(safe-area-inset-left, 0px));padding-right:max(16px, env(safe-area-inset-right, 0px));padding-block:18px 56px;display:grid;gap:18px}
+.page.wide{max-width:1100px}
+.top{display:grid;gap:12px}
+.top-row{display:flex;justify-content:space-between;align-items:flex-start;gap:12px}
+.eyebrow{font-size:12px;font-weight:600;letter-spacing:.08em;text-transform:uppercase;color:var(--muted)}
+h1{font-family:var(--display);font-weight:600;font-size:clamp(24px,6.6vw,32px);line-height:1.1;letter-spacing:-.015em;margin-top:4px}
+.clock{font-size:14px;color:var(--muted)}
+.clock b{color:var(--ink);font-weight:600;font-variant-numeric:tabular-nums}
+.test-flag{display:inline-block;margin-left:6px;font-size:12px;font-weight:600;color:var(--hot);border:1px solid currentColor;border-radius:999px;padding:0 8px}
+.icon-btn{width:44px;height:44px;border-radius:50%;border:1px solid var(--line);background:var(--surface);display:grid;place-items:center;color:var(--ink);flex:none}
+.seg{display:flex;gap:4px;padding:4px;background:var(--sunk);border-radius:14px}
+.seg button{flex:1 1 auto;min-height:40px;border:0;background:transparent;border-radius:10px;font-weight:600;font-size:14px;color:var(--muted);padding:0 8px}
+.seg button[aria-pressed="true"]{background:var(--surface);color:var(--ink);box-shadow:0 0 0 1px var(--line)}
+.tabs{position:sticky;top:env(safe-area-inset-top,0px);z-index:20;background:var(--bg);display:flex;gap:2px;border-bottom:1px solid var(--line);overflow-x:auto;scrollbar-width:none}
+.tabs::-webkit-scrollbar{display:none}
+@media (max-width:560px){.tabs{-webkit-mask-image:linear-gradient(90deg,#000 85%,transparent);mask-image:linear-gradient(90deg,#000 85%,transparent)}.tabs .tab:last-child{margin-right:24px}}
+.tab{flex:1 0 auto;min-height:48px;border:0;background:transparent;font-weight:600;font-size:14.5px;color:var(--muted);padding:0 6px;border-bottom:2.5px solid transparent;display:inline-flex;align-items:center;justify-content:center;gap:6px;white-space:nowrap}
+.tab[aria-selected="true"]{color:var(--ink);border-bottom-color:var(--ink)}
+.badge{font-size:12px;font-weight:700;min-width:20px;height:20px;border-radius:10px;display:inline-grid;place-items:center;padding:0 6px;background:var(--sunk);color:var(--ink)}
+.badge.hot{background:var(--hot);color:#fff}
+.panel{display:grid;gap:22px}
+.blk{display:grid;gap:10px}
+.bh{display:flex;align-items:center;gap:12px}
+.bn{width:32px;height:32px;border-radius:10px;display:grid;place-items:center;font-family:var(--display);font-weight:600;font-size:15px;background:var(--ink);color:var(--bg);flex:none}
+.bh.later .bn{background:transparent;color:var(--muted);border:2px solid var(--line-2)}
+.bh h2{font-family:var(--display);font-weight:600;font-size:19px;line-height:1.2}
+.bh p{font-size:13px;color:var(--muted)}
+.sub{font-size:12px;font-weight:700;letter-spacing:.08em;text-transform:uppercase;color:var(--muted)}
+.note-box{background:var(--sunk);border-radius:12px;padding:10px 14px;font-size:14px}
+.gone{border:1px solid var(--hot);background:var(--hot-soft);color:var(--hot);border-radius:12px;padding:10px 14px;font-size:14.5px}
+.empty{border:1px dashed var(--line-2);border-radius:var(--r);padding:14px 16px;color:var(--muted);font-size:14.5px}
+.cards{display:grid;gap:10px}
+.card{container-type:inline-size;background:var(--surface);border:1px solid var(--line);border-radius:var(--r);padding:14px}
+.card.tag{border-style:dashed;border-color:var(--line-2)}
+.cbody{display:grid;gap:7px}
+.c-top{display:flex;flex-wrap:wrap;align-items:center;gap:4px 10px}
+.num{width:26px;height:26px;border-radius:50%;display:grid;place-items:center;font-family:var(--display);font-weight:600;font-size:13px;background:var(--accent-soft);color:var(--accent);flex:none;font-variant-numeric:tabular-nums}
+.card.hot .num{background:var(--hot-soft);color:var(--hot)}
+.olymp{font-weight:700;font-size:15.5px}
+.verb{font-size:17px;font-weight:700;line-height:1.25}
+.due{display:flex;flex-wrap:wrap;align-items:baseline;gap:0 10px}
+.due-date{font-family:var(--display);font-weight:600;font-size:21px;line-height:1.2;letter-spacing:-.01em;font-variant-numeric:tabular-nums}
+.due-date.tentative{text-decoration:underline dotted var(--line-2) 2px;text-underline-offset:5px}
+.left{font-size:13.5px;font-weight:600;color:var(--muted)}
+.card.hot .due-date,.card.hot .left{color:var(--hot)}
+.chk{font-size:12px;font-weight:600;color:var(--muted);border:1px dashed var(--line-2);border-radius:999px;padding:0 8px;vertical-align:middle}
+.key{font-size:14.5px;line-height:1.45}
+.contact{display:flex;flex-wrap:wrap;align-items:center;gap:4px 10px;font-size:13.5px;color:var(--muted)}
+.contact .mail{color:var(--ink);font-weight:600;user-select:all;overflow-wrap:anywhere}
+.mini{min-height:34px;padding:0 12px;border:1px solid var(--line);border-radius:10px;background:transparent;font-size:13px;font-weight:600}
+.acts{display:flex;gap:8px;margin-top:2px}
+.btn{flex:1;display:flex;align-items:center;justify-content:center;gap:8px;min-height:46px;padding:8px 14px;border-radius:12px;background:var(--accent);color:var(--on-accent);font-weight:600;font-size:15px;text-decoration:none;text-align:center}
+.btn:hover{filter:brightness(1.08)}
+.done-btn{min-width:46px;min-height:46px;border:1px solid var(--line);border-radius:12px;background:transparent;display:inline-flex;align-items:center;justify-content:center;gap:6px;padding:0 12px;font-size:14px;font-weight:500}
+.done-btn[aria-pressed="true"]{background:var(--ink);border-color:var(--ink);color:var(--bg)}
+.card.done{padding-block:10px;background:transparent}
+.card.done .verb{font-size:15px;font-weight:500;color:var(--muted);text-decoration:line-through}
+.card.done .num{background:var(--ink);color:var(--bg)}
+.card .fin{padding:9px 11px;gap:6px}
+.card .fin .minimap,.card .fin .vplace{display:none}
+.card .fin .fin-top,.card .fin .fin-title{align-items:center}
+.card .fin .fin-badge{width:24px;height:24px}
+.card .fin .fin-badge svg{width:12px;height:15px}
+.card .fin .fin-title>div{display:flex;flex-wrap:wrap;align-items:baseline;gap:0 8px}
+.card .fin .fin-date{font-size:14px;margin:0}
+.card .fin .fin-date small{display:inline;margin-left:6px}
+.card .fin .vrows{display:flex;flex-wrap:wrap;gap:4px 14px}
+.card .fin .vcity{font-size:14px}
+.card .fin .tag-note{font-size:12.5px}
+@container (min-width: 540px){
+  .cbody{grid-template-columns:minmax(0,1fr) 210px;column-gap:16px;align-items:start}
+  .cbody>*{grid-column:1}
+  .cbody>.fin{grid-column:2;grid-row:1 / span 6;padding:12px;gap:9px}
+  .card .fin .minimap,.card .fin .vplace{display:block}
+  .card .fin .vrows{display:grid;gap:7px}
+  .card .fin .fin-title>div{display:block}
+  .card .fin .fin-date small{display:block;margin-left:0}
+  .card .fin .fin-badge{width:28px;height:28px}
+}
+.flist{background:var(--surface);border:1px solid var(--line);border-radius:var(--r);overflow:hidden}
+.fl{display:grid;grid-template-columns:54px minmax(0,1fr);gap:12px;padding:12px 14px;border-top:1px solid var(--line);align-items:start}
+.fl:first-child{border-top:0}
+.fl .d{display:grid;justify-items:center;line-height:1.1}
+.fl .d b{font-family:var(--display);font-weight:600;font-size:20px;font-variant-numeric:tabular-nums}
+.fl .d small{font-size:11px;color:var(--muted)}
+.fl.tag .d b{color:var(--muted)}
+.fl .nm{display:flex;flex-wrap:wrap;gap:4px 10px;align-items:center;font-weight:700}
+.vchips{display:flex;flex-wrap:wrap;gap:4px 14px;margin-top:4px}
+.vc{display:inline-flex;align-items:center;gap:5px;font-size:13.5px}
+.vc .pin{width:12px;height:15px}
+.fnote{font-size:12.5px;color:var(--muted);margin-top:3px}
+.legend{display:grid;grid-template-columns:auto minmax(0,1fr);gap:6px 10px;align-items:center;font-size:13px;color:var(--muted)}
+.legend .lp{display:inline-flex;align-items:center;gap:6px;color:var(--ink);font-weight:600;white-space:nowrap}
+.undated{font-size:14px;color:var(--muted)}
+.undated b{color:var(--ink)}
+.gtools{display:flex;flex-wrap:wrap;align-items:center;justify-content:space-between;gap:10px}
+.gtools .seg{flex:0 1 auto}
+.gleg{display:flex;flex-wrap:wrap;gap:4px 16px;font-size:12.5px;color:var(--muted);align-items:center}
+.gleg span{display:inline-flex;gap:6px;align-items:center}
+.sw{display:inline-block;flex:none}
+.sw-q{width:22px;height:10px;border-radius:5px;background:var(--accent)}
+.sw-u{width:22px;height:10px;border-radius:5px;background:var(--accent-soft);border:1.5px dashed var(--accent)}
+.sw-d{width:10px;height:10px;transform:rotate(45deg);background:var(--ink);border-radius:2px;margin-inline:2px}
+.sw-fr{width:22px;height:8px;border-radius:4px;border:1.5px solid var(--ink)}
+.sw-x{width:14px;height:14px;background:var(--hot-soft);border:1px solid var(--hot);border-radius:3px}
+.gbox{background:var(--surface);border:1px solid var(--line);border-radius:var(--r);overflow:hidden}
+.ghint{font-size:12.5px;color:var(--muted);padding:8px 12px;border-bottom:1px solid var(--line);background:var(--sunk)}
+@media (min-width:760px){.ghint{display:none}}
+.gscroll{overflow-x:auto;overscroll-behavior-x:contain}
+.gt{--lab:118px;min-width:calc(var(--lab) + var(--w));position:relative}
+@media (min-width:760px){.gt{--lab:190px}}
+.gr{display:grid;grid-template-columns:var(--lab) minmax(var(--w),1fr);border-top:1px solid var(--line)}
+.gr:first-child{border-top:0}
+.gl{position:sticky;left:0;z-index:5;background:var(--surface);border-right:1px solid var(--line);padding:6px 8px;display:grid;align-content:center;gap:1px;min-width:0}
+.gl b{font-size:13px;line-height:1.2;overflow-wrap:anywhere}
+.gl small{font-size:11px;color:var(--muted);display:flex;gap:5px;align-items:center}
+.gtrack{position:relative;height:56px;overflow:hidden}
+.ghead .gtrack{height:46px;background:var(--sunk)}
+.ghead .gl{background:var(--sunk);font-size:11px;font-weight:700;letter-spacing:.06em;text-transform:uppercase;color:var(--muted)}
+.gday{position:absolute;top:0;bottom:0;font-size:10.5px;text-align:center;font-variant-numeric:tabular-nums;color:var(--muted);padding-top:22px}
+.gday.we{color:var(--ink);font-weight:700}
+.gmon{position:absolute;top:4px;font-size:11.5px;font-weight:700;white-space:nowrap;padding-left:4px;border-left:1px solid var(--line-2)}
+.gwe{position:absolute;top:0;bottom:0;background:var(--sunk);opacity:.7}
+.gclash{position:absolute;top:0;bottom:0;background:var(--hot-soft)}
+.ghead .gclash{top:auto;height:6px;bottom:0;background:var(--hot)}
+.gnow{position:absolute;top:0;bottom:0;border-left:2px solid var(--ink);z-index:3;pointer-events:none}
+.gb{position:absolute;padding:0;border:0;z-index:2;cursor:pointer}
+.gb:focus-visible{outline:2px solid var(--ink);outline-offset:3px}
+.gb-q{top:22px;height:14px;border-radius:7px;background:var(--accent);min-width:10px}
+.gb-q.unc{background:var(--accent-soft);border:1.5px dashed var(--accent)}
+.gb-q.hot{background:var(--hot)}
+.gb-fr{top:40px;height:8px;border-radius:4px;border:1.5px solid var(--ink);background:var(--surface);min-width:8px}
+.gb-d{top:40px;width:11px;height:11px;margin-left:-5.5px;transform:rotate(45deg);background:var(--ink);border-radius:2px}
+.gb-d.unc{background:var(--surface);border:1.5px dashed var(--ink)}
+.gb-d.hot{background:var(--hot)}
+.gb-f{top:16px;width:16px;height:20px;margin-left:-8px;background:none}
+.gcap{position:absolute;top:5px;font-size:10.5px;font-weight:600;white-space:nowrap;pointer-events:none;color:var(--ink)}
+.gcap.low{top:40px;color:var(--muted)}
+.gdetail{padding:12px 14px;border-top:1px solid var(--line);background:var(--sunk);font-size:14px;min-height:48px;display:grid;gap:4px}
+.gdetail .muted{color:var(--muted)}
+.gdetail a{font-weight:600;text-decoration:none;display:inline-flex;gap:5px;align-items:center}
+.gnodate{font-size:13px;color:var(--muted)}
+/* Ближайшие площадки: свёрнутый блок внизу «Финалов» */
+.near{background:var(--surface);border:1px solid var(--line);border-radius:var(--r);scroll-margin-top:64px}
+.near>summary{list-style:none;display:flex;align-items:center;gap:12px;padding:12px 14px;min-height:60px;cursor:pointer;border-radius:var(--r)}
+.near>summary::-webkit-details-marker{display:none}
+.near .bn{background:transparent;color:var(--muted);border:2px solid var(--line-2)}
+.near-h{flex:1;min-width:0;display:grid;gap:1px}
+.near-h b{font-family:var(--display);font-weight:600;font-size:17px;line-height:1.25}
+.near-h small{font-size:13px;color:var(--muted)}
+.chev{color:var(--muted);transition:transform .2s}
+.near[open] .chev{transform:rotate(180deg)}
+.near-body{display:grid;gap:12px;padding:14px;border-top:1px solid var(--line)}
+.trips{display:grid;gap:8px;font-size:14px}
+.trips li{display:grid;gap:1px}
+.trips .muted{color:var(--muted)}
+.near .flist{border-radius:12px}
+.fl .d .nd{font-size:11px;color:var(--muted);text-align:center;line-height:1.2}
+.foot{font-size:12.5px;color:var(--muted);border-top:1px solid var(--line);padding-top:14px;display:grid;gap:3px}
+@media (prefers-reduced-motion:reduce){*{transition:none!important;animation:none!important}}
+</style>
+
+<main class="page" id="page">
+  <header class="top">
+    <div class="top-row">
+      <div>
+        <p class="eyebrow">9 класс · сезон 2026/27</p>
+        <h1>Олимпиады по физике</h1>
+      </div>
+      <button type="button" class="icon-btn" id="theme" aria-label="Включить тёмную тему">
+        <svg width="20" height="20" viewBox="0 0 20 20" aria-hidden="true"><circle cx="10" cy="10" r="8" fill="none" stroke="currentColor" stroke-width="1.6"/><path d="M10 2a8 8 0 0 1 0 16z" fill="currentColor"/></svg>
+      </button>
+    </div>
+    <p class="clock" id="clock"></p>
+    <div class="seg" role="group" aria-label="Город финала">
+      <button type="button" data-city="both" aria-pressed="true">Оба города</button>
+      <button type="button" data-city="ekb" aria-pressed="false">Екатеринбург</button>
+      <button type="button" data-city="tmn" aria-pressed="false">Тюмень</button>
+    </div>
+  </header>
+
+  <nav class="tabs" role="tablist" aria-label="Разделы">
+    <button type="button" class="tab" role="tab" id="tab-hot" data-tab="hot" aria-controls="p-hot" aria-selected="true">Срочно<span class="badge" id="b-hot"></span></button>
+    <button type="button" class="tab" role="tab" id="tab-week" data-tab="week" aria-controls="p-week" aria-selected="false">На этой неделе<span class="badge" id="b-week"></span></button>
+    <button type="button" class="tab" role="tab" id="tab-later" data-tab="later" aria-controls="p-later" aria-selected="false">Потом<span class="badge" id="b-later"></span></button>
+    <button type="button" class="tab" role="tab" id="tab-finals" data-tab="finals" aria-controls="p-finals" aria-selected="false">Финалы</button>
+    <button type="button" class="tab" role="tab" id="tab-cal" data-tab="cal" aria-controls="p-cal" aria-selected="false">График</button>
+  </nav>
+
+  <section class="panel" id="p-hot" role="tabpanel" aria-labelledby="tab-hot">
+    <div id="gone"></div>
+    <div id="hot-body" class="panel"></div>
+  </section>
+
+  <section class="panel" id="p-week" role="tabpanel" aria-labelledby="tab-week" hidden>
+    <div id="week-body" class="panel"></div>
+  </section>
+
+  <section class="panel" id="p-later" role="tabpanel" aria-labelledby="tab-later" hidden>
+    <div id="later-body" class="panel" style="gap:16px"></div>
+  </section>
+
+  <section class="panel" id="p-finals" role="tabpanel" aria-labelledby="tab-finals" hidden>
+    <div class="bh"><span class="bn" aria-hidden="true"><svg width="13" height="16" viewBox="0 0 16 20"><path d="M8 1.2C4.6 1.2 1.9 3.9 1.9 7.2c0 4.4 6.1 11.4 6.1 11.4s6.1-7 6.1-11.4c0-3.3-2.7-6-6.1-6z" fill="none" stroke="currentColor" stroke-width="1.8"/><circle cx="8" cy="7.2" r="2.2" fill="currentColor"/></svg></span><div><h2>Заключительный этап: где и когда</h2><p>финал пишут очно, в городе площадки; попасть можно только через отбор</p></div></div>
+    <ul class="flist" id="final-list"></ul>
+    <p class="undated" id="undated"></p>
+    <div class="legend" id="legend"></div>
+    <details class="near" id="near">
+      <summary>
+        <span class="bn" aria-hidden="true"><svg width="16" height="14" viewBox="0 0 16 14"><circle cx="3" cy="11" r="2" fill="currentColor"/><circle cx="13" cy="3" r="2" fill="currentColor"/><path d="M4.6 9.6C7 8 6 5.5 8.5 4.6c1-.4 2-.6 2.8-.9" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-dasharray="2 2"/></svg></span>
+        <span class="near-h"><b>Ближайшие площадки</b><small>если поехать в Челябинск, Пермь или Нижний Тагил</small></span>
+        <svg class="chev" width="16" height="16" viewBox="0 0 16 16" aria-hidden="true"><path d="M3.5 6l4.5 4.5L12.5 6" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"/></svg>
+      </summary>
+      <div class="near-body" id="near-body"></div>
+    </details>
+  </section>
+
+  <section class="panel" id="p-cal" role="tabpanel" aria-labelledby="tab-cal" hidden>
+    <div class="bh"><span class="bn" aria-hidden="true"><svg width="16" height="14" viewBox="0 0 16 14"><rect x="1" y="1" width="8" height="3" rx="1.5" fill="currentColor"/><rect x="5" y="5.5" width="10" height="3" rx="1.5" fill="currentColor"/><rect x="3" y="10" width="6" height="3" rx="1.5" fill="currentColor"/></svg></span><div><h2>График отборов</h2><p>кто, когда и сколько длится; красным подсвечены дни, где туры накладываются</p></div></div>
+    <div class="gtools">
+      <div class="seg" role="group" aria-label="Период">
+        <button type="button" data-span="month" aria-pressed="true">5 недель</button>
+        <button type="button" data-span="season" aria-pressed="false">До финалов</button>
+      </div>
+    </div>
+    <div class="gleg"><span><i class="sw sw-q"></i>тур отбора</span><span><i class="sw sw-u"></i>даты уточнить</span><span><i class="sw sw-d"></i>дедлайн</span><span><i class="sw sw-fr"></i>запись на финал</span><span id="leg-pin"></span><span><i class="sw sw-x"></i>туры накладываются</span></div>
+    <div class="gbox">
+      <p class="ghint">Листайте график вправо, названия остаются слева.</p>
+      <div class="gscroll" id="gscroll"><div class="gt" id="gt"></div></div>
+      <div class="gdetail" id="gdetail" aria-live="polite"><span class="muted">Нажмите на полосу или отметку: покажу даты и что делать.</span></div>
+    </div>
+    <p class="gnodate" id="gnodate"></p>
+  </section>
+
+  <footer class="foot">
+    <span id="stamp"></span>
+    <span>Время везде уральское: Екатеринбург и Тюмень, UTC+5.</span>
+  </footer>
+</main>
+
+<script id="olymp-data" type="application/json">__DATA__</script>
+<script>
+/*__CORE__*/
+</script>
+<script>
+/*__UIJS__*/
+</script>
+<script>
+(function () {
+  'use strict';
+  var DATA = JSON.parse(document.getElementById('olymp-data').textContent);
+  var O = window.OLY, U = window.UI, esc = U.esc, TZ = DATA.timezone;
+  var $ = function (s) { return document.querySelector(s); };
+  var $$ = function (s) { return Array.prototype.slice.call(document.querySelectorAll(s)); };
+  var MON = ['янв', 'фев', 'мар', 'апр', 'мая', 'июн', 'июл', 'авг', 'сен', 'окт', 'ноя', 'дек'];
+  var MONTH_NOM = ['январь', 'февраль', 'март', 'апрель', 'май', 'июнь', 'июль', 'август', 'сентябрь', 'октябрь', 'ноябрь', 'декабрь'];
+  var TABS = ['hot', 'week', 'later', 'finals', 'cal'];
+  var store = {
+    get: function (k, f) { try { var v = localStorage.getItem('olymp9-' + k); return v == null ? f : JSON.parse(v); } catch (e) { return f; } },
+    set: function (k, v) { try { localStorage.setItem('olymp9-' + k, JSON.stringify(v)); } catch (e) { } }
+  };
+
+  /* Ссылка: #ekb, #tmn, вкладка #cal, ближайшие площадки #near, проверка даты #t20261202; вместе: #tmn-cal-t20261202 */
+  function parseHash() {
+    var r = { city: null, tab: null, test: null, testTok: null, near: false };
+    location.hash.replace(/^#/, '').split('-').forEach(function (t) {
+      if (t === 'ekb' || t === 'tmn' || t === 'both') r.city = t;
+      if (TABS.indexOf(t) >= 0) r.tab = t;
+      if (t === 'near') { r.tab = 'finals'; r.near = true; }
+      var m = /^t(\d{4})(\d{2})(\d{2})(\d{2})?(\d{2})?$/.exec(t);
+      if (m) { r.test = { day: m[1] + '-' + m[2] + '-' + m[3], time: (m[4] || '12') + ':' + (m[5] || '00') }; r.testTok = t; }
+    });
+    return r;
+  }
+  var h = parseHash();
+  var state = { city: h.city || store.get('city', 'both'), tab: h.tab || 'hot', span: 'month', test: h.test, testTok: h.testTok, done: store.get('done', {}), month: null, sel: null };
+  if (['both', 'ekb', 'tmn'].indexOf(state.city) < 0) state.city = 'both';
+  if (!state.done || typeof state.done !== 'object') state.done = {};
+  function clock() { return state.test || O.clockAt(new Date(), TZ); }
+  function writeHash() {
+    var tok = [state.city !== 'both' ? state.city : '', state.tab !== 'hot' ? state.tab : '', state.testTok].filter(Boolean).join('-') || 'hot';
+    try { if (location.hash.replace(/^#/, '') !== tok) location.hash = tok; } catch (e) { }
+  }
+
+  /* ---------- Карточка ---------- */
+  function card(x, n, c) {
+    var o = x.o, done = !!state.done[x.key], verb, due, left, line = '', url, cta, contact = null, tentative = false;
+    if (x.kind === 'round') {
+      var e = x.e;
+      verb = 'Написать: ' + O.lowerFirst(e.title);
+      due = O.fmtRange(e.s, e.e) + ', ' + (e.s === e.e ? O.weekday(e.s) : O.weekday(e.s) + '–' + O.weekday(e.e));
+      left = O.roundLeft(e, c); line = e.note ? O.firstSentence(e.note) + '.' : ''; url = o.primary; cta = 'Сайт олимпиады'; tentative = e.uncertain;
+    } else {
+      var a = x.it.a, cp = x.it.c;
+      verb = cp.verb; line = cp.line; url = a.url; cta = a.cta; contact = cp.contact;
+      if (x.kind === 'opening') { due = a.due ? O.fmtRange(a.openFrom, a.due) : 'с ' + O.fmtDay(a.openFrom); left = 'запись откроется'; }
+      else if (a.due) { due = 'до ' + O.fmtDay(a.due) + (a.time ? ', ' + a.time : ''); left = O.leftText(a, c); tentative = x.it.st === 'check'; }
+      else { due = ''; left = ''; }
+    }
+    var cls = 'card' + (x.hot ? ' hot' : '') + (x.ctx.tag ? ' tag' : '') + (done ? ' done' : '');
+    var top = '<div class="c-top"><span class="num" aria-hidden="true">' + (done ? U.ICON.check : n) + '</span><span class="olymp">' + esc(o.short) + '</span>' + U.lvl(o) + '</div>';
+    if (done) {
+      return '<li class="' + cls + '"><div class="cbody">' + top + '<h3 class="verb">' + esc(verb) + '</h3><div class="acts"><button type="button" class="done-btn" data-done="' + esc(x.key) + '" aria-pressed="true">' + U.ICON.check + 'Готово</button></div></div></li>';
+    }
+    var flag = x.it && x.it.a.mode === 'finalReg' ? ' <span class="chk">если отбор пройден</span>' : '';
+    return '<li class="' + cls + '"><div class="cbody">' + top +
+      '<h3 class="verb">' + esc(verb) + flag + '</h3>' +
+      (due ? '<div class="due"><span class="due-date' + (tentative ? ' tentative' : '') + '">' + esc(due) + '</span><span class="left">' + esc(left) + '</span>' + (tentative ? '<span class="chk">уточнить</span>' : '') + '</div>' : '') +
+      (line ? '<p class="key">' + esc(line) + '</p>' : '') +
+      U.finBlock(x.ctx) +
+      (contact ? '<p class="contact">Почта оргкомитета: <span class="mail">' + esc(contact) + '</span><button type="button" class="mini" data-copy="' + esc(contact) + '">Скопировать</button></p>' : '') +
+      '<div class="acts">' + U.extLink(url, cta, 'btn') + '<button type="button" class="done-btn" data-done="' + esc(x.key) + '" aria-pressed="false" aria-label="Отметить: готово">' + U.ICON.check + '</button></div>' +
+      '</div></li>';
+  }
+  function list(arr, c, emptyText) {
+    return arr.length ? arr.map(function (x, i) { return card(x, i + 1, c); }).join('') : '<li class="empty">' + esc(emptyText) + '</li>';
+  }
+
+  /* ---------- Сейчас и Потом ---------- */
+  /* Три уровня срочности: до 3 дней, до 7 дней, дальше. */
+  function tiers(rowsList, c) {
+    var p3 = O.plan(rowsList, c, 3), p7 = O.plan(rowsList, c, 7);
+    var hotKeys = {};
+    p3.reg.concat(p3.write).forEach(function (x) { hotKeys[x.key] = 1; });
+    var notHot = function (x) { return !hotKeys[x.key]; };
+    return { hotReg: p3.reg, hotWrite: p3.write, weekReg: p7.reg.filter(notHot), weekWrite: p7.write.filter(notHot), p: p7 };
+  }
+  function blk(n, title, sub, arr, c, empty, later) {
+    return '<div class="blk"><div class="bh' + (later ? ' later' : '') + '"><span class="bn" aria-hidden="true">' + n + '</span><div><h2>' + esc(title) + '</h2><p>' + esc(sub) + '</p></div></div>' +
+      '<ol class="cards">' + list(arr, c, empty) + '</ol></div>';
+  }
+  function setBadge(id, arr, red) {
+    var undone = arr.filter(function (x) { return !state.done[x.key]; });
+    var b = $(id); b.textContent = undone.length || ''; b.hidden = !undone.length;
+    b.className = 'badge' + (red && undone.length ? ' hot' : '');
+  }
+  function clusterNote(rowsList, c, maxDays) {
+    var cl = O.clusters(rowsList, c).filter(function (k) { return O.distance(k.start, c.day) <= maxDays; });
+    return cl.length ? '<p class="note-box">' + cl.map(function (k) {
+      return '<b>' + esc(O.fmtRange(k.start, k.end)) + ':</b> ' + k.items.length + ' ' + O.plural(k.items.length, 'отбор', 'отбора', 'отборов') + ' в одни дни. Разложите по дням заранее, на вкладке «График» видно накладки.';
+    }).join(' ') + '</p>' : '';
+  }
+  function renderNow(t, c, rowsList) {
+    var p = t.p;
+    $('#gone').innerHTML = p.expiredToday.length
+      ? '<p class="gone"><b>Сегодня закрылось:</b> ' + p.expiredToday.map(function (it) { return esc(it.o.short) + ', ' + esc(O.lowerFirst(it.c.verb)) + (it.a.time ? ' (в ' + esc(it.a.time) + ')' : ''); }).join('; ') + '.</p>' : '';
+    $('#hot-body').innerHTML =
+      blk('1', 'Зарегистрироваться срочно', 'закрывается в ближайшие 3 дня', t.hotReg, c, 'Срочных регистраций нет.') +
+      clusterNote(rowsList, c, 3) +
+      blk('2', 'Написать отборы срочно', 'туры и дедлайны в ближайшие 3 дня', t.hotWrite, c, 'Срочных отборов нет. Смотрите вкладку «На этой неделе».');
+    $('#week-body').innerHTML =
+      blk('1', 'Зарегистрироваться на этой неделе', 'закрывается через 4–7 дней', t.weekReg, c, 'На этой неделе больше регистраций нет.') +
+      clusterNote(rowsList, c, 7) +
+      blk('2', 'Написать отборы на этой неделе', 'туры и дедлайны через 4–7 дней', t.weekWrite, c, 'На этой неделе больше отборов нет.');
+    setBadge('#b-hot', t.hotReg.concat(t.hotWrite), true);
+    setBadge('#b-week', t.weekReg.concat(t.weekWrite), false);
+  }
+  function renderLater(p, c) {
+    var asX = function (it) { return { kind: 'action', it: it, o: it.o, ctx: it.ctx, key: it.a.key }; };
+    var part = function (t, arr) { return arr.length ? '<div class="blk"><h3 class="sub">' + t + '</h3><ol class="cards">' + list(arr, c, '') + '</ol></div>' : ''; };
+    var html = '<div class="bh later"><span class="bn" aria-hidden="true">3</span><div><h2>Потом</h2><p>сроки дальше недели: можно спокойно запланировать</p></div></div>' +
+      part('Регистрации позже', p.regLater) + part('Отборы позже', p.writeLater) + part('Если отбор пройден', p.ifPassed.map(asX)) + part('Ждём даты', p.waiting.map(asX));
+    $('#later-body').innerHTML = html;
+    var n = p.regLater.length + p.writeLater.length;
+    var b = $('#b-later'); b.textContent = n || ''; b.hidden = !n; b.className = 'badge';
+  }
+
+  /* ---------- Финалы ---------- */
+  function renderFinals(rowsList, c) {
+    var f = O.finals(rowsList, c);
+    $('#final-list').innerHTML = f.dated.map(function (x) {
+      var o = x.ctx.o, notes = [];
+      if (x.time) notes.push('начало в ' + x.time);
+      if (x.tentative) notes.push('дата предварительная');
+      if (!x.open) notes.push('отбор закончен');
+      if (x.same.length) notes.push('в тот же день: ' + x.same.map(function (s) { return s.ctx.o.short; }).join(', '));
+      if (x.ctx.tag) notes.push(O.lowerFirst(O.tagNote(x.ctx)));
+      return '<li class="fl' + (x.ctx.tag ? ' tag' : '') + '"><span class="d"><b>' + O.dayNum(x.date) + '</b><small>' + MON[+x.date.slice(5, 7) - 1] + ', ' + O.weekday(x.date) + '</small></span>' +
+        '<div><div class="nm">' + esc(o.short) + U.lvl(o) + '</div><div class="vchips">' +
+        x.ctx.vs.map(function (cv) { var v = cv[1]; var place = v.state !== 'reserve' && v.name && v.name !== O.CITY[cv[0]] ? ', ' + v.name : ''; return '<span class="vc">' + U.pin(v.state) + '<span><b>' + esc(O.CITY[cv[0]]) + '</b>' + esc(place) + '</span><span class="v ' + esc(v.state) + '">' + esc(O.VLABEL[v.state]) + '</span></span>'; }).join('') +
+        '</div>' + (notes.length ? '<p class="fnote">' + esc(notes.join(' · ')) + '</p>' : '') + '</div></li>';
+    }).join('') || '<li class="fl"><span></span><span class="fnote">Нет финалов для выбранного города.</span></li>';
+    $('#undated').innerHTML = f.undated.length ? '<b>Дата финала ещё не объявлена:</b> ' + esc(f.undated.map(function (x) { return x.o.short; }).join(', ')) + '.' : '';
+    $('#legend').innerHTML = [['current', 'площадка этого сезона'], ['previous', 'площадка прошлого сезона, новый список не вышел'], ['general', 'город назван, отдельной площадки по физике пока нет'], ['reserve', 'финала по физике в городе пока не видно']]
+      .map(function (x) { return '<span class="lp">' + U.pin(x[0]) + esc(O.VLABEL[x[0]]) + '</span><span>' + esc(x[1]) + '</span>'; }).join('');
+  }
+
+  /* ---------- Ближайшие площадки (второй приоритет после Екатеринбурга и Тюмени) ---------- */
+  var FROM = { ekb: ['fromEkb', 'из Екатеринбурга'], tmn: ['fromTmn', 'из Тюмени'] };
+  var NEAR_IN = { chel: 'Челябинске', perm: 'Перми', ntag: 'Нижнем Тагиле' };
+  function nearChip(k, v) {
+    var nc = (DATA.nearbyCities || {})[k] || { name: k };
+    var place = v.name && v.name !== nc.name ? ', ' + v.name : '';
+    return '<span class="vc">' + U.pin(v.state) + '<span><b>' + esc(nc.name) + '</b>' + esc(place) + '</span><span class="v ' + esc(v.state) + '">' + esc(O.VLABEL[v.state] || v.state) + '</span></span>';
+  }
+  /* Строка площадки в плашке финала: как U.venueHtml, но для ближайших городов. */
+  function nearRow(k, v) {
+    var nc = (DATA.nearbyCities || {})[k] || { name: k };
+    var place = v.name && v.name !== nc.name ? v.name : '';
+    return '<div class="vrow">' + U.pin(v.state) + '<div><div class="vline"><span class="vcity">' + esc(nc.name) + '</span><span class="v ' + esc(v.state) + '">' + esc(O.VLABEL[v.state] || v.state) + '</span></div>' +
+      (place ? '<div class="vplace">' + esc(place) + '</div>' : '') + '</div></div>';
+  }
+  /* Олимпиада, у которой финал только на ближайшей площадке (сейчас ПВГ, Челябинск). */
+  function nearCards(o, c, n0) {
+    var nv = o.nearbyVenues || {};
+    var where = Object.keys(nv).map(function (k) { return NEAR_IN[k]; }).filter(Boolean);
+    var when = o.finalDate ? O.fmtDay(o.finalDate) : (o.final || 'дата не объявлена');
+    var fin = '<div class="fin weak" role="group" aria-label="Заключительный этап"><div class="fin-top"><div class="fin-title"><span class="fin-badge">' + U.ICON.pinBadge + '</span><div><div class="fin-label">Заключительный этап</div><div class="fin-date">' + esc(when) + '</div></div></div></div>' +
+      '<div class="vrows">' + Object.keys(nv).map(function (k) { return nearRow(k, nv[k]); }).join('') + '</div>' +
+      '<p class="tag-note">' + U.ICON.dash + '<span>В Екатеринбурге и Тюмени финала нет' + (where.length ? ', только в ' + esc(where.join(' и ')) : '') + '</span></p></div>';
+    return o.actions.map(function (a, i) {
+      var st = O.status(a, c), cp = O.copyFor(a), done = !!state.done[a.key], hot = O.isHot(a, st, c);
+      var top = '<div class="c-top"><span class="num" aria-hidden="true">' + (done ? U.ICON.check : n0 + i) + '</span><span class="olymp">' + esc(o.short) + '</span>' + U.lvl(o) + '</div>';
+      if (done) return '<li class="card tag done"><div class="cbody">' + top + '<h3 class="verb">' + esc(cp.verb) + '</h3><div class="acts"><button type="button" class="done-btn" data-done="' + esc(a.key) + '" aria-pressed="true">' + U.ICON.check + 'Готово</button></div></div></li>';
+      var due, left = '', tentative = false;
+      if (st === 'expired') { due = 'до ' + O.fmtDay(a.due); left = 'срок прошёл'; }
+      else if (st === 'later' && a.openFrom) { due = 'с ' + O.fmtDay(a.openFrom); left = O.distance(a.openFrom, c.day) === 1 ? 'запись откроется завтра' : 'запись откроется'; }
+      else if (a.due) { due = 'до ' + O.fmtDay(a.due) + (a.time ? ', ' + a.time : ''); left = O.leftText(a, c); tentative = st === 'check'; }
+      else { due = 'запись открыта'; left = 'срок закрытия не объявлен'; }
+      return '<li class="card tag' + (hot ? ' hot' : '') + '"><div class="cbody">' + top +
+        '<h3 class="verb">' + esc(cp.verb) + '</h3>' +
+        '<div class="due"><span class="due-date' + (tentative ? ' tentative' : '') + '">' + esc(due) + '</span><span class="left">' + esc(left) + '</span>' + (tentative ? '<span class="chk">уточнить</span>' : '') + '</div>' +
+        (cp.line ? '<p class="key">' + esc(cp.line) + '</p>' : '') + fin +
+        '<div class="acts">' + U.extLink(a.url || o.primary, a.cta || 'Сайт олимпиады', 'btn') + '<button type="button" class="done-btn" data-done="' + esc(a.key) + '" aria-pressed="false" aria-label="Отметить: готово">' + U.ICON.check + '</button></div>' +
+        '</div></li>';
+    }).join('');
+  }
+  function renderNear(c) {
+    var NC = DATA.nearbyCities || {}, keys = Object.keys(NC);
+    $('#near').hidden = !keys.length;
+    if (!keys.length) return;
+    var froms = state.city === 'both' ? ['ekb', 'tmn'] : [state.city];
+    var trips = '<ul class="trips">' + keys.map(function (k) {
+      return '<li><b>' + esc(NC[k].name) + '</b>' + froms.map(function (f) {
+        var t = NC[k][FROM[f][0]];
+        return t ? '<span><span class="muted">' + esc(FROM[f][1]) + ':</span> ' + esc(t) + '</span>' : '';
+      }).join('') + '</li>';
+    }).join('') + '</ul>';
+    var only = DATA.olympiads.filter(function (o) { return o.track === 'nearby'; });
+    var others = DATA.olympiads.filter(function (o) {
+      return o.track !== 'nearby' && o.track !== 'done' && o.nearbyVenues && Object.keys(o.nearbyVenues).length && (!o.finalDate || o.finalDate >= c.day);
+    }).sort(function (a, b) { return (a.finalDate || '9999').localeCompare(b.finalDate || '9999') || a.level - b.level; });
+    var n = 1, cards = only.map(function (o) { var h = nearCards(o, c, n); n += o.actions.length; return h; }).join('');
+    var list = others.map(function (o) {
+      var d = o.finalDate, nv = o.nearbyVenues;
+      var home = froms.map(function (f) { var v = (o.venues || {})[f]; return O.CITY[f] + ': ' + (v ? O.VLABEL[v.state] : 'площадки нет'); });
+      if (d && !O.selectionOpen(o, c)) home.push('отбор закончен');
+      return '<li class="fl"><span class="d">' + (d ? '<b>' + O.dayNum(d) + '</b><small>' + MON[+d.slice(5, 7) - 1] + ', ' + O.weekday(d) + '</small>' : '<span class="nd">дата не объявлена</span>') + '</span>' +
+        '<div><div class="nm">' + esc(o.short) + U.lvl(o) + '</div><div class="vchips">' + Object.keys(nv).map(function (k) { return nearChip(k, nv[k]); }).join('') + '</div>' +
+        '<p class="fnote">' + esc(home.join(' · ')) + '</p></div></li>';
+    }).join('');
+    $('#near-body').innerHTML =
+      '<p class="key">Запасной вариант, если финала в Екатеринбурге или Тюмени нет или он неудобен. Дальние города сюда не входят.</p>' + trips +
+      (cards ? '<div class="blk"><h3 class="sub">Финал только здесь</h3><ol class="cards">' + cards + '</ol></div>' : '') +
+      (list ? '<div class="blk"><h3 class="sub">Ещё олимпиады с финалом рядом</h3><p class="fnote">Отбор у них тот же, что в списках дел. Другой город понадобится только на заключительном этапе.</p><ul class="flist">' + list + '</ul></div>' : '');
+  }
+
+  /* ---------- График (диаграмма Ганта) ---------- */
+  var GEV = [];
+  var KIND_RU = { qual: 'тур отбора', reg: 'дедлайн', finalReg: 'запись на финал', final: 'заключительный этап' };
+  function shortD(s) { return O.dayNum(s) + '.' + s.slice(5, 7); }
+  function renderGantt(rowsList, c) {
+    GEV = [];
+    var start = O.addDays(c.day, -2);
+    var end = state.span === 'month' ? O.addDays(start, 35) : '2027-03-20';
+    var days = O.distance(end, start);
+    var px = state.span === 'month' ? 30 : 9;
+    var W = Math.round(days * px);
+    var pos = function (s) { return 100 * O.distance(s, start) / days; };
+    var mid = function (s) { return 100 * (O.distance(s, start) + 0.5) / days; };
+    var dayW = 100 / days;
+    $('#gt').style.setProperty('--w', W + 'px');
+    /* накладки: дни, где идут туры двух и более олимпиад */
+    var load = {};
+    rowsList.forEach(function (ctx) {
+      ctx.o.events.forEach(function (e) {
+        if (e.kind !== 'qual' || !e.s || !e.e || O.distance(e.e, e.s) > 6) return;
+        for (var d = e.s; d <= e.e; d = O.addDays(d, 1)) { (load[d] = load[d] || {})[ctx.o.id] = 1; }
+      });
+    });
+    var bg = '', head = '';
+    for (var i = 0; i < days; i++) {
+      var d = O.addDays(start, i), wd = new Date(O.stamp(d)).getUTCDay(), we = wd === 0 || wd === 6;
+      if (we) bg += '<i class="gwe" style="left:' + pos(d) + '%;width:' + dayW + '%"></i>';
+      var clash = load[d] && Object.keys(load[d]).length > 1 && d >= c.day;
+      if (clash) bg += '<i class="gclash" style="left:' + pos(d) + '%;width:' + dayW + '%"></i>';
+      if (state.span === 'month' || O.dayNum(d) === 1 || wd === 1) head += '<span class="gday' + (we ? ' we' : '') + '" style="left:' + pos(d) + '%;width:' + (state.span === 'month' ? dayW : dayW * 3) + '%">' + O.dayNum(d) + '</span>';
+      if (O.dayNum(d) === 1 || i === 0) head += '<span class="gmon" style="left:' + pos(d) + '%">' + esc(MONTH_NOM[+d.slice(5, 7) - 1]) + '</span>';
+    }
+    var nowL = mid(c.day);
+    var html = '<div class="gr ghead"><div class="gl">Олимпиада</div><div class="gtrack">' + bg + head + '<i class="gnow" style="left:' + nowL + '%"></i></div></div>';
+    var rows = [], nodate = [];
+    rowsList.forEach(function (ctx) {
+      var o = ctx.o, marks = '', n = 0;
+      var add = function (e, i) {
+        var past = O.expired(e.e, e.endTime || e.time, c);
+        if (past || e.e < start || e.s >= end) return;
+        var id = GEV.push({ o: o, ctx: ctx, e: e }) - 1;
+        var lab = o.short + ': ' + e.title + ', ' + O.fmtRange(e.s, e.e);
+        var common = ' data-g="' + id + '" title="' + esc(lab) + '" aria-label="' + esc(lab) + '"';
+        var hot = O.distance(e.s, c.day) <= 2 && e.e >= c.day;
+        if (e.kind === 'qual' || e.kind === 'finalReg') {
+          var a = e.s < start ? start : e.s, b = O.addDays(e.e, 1) > end ? end : O.addDays(e.e, 1);
+          var L = pos(a), Wd = Math.max(dayW * 0.6, pos(b) - L);
+          var cls = e.kind === 'qual' ? 'gb gb-q' + (e.uncertain ? ' unc' : '') + (hot && O.distance(e.e, e.s) <= 6 ? ' hot' : '') : 'gb gb-fr';
+          marks += '<button type="button" class="' + cls + '" style="left:' + L + '%;width:' + Wd + '%"' + common + '></button>';
+          var cap = (e.kind === 'qual' ? O.lowerFirst(e.title) : 'запись на финал') + ' ' + (e.s === e.e ? shortD(e.s) : (e.s < start ? 'до ' + shortD(e.e) : shortD(e.s) + '–' + shortD(e.e)));
+          marks += '<span class="gcap' + (e.kind === 'qual' ? '' : ' low') + '" style="left:' + L + '%">' + esc(cap) + '</span>';
+        } else if (e.kind === 'reg') {
+          marks += '<button type="button" class="gb gb-d' + (e.uncertain ? ' unc' : '') + (O.distance(e.e, c.day) <= 2 ? ' hot' : '') + '" style="left:' + mid(e.e) + '%"' + common + '></button>';
+          marks += '<span class="gcap low" style="left:calc(' + mid(e.e) + '% + 9px)">' + esc(shortD(e.e) + (e.time ? ' ' + e.time : '')) + '</span>';
+        } else if (e.kind === 'final') {
+          marks += '<button type="button" class="gb gb-f"' + common.replace('style', '') + ' style="left:' + mid(e.s) + '%">' + U.pin(e.uncertain ? 'general' : 'current') + '</button>';
+          marks += '<span class="gcap" style="left:calc(' + mid(e.s) + '% + 10px);top:18px;color:var(--accent)">финал ' + esc(shortD(e.s)) + '</span>';
+        }
+        n++;
+      };
+      o.events.forEach(function (e, i) { if (e.s && e.e) add(e, i); });
+      /* дедлайны действий, которых нет в событиях (например, запись на БИБН) */
+      o.actions.forEach(function (a) {
+        if (!a.due || ['register', 'check'].indexOf(a.mode) < 0) return;
+        if (o.events.some(function (e) { return (e.kind === 'reg' || e.kind === 'qual') && e.e === a.due; })) return;
+        add({ s: a.due, e: a.due, kind: 'reg', title: O.copyFor(a).verb, uncertain: a.uncertain || a.mode === 'check', time: a.time, note: O.copyFor(a).line, url: a.url }, -1);
+      });
+      if (n) rows.push({ ctx: ctx, html: marks, first: Math.min.apply(null, GEV.filter(function (g) { return g.o === o && g.e.kind !== 'final'; }).map(function (g) { return O.distance(g.e.s >= c.day ? g.e.s : g.e.e, c.day); }).concat([999])) });
+      else nodate.push(o.short);
+    });
+    rows.sort(function (a, b) { return a.first - b.first; });
+    rows.forEach(function (r) {
+      var o = r.ctx.o, cities = r.ctx.vs.map(function (cv) { return (cv[0] === 'ekb' ? 'Екб' : 'Тюмень') + (cv[1].state === 'reserve' ? '?' : ''); }).join(', ');
+      html += '<div class="gr"><div class="gl"><b>' + esc(o.short) + '</b><small><span class="pips">' + pipsHtml(o) + '</span>' + esc(cities) + '</small></div><div class="gtrack">' + bg + '<i class="gnow" style="left:' + nowL + '%"></i>' + r.html + '</div></div>';
+    });
+    $('#gt').innerHTML = rows.length ? html : '<p class="empty" style="margin:12px">В этом периоде событий нет.</p>';
+    $('#gnodate').textContent = nodate.length ? 'Без дат в этом периоде: ' + nodate.join(', ') + '.' : '';
+    $('#gdetail').innerHTML = '<span class="muted">Нажмите на полосу или отметку: покажу даты и что делать.</span>';
+    $$('[data-span]').forEach(function (b) { b.setAttribute('aria-pressed', String(b.dataset.span === state.span)); });
+    $('#leg-pin').innerHTML = U.pin('current') + 'финал';
+  }
+  function pipsHtml(o) { var n = 4 - o.level, p = ''; for (var i = 1; i <= 3; i++) p += '<i' + (i <= n ? ' class="on"' : '') + '></i>'; return p; }
+  function showG(id) {
+    var g = GEV[id]; if (!g) return;
+    var e = g.e, o = g.o;
+    $('#gdetail').innerHTML = '<div><b>' + esc(o.short) + '</b> · ' + esc(KIND_RU[e.kind] || '') + '</div>' +
+      '<div>' + esc(e.title) + ': <b>' + esc(O.fmtRange(e.s, e.e)) + '</b>' + (e.endTime ? ', до ' + esc(e.endTime) : e.time ? ', ' + esc(e.time) : '') + (e.uncertain ? ' (уточнить)' : '') + '</div>' +
+      (e.note ? '<div class="muted">' + esc(O.firstSentence(e.note)) + '.</div>' : '') +
+      '<div>' + U.extLink(e.url || o.primary, 'Сайт олимпиады') + '</div>';
+  }
+
+  /* ---------- Сборка ---------- */
+  function sigOf(c, rowsList, p) {
+    return c.day + '|' + p.reg.concat(p.write).map(function (x) { return x.key + (x.hot ? 1 : 0); }).join(',') + O.items(rowsList, c).map(function (it) { return O.leftText(it.a, c); }).join(',');
+  }
+  function clockHtml(c) { return 'Сейчас на Урале: <b>' + esc(O.fmtDay(c.day)) + ', ' + esc(c.time) + '</b>' + (state.test ? '<span class="test-flag">тестовая дата</span>' : ''); }
+  var lastSig = '';
+  function render() {
+    var c = clock(), rowsList = O.rows(DATA, state.city), t = tiers(rowsList, c), p = t.p;
+    $('#clock').innerHTML = clockHtml(c);
+    $$('[data-city]').forEach(function (b) { b.setAttribute('aria-pressed', String(b.dataset.city === state.city)); });
+    $$('[data-tab]').forEach(function (b) { b.setAttribute('aria-selected', String(b.dataset.tab === state.tab)); b.tabIndex = b.dataset.tab === state.tab ? 0 : -1; });
+    TABS.forEach(function (t) { $('#p-' + t).hidden = t !== state.tab; });
+    try { var at = $('#tab-' + state.tab); at.parentNode.scrollLeft = Math.max(0, at.offsetLeft - 40); } catch (e) { }
+    $('#page').classList.toggle('wide', state.tab === 'cal');
+    renderNow(t, c, rowsList); renderLater(p, c); renderFinals(rowsList, c); renderNear(c); renderGantt(rowsList, c);
+    var d = DATA.registrationsAsOf || DATA.asOf;
+    $('#stamp').textContent = 'Данные проверены ' + O.fmtDay(d) + ' ' + d.slice(0, 4) + '.';
+    lastSig = sigOf(c, rowsList, p);
+  }
+
+  var root = document.documentElement;
+  function effectiveDark() { if (root.dataset.theme) return root.dataset.theme === 'dark'; try { return window.matchMedia('(prefers-color-scheme: dark)').matches; } catch (e) { return false; } }
+  function syncTheme() { $('#theme').setAttribute('aria-label', effectiveDark() ? 'Включить светлую тему' : 'Включить тёмную тему'); }
+  var saved = store.get('theme', null);
+  if (saved === 'dark' || saved === 'light') root.dataset.theme = saved;
+  $('#theme').addEventListener('click', function () { var n = effectiveDark() ? 'light' : 'dark'; root.dataset.theme = n; store.set('theme', n); syncTheme(); });
+  syncTheme();
+
+  $$('[data-city]').forEach(function (b) { b.addEventListener('click', function () { state.city = b.dataset.city; store.set('city', state.city); writeHash(); render(); }); });
+  $$('[data-tab]').forEach(function (b) { b.addEventListener('click', function () { state.tab = b.dataset.tab; writeHash(); render(); }); });
+  $('.tabs').addEventListener('keydown', function (e) {
+    if (e.key !== 'ArrowRight' && e.key !== 'ArrowLeft') return;
+    var i = TABS.indexOf(state.tab) + (e.key === 'ArrowRight' ? 1 : -1);
+    state.tab = TABS[(i + TABS.length) % TABS.length]; writeHash(); render(); $('#tab-' + state.tab).focus();
+  });
+  window.addEventListener('hashchange', function () {
+    var r = parseHash(), ch = false;
+    if (r.city && r.city !== state.city) { state.city = r.city; ch = true; }
+    if ((r.tab || 'hot') !== state.tab) { state.tab = r.tab || 'hot'; ch = true; }
+    if ((r.testTok || null) !== (state.testTok || null)) { state.test = r.test; state.testTok = r.testTok; ch = true; }
+    if (ch) render();
+    if (r.near) openNear();
+  });
+  document.addEventListener('click', function (e) {
+    var d = e.target.closest('[data-done]');
+    if (d) { var k = d.getAttribute('data-done'); if (state.done[k]) delete state.done[k]; else state.done[k] = true; store.set('done', state.done); render(); return; }
+    var g = e.target.closest('[data-g]');
+    if (g) { showG(+g.getAttribute('data-g')); return; }
+    var sp = e.target.closest('[data-span]');
+    if (sp) { state.span = sp.dataset.span; render(); $('#gscroll').scrollLeft = 0; return; }
+    var cp = e.target.closest('[data-copy]');
+    if (cp) {
+      var text = cp.getAttribute('data-copy');
+      var ok = function () { cp.textContent = 'Скопировано'; setTimeout(function () { cp.textContent = 'Скопировать'; }, 1800); };
+      var fb = function () { var m = cp.parentNode.querySelector('.mail'); if (m && window.getSelection) { var r = document.createRange(); r.selectNodeContents(m); var s = window.getSelection(); s.removeAllRanges(); s.addRange(r); } };
+      try { navigator.clipboard.writeText(text).then(ok, fb); } catch (err) { fb(); }
+    }
+  });
+
+  function openNear() { var d = $('#near'); d.open = true; try { d.scrollIntoView({ block: 'start' }); } catch (e) { } }
+  render();
+  if (h.near) openNear();
+  setInterval(function () {
+    if (state.test) return;
+    var c = clock(), rl = O.rows(DATA, state.city), p = O.plan(rl, c, 7);
+    $('#clock').innerHTML = clockHtml(c);
+    if (sigOf(c, rl, p) !== lastSig) render();
+  }, 30000);
+})();
+</script>
