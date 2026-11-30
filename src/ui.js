@@ -45,7 +45,7 @@
     var place = v.state !== 'reserve' && v.name && v.name !== O.CITY[c] ? v.name : '';
     return '<div class="vrow">' + pin(v.state) + '<div><div class="vline"><span class="vcity">' + esc(O.CITY[c]) + '</span><span class="v ' + esc(v.state) + '">' + esc(O.VLABEL[v.state] || v.state) + '</span></div>' +
       (place ? '<div class="vplace">' + esc(place) + '</div>' : '') +
-      (withDetail ? (v.detail ? '<div class="vdetail">' + esc(v.detail) + '</div>' : '') : (O.venueWhy(v) ? '<div class="vdetail">' + esc(O.venueWhy(v)) + '</div>' : '')) + '</div></div>';
+      (withDetail ? (v.detail ? '<div class="vdetail">' + esc(v.detail) + '</div>' : '') : (O.venueWhy(v) ? '<div class="vdetail more-only">' + esc(O.venueWhy(v)) + '</div>' : '')) + '</div></div>';
   }
   /* Плашка «Заключительный этап»: когда, в каком городе, насколько это надёжно. */
   function finBlock(ctx, opts) {
@@ -53,9 +53,11 @@
     var f = O.finalOf(ctx.o);
     var when = f.date ? O.fmtDay(f.date) + (f.time ? ', ' + f.time : '') : 'дата не объявлена';
     var sub = f.date && f.tentative ? 'дата предварительная' : '';
+    /* Подробности про проведение финала (поле about у события final) видны, когда карточка раскрыта. */
+    var about = f.about ? '<p class="fin-about more-only">' + esc(f.about) + '</p>' : '';
     return '<div class="fin' + (ctx.tag ? ' weak' : '') + '" role="group" aria-label="Заключительный этап">' +
       '<div class="fin-top"><div class="fin-title"><span class="fin-badge">' + ICON.pinBadge + '</span><div><div class="fin-label">Заключительный этап</div>' +
-      '<div class="fin-date">' + esc(when) + (sub ? '<small>' + esc(sub) + '</small>' : '') + '</div></div></div>' + (opts.noMap ? '' : miniMap(ctx.vs, ctx.city)) + '</div>' +
+      '<div class="fin-date">' + esc(when) + (sub ? '<small>' + esc(sub) + '</small>' : '') + '</div></div></div>' + (opts.noMap ? '' : miniMap(ctx.vs, ctx.city)) + '</div>' + about +
       '<div class="vrows">' + ctx.vs.map(function (cv) { return venueHtml(cv, opts.detail); }).join('') + '</div>' +
       (ctx.tag ? '<p class="tag-note">' + ICON.dash + '<span>' + esc(O.tagNote(ctx)) + '</span></p>' : '') + '</div>';
   }

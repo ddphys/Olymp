@@ -184,7 +184,7 @@
   function finalOf(o) {
     if (!o.finalDate) return { date: null, tentative: true };
     var fe = o.events.filter(function (e) { return e.kind === 'final' && e.s === o.finalDate; })[0];
-    return { date: o.finalDate, time: fe && fe.time || null, tentative: !!(fe && fe.uncertain) || /предв/i.test(o.finalQuality || '') };
+    return { date: o.finalDate, time: fe && fe.time || null, about: fe && fe.about || null, tentative: !!(fe && fe.uncertain) || /предв/i.test(o.finalQuality || '') };
   }
 
   function finals(list, clock) {
