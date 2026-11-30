@@ -1,0 +1,747 @@
+<title>Олимпиады по физике: полная версия</title>
+<meta name="description" content="Полный календарь олимпиад РСОШ по физике для 9 класса, 2026/27: отборы, финалы и площадки, резерв, исключённые профили и источники.">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Golos+Text:wght@400;500;600;700&family=Unbounded:wght@500;600&display=swap">
+<style>
+/*__UICSS__*/
+/* Полная версия: одна длинная страница с фильтрами и разделами. */
+body{font-size:15px}
+.page{max-width:1100px;margin:0 auto;padding-left:max(16px, env(safe-area-inset-left, 0px));padding-right:max(16px, env(safe-area-inset-right, 0px));padding-block:18px 56px;display:grid;gap:22px}
+.top{display:grid;gap:12px}
+.top-row{display:flex;justify-content:space-between;align-items:flex-start;gap:12px}
+.eyebrow{font-size:12px;font-weight:600;letter-spacing:.08em;text-transform:uppercase;color:var(--muted)}
+h1{font-family:var(--display);font-weight:600;font-size:clamp(24px,6.6vw,32px);line-height:1.1;letter-spacing:-.015em;margin-top:4px}
+.clock{font-size:14px;color:var(--muted)}
+.clock b{color:var(--ink);font-weight:600;font-variant-numeric:tabular-nums}
+.test-flag{display:inline-block;margin-left:6px;font-size:12px;font-weight:600;color:var(--hot);border:1px solid currentColor;border-radius:999px;padding:0 8px}
+.icon-btn{width:44px;height:44px;border-radius:50%;border:1px solid var(--line);background:var(--surface);display:grid;place-items:center;color:var(--ink);flex:none}
+.toplinks{display:flex;flex-wrap:wrap;gap:4px 18px;font-size:14px}
+.toplinks a{font-weight:600;text-decoration:none;display:inline-flex;gap:5px;align-items:center}
+.audit{background:var(--surface);border:1px solid var(--line);border-radius:var(--r);padding:14px;display:grid;gap:10px;font-size:14px;line-height:1.5}
+.counts{display:flex;flex-wrap:wrap;gap:6px}
+.cc{font-size:13px;border-radius:999px;padding:2px 10px;background:var(--sunk);white-space:nowrap}
+.cc b{font-variant-numeric:tabular-nums}
+.seg{display:flex;gap:4px;padding:4px;background:var(--sunk);border-radius:14px}
+.seg button{flex:1 1 auto;min-height:38px;border:0;background:transparent;border-radius:10px;font-weight:600;font-size:14px;color:var(--muted);padding:0 10px}
+.seg button[aria-pressed="true"]{background:var(--surface);color:var(--ink);box-shadow:0 0 0 1px var(--line)}
+.filters{display:grid;gap:10px;background:var(--surface);border:1px solid var(--line);border-radius:var(--r);padding:12px 14px}
+.frow{display:grid;grid-template-columns:120px minmax(0,1fr);gap:8px;align-items:center}
+.frow .seg{justify-self:start}
+@media (max-width:620px){.frow{grid-template-columns:1fr;gap:4px}.frow .seg{justify-self:stretch}}
+.flabel{font-size:12px;font-weight:700;letter-spacing:.06em;text-transform:uppercase;color:var(--muted)}
+.chips{display:flex;flex-wrap:wrap;gap:6px}
+.chip{min-height:36px;padding:0 12px;border:1px solid var(--line-2);border-radius:999px;background:transparent;font-size:14px;font-weight:600;color:var(--muted);display:inline-flex;align-items:center;gap:6px}
+.chip[aria-pressed="true"]{background:var(--ink);border-color:var(--ink);color:var(--bg)}
+.ftools{display:flex;justify-content:space-between;align-items:center;gap:10px;flex-wrap:wrap;font-size:13px;color:var(--muted)}
+.mini{min-height:36px;padding:0 12px;border:1px solid var(--line);border-radius:10px;background:transparent;font-size:13px;font-weight:600}
+.snav{position:sticky;top:env(safe-area-inset-top,0px);z-index:20;background:var(--bg);display:flex;gap:2px;border-bottom:1px solid var(--line);overflow-x:auto;scrollbar-width:none}
+.snav::-webkit-scrollbar{display:none}
+.snav a{flex:1 0 auto;min-height:46px;display:inline-flex;align-items:center;justify-content:center;gap:6px;padding:0 10px;font-weight:600;font-size:14.5px;color:var(--muted);text-decoration:none;white-space:nowrap}
+.snav a:hover{color:var(--ink)}
+.badge{font-size:12px;font-weight:700;min-width:20px;height:20px;border-radius:10px;display:inline-grid;place-items:center;padding:0 6px;background:var(--sunk);color:var(--ink)}
+.badge.hot{background:var(--hot);color:var(--surface)}
+.sec{display:grid;gap:14px;scroll-margin-top:58px}
+.page>*,.sec>*{min-width:0}
+.bh{display:flex;align-items:center;gap:12px}
+.bn{width:32px;height:32px;border-radius:10px;display:grid;place-items:center;font-family:var(--display);font-weight:600;font-size:15px;background:var(--ink);color:var(--bg);flex:none}
+.bh h2{font-family:var(--display);font-weight:600;font-size:20px;line-height:1.2}
+.bh p{font-size:13px;color:var(--muted)}
+.sub{font-size:12px;font-weight:700;letter-spacing:.08em;text-transform:uppercase;color:var(--muted)}
+.blk{display:grid;gap:8px}
+.empty{border:1px dashed var(--line-2);border-radius:var(--r);padding:14px 16px;color:var(--muted);font-size:14.5px}
+.gone{border:1px solid var(--hot);background:var(--hot-soft);color:var(--hot);border-radius:12px;padding:10px 14px;font-size:14.5px}
+.muted{color:var(--muted)}
+.chk{font-size:12px;font-weight:600;color:var(--muted);border:1px dashed var(--line-2);border-radius:999px;padding:0 8px;white-space:nowrap}
+/* Строки действий и финалов */
+.rows{background:var(--surface);border:1px solid var(--line);border-radius:var(--r);overflow:hidden}
+.ar,.fl{display:grid;grid-template-columns:58px minmax(0,1fr);gap:12px;padding:12px 14px;border-top:1px solid var(--line);align-items:start}
+.ar:first-child,.fl:first-child{border-top:0}
+.d{display:grid;justify-items:center;line-height:1.1;padding-top:2px}
+.d b{font-family:var(--display);font-weight:600;font-size:20px;font-variant-numeric:tabular-nums}
+.d small{font-size:11px;color:var(--muted);text-align:center}
+.d .nd{font-size:11px;color:var(--muted);text-align:center;line-height:1.2}
+.ar.tag .d b,.fl.tag .d b{color:var(--muted)}
+.ar.hot .d b,.ar.hot .left{color:var(--hot)}
+.nm{display:flex;flex-wrap:wrap;gap:4px 10px;align-items:center}
+.nm>b{font-size:15.5px}
+.at{margin-top:3px;font-size:15px;line-height:1.4}
+.at .left{color:var(--muted);font-weight:600;font-size:13.5px}
+.tx{font-size:14px;line-height:1.45;margin-top:3px}
+.fnote{font-size:12.5px;color:var(--muted);margin-top:3px;line-height:1.45}
+.links{display:flex;flex-wrap:wrap;gap:4px 16px;margin-top:6px;font-size:14px}
+.links a{font-weight:600;text-decoration:none;display:inline-flex;gap:5px;align-items:center}
+.st{font-size:12px;font-weight:700;border-radius:999px;padding:0 8px;line-height:20px;white-space:nowrap}
+.st-urgent{background:var(--hot);color:var(--surface)}
+.st-open{background:var(--accent-soft);color:var(--accent)}
+.st-check{border:1px dashed var(--line-2);color:var(--ink)}
+.st-later,.st-expired{border:1px solid var(--line);color:var(--muted)}
+.tp{font-size:12px;font-weight:600;border-radius:6px;padding:0 6px;line-height:20px;border:1px dashed var(--line-2);color:var(--muted);white-space:nowrap}
+/* Финалы */
+.fl.clash{background:var(--hot-soft)}
+.clash-note{color:var(--hot);font-weight:600}
+.fl .vrows{margin-top:8px}
+.near-line{display:flex;flex-wrap:wrap;gap:4px 14px;align-items:center;margin-top:8px;font-size:13px}
+.vc{display:inline-flex;align-items:center;gap:5px;font-size:13.5px}
+.vc .pin{width:12px;height:15px}
+.undated{font-size:14px;color:var(--muted)}
+.undated b{color:var(--ink)}
+.und{display:grid;gap:3px;margin-top:6px}
+.legend{display:grid;grid-template-columns:auto minmax(0,1fr);gap:6px 10px;align-items:center;font-size:13px;color:var(--muted)}
+.legend .lp{display:inline-flex;align-items:center;gap:6px;color:var(--ink);font-weight:600;white-space:nowrap}
+.trips{display:grid;gap:8px;font-size:14px;background:var(--surface);border:1px solid var(--line);border-radius:var(--r);padding:12px 14px}
+.trips li{display:grid;gap:1px}
+/* Шкала сезона */
+.gtools{display:flex;flex-wrap:wrap;align-items:center;justify-content:space-between;gap:10px}
+.gleg{display:flex;flex-wrap:wrap;gap:4px 16px;font-size:12.5px;color:var(--muted);align-items:center}
+.gleg span{display:inline-flex;gap:6px;align-items:center}
+.sw{display:inline-block;flex:none}
+.sw-q{width:22px;height:10px;border-radius:5px;background:var(--accent)}
+.sw-u{width:22px;height:10px;border-radius:5px;background:var(--accent-soft);border:1.5px dashed var(--accent)}
+.sw-d{width:10px;height:10px;transform:rotate(45deg);background:var(--ink);border-radius:2px;margin-inline:2px}
+.sw-fr{width:22px;height:8px;border-radius:4px;border:1.5px solid var(--ink)}
+.sw-x{width:14px;height:14px;background:var(--hot-soft);border:1px solid var(--hot);border-radius:3px}
+.gbox{background:var(--surface);border:1px solid var(--line);border-radius:var(--r);overflow:hidden}
+.ghint{font-size:12.5px;color:var(--muted);padding:8px 12px;border-bottom:1px solid var(--line);background:var(--sunk)}
+@media (min-width:760px){.ghint{display:none}}
+.gscroll{overflow-x:auto;overscroll-behavior-x:contain}
+.gt{--lab:118px;min-width:calc(var(--lab) + var(--w));position:relative}
+@media (min-width:760px){.gt{--lab:190px}}
+.gr{display:grid;grid-template-columns:var(--lab) minmax(var(--w),1fr);border-top:1px solid var(--line)}
+.gr:first-child{border-top:0}
+.gl{position:sticky;left:0;z-index:5;background:var(--surface);border-right:1px solid var(--line);padding:6px 8px;display:grid;align-content:center;gap:1px;min-width:0}
+.gl b{font-size:13px;line-height:1.2;overflow-wrap:anywhere}
+.gl small{font-size:11px;color:var(--muted);display:flex;gap:5px;align-items:center}
+.gtrack{position:relative;height:56px;overflow:hidden}
+.ghead .gtrack{height:46px;background:var(--sunk)}
+.ghead .gl{background:var(--sunk);font-size:11px;font-weight:700;letter-spacing:.06em;text-transform:uppercase;color:var(--muted)}
+.gday{position:absolute;top:0;bottom:0;font-size:10.5px;text-align:center;font-variant-numeric:tabular-nums;color:var(--muted);padding-top:22px}
+.gday.we{color:var(--ink);font-weight:700}
+.gmon{position:absolute;top:4px;font-size:11.5px;font-weight:700;white-space:nowrap;padding-left:4px;border-left:1px solid var(--line-2)}
+.gwe{position:absolute;top:0;bottom:0;background:var(--sunk);opacity:.7}
+.gclash{position:absolute;top:0;bottom:0;background:var(--hot-soft)}
+.ghead .gclash{top:auto;height:6px;bottom:0;background:var(--hot)}
+.gnow{position:absolute;top:0;bottom:0;border-left:2px solid var(--ink);z-index:3;pointer-events:none}
+.gb{position:absolute;padding:0;border:0;z-index:2;cursor:pointer}
+.gb:focus-visible{outline:2px solid var(--ink);outline-offset:3px}
+.gb.past,.gcap.past{opacity:.35}
+.gb-q{top:22px;height:14px;border-radius:7px;background:var(--accent);min-width:8px}
+.gb-q.unc{background:var(--accent-soft);border:1.5px dashed var(--accent)}
+.gb-q.hot{background:var(--hot)}
+.gb-fr{top:40px;height:8px;border-radius:4px;border:1.5px solid var(--ink);background:var(--surface);min-width:8px}
+.gb-d{top:40px;width:11px;height:11px;margin-left:-5.5px;transform:rotate(45deg);background:var(--ink);border-radius:2px}
+.gb-d.unc{background:var(--surface);border:1.5px dashed var(--ink)}
+.gb-d.hot{background:var(--hot)}
+.gb-f{top:16px;width:16px;height:20px;margin-left:-8px;background:none}
+.gcap{position:absolute;top:5px;font-size:10.5px;font-weight:600;white-space:nowrap;pointer-events:none;color:var(--ink)}
+.gcap.low{top:40px;color:var(--muted)}
+.gdetail{padding:12px 14px;border-top:1px solid var(--line);background:var(--sunk);font-size:14px;min-height:48px;display:grid;gap:4px}
+.gdetail a{font-weight:600;text-decoration:none;display:inline-flex;gap:5px;align-items:center}
+.gnodate{font-size:13px;color:var(--muted)}
+/* Повестка по неделям */
+.agenda{display:grid;gap:14px}
+.wk{display:grid;gap:6px}
+.wk h3{font-size:12px;font-weight:700;letter-spacing:.06em;text-transform:uppercase;color:var(--muted)}
+.wk.now h3{color:var(--ink)}
+.ag{background:var(--surface);border:1px solid var(--line);border-radius:12px;overflow:hidden}
+.ag li{display:grid;grid-template-columns:150px minmax(0,1fr);gap:4px 12px;padding:9px 12px;border-top:1px solid var(--line);font-size:14px;align-items:start}
+.ag li:first-child{border-top:0}
+.ag li.past{opacity:.55}
+@media (max-width:560px){.ag li{grid-template-columns:1fr}}
+.ag .when{font-weight:600;font-variant-numeric:tabular-nums}
+.ag .what{display:flex;flex-wrap:wrap;gap:2px 8px;align-items:center}
+.ek{font-size:11.5px;font-weight:700;border-radius:6px;padding:0 6px;line-height:18px;white-space:nowrap;display:inline-block}
+.k-qual{background:var(--accent-soft);color:var(--accent)}
+.k-reg{border:1px solid var(--line-2);color:var(--ink)}
+.k-finalReg{border:1px dashed var(--line-2);color:var(--ink)}
+.k-final{background:var(--ink);color:var(--bg)}
+/* Карточки олимпиад */
+.grp{display:grid;gap:8px}
+.gh{font-family:var(--display);font-weight:600;font-size:17px;display:flex;gap:8px;align-items:baseline}
+.gh .cnt{font-family:var(--sans);font-size:13px;color:var(--muted);font-weight:600}
+.gsub{font-size:13px;color:var(--muted);margin-top:-4px}
+.oc{background:var(--surface);border:1px solid var(--line);border-radius:14px}
+.oc.tag{border-style:dashed;border-color:var(--line-2)}
+.oc>summary{list-style:none;cursor:pointer;display:grid;grid-template-columns:minmax(0,1fr) auto;gap:4px 12px;padding:12px 14px;align-items:center;min-height:56px;border-radius:14px}
+.oc>summary::-webkit-details-marker{display:none}
+.oc .sl{display:grid;gap:3px;min-width:0}
+.oc .sn{display:flex;flex-wrap:wrap;gap:4px 10px;align-items:center}
+.oc .sn b{font-size:15.5px}
+.oc .sm{font-size:13px;color:var(--muted);display:flex;flex-wrap:wrap;gap:2px 12px;align-items:center}
+.oc .sm .vc{font-size:13px}
+.no{font-size:12px;font-weight:600;color:var(--muted);font-variant-numeric:tabular-nums;white-space:nowrap}
+.chev{color:var(--muted);transition:transform .2s}
+.oc[open] .chev{transform:rotate(180deg)}
+.ob{display:grid;gap:12px;padding:12px 14px 14px;border-top:1px solid var(--line)}
+.ob dl{display:grid;grid-template-columns:130px minmax(0,1fr);gap:10px 14px;font-size:14px;line-height:1.5}
+.ob dt{font-size:12px;font-weight:700;letter-spacing:.06em;text-transform:uppercase;color:var(--muted);padding-top:2px}
+@media (max-width:620px){.ob dl{grid-template-columns:1fr;gap:2px}.ob dd{margin-bottom:10px}}
+.full-name{font-size:14px;color:var(--muted)}
+.evs,.acl{display:grid;gap:8px}
+.evs li{display:grid;grid-template-columns:150px minmax(0,1fr);gap:2px 10px;align-items:start}
+@media (max-width:620px){.evs li{grid-template-columns:1fr}}
+.evs .when{font-weight:600;font-variant-numeric:tabular-nums}
+.evs small{display:block;color:var(--muted);font-size:12.5px}
+.acl li{display:grid;gap:2px}
+.acl .ah{display:flex;flex-wrap:wrap;gap:4px 8px;align-items:center}
+.srcs{display:grid;gap:4px}
+.srcs a{text-decoration:none;font-weight:500;display:inline-flex;gap:5px;align-items:center;overflow-wrap:anywhere}
+/* Исключённые и пограничные */
+.xl{display:grid;grid-template-columns:58px minmax(0,1fr);gap:12px;padding:12px 14px;border-top:1px solid var(--line);align-items:start}
+.xl:first-child{border-top:0}
+.foot{font-size:12.5px;color:var(--muted);border-top:1px solid var(--line);padding-top:14px;display:grid;gap:8px;line-height:1.5}
+.foot ul{display:grid;gap:3px}
+.foot a{text-decoration:none;display:inline-flex;gap:5px;align-items:center}
+@media (prefers-reduced-motion:reduce){*{transition:none!important;animation:none!important}}
+@media print{.filters,.snav,.icon-btn,.gtools .seg,.ftools{display:none}.oc .ob{display:grid}.gscroll{overflow:visible}}
+</style>
+
+<main class="page" id="page">
+  <header class="top">
+    <div class="top-row">
+      <div>
+        <p class="eyebrow">Полная версия · 9 класс · сезон 2026/27</p>
+        <h1>Олимпиады по физике</h1>
+      </div>
+      <button type="button" class="icon-btn" id="theme" aria-label="Включить тёмную тему">
+        <svg width="20" height="20" viewBox="0 0 20 20" aria-hidden="true"><circle cx="10" cy="10" r="8" fill="none" stroke="currentColor" stroke-width="1.6"/><path d="M10 2a8 8 0 0 1 0 16z" fill="currentColor"/></svg>
+      </button>
+    </div>
+    <p class="clock" id="clock"></p>
+    <div class="audit" id="audit"></div>
+  </header>
+
+  <section class="filters" aria-label="Фильтры">
+    <div class="frow"><span class="flabel" id="fl-city">Город финала</span>
+      <div class="seg" role="group" aria-labelledby="fl-city">
+        <button type="button" data-city="both" aria-pressed="true">Оба</button>
+        <button type="button" data-city="ekb" aria-pressed="false">Екатеринбург</button>
+        <button type="button" data-city="tmn" aria-pressed="false">Тюмень</button>
+      </div>
+    </div>
+    <div class="frow"><span class="flabel" id="fl-level">Уровень</span>
+      <div class="chips" role="group" aria-labelledby="fl-level">
+        <button type="button" class="chip" data-level="1" aria-pressed="true">I уровень</button>
+        <button type="button" class="chip" data-level="2" aria-pressed="true">II уровень</button>
+        <button type="button" class="chip" data-level="3" aria-pressed="true">III уровень</button>
+      </div>
+    </div>
+    <div class="frow"><span class="flabel" id="fl-track">Группа</span>
+      <div class="chips" role="group" aria-labelledby="fl-track" id="track-chips"></div>
+    </div>
+    <div class="frow"><span class="flabel" id="fl-kind">Тип события</span>
+      <div class="chips" role="group" aria-labelledby="fl-kind">
+        <button type="button" class="chip" data-kind="qual" aria-pressed="true">Отбор</button>
+        <button type="button" class="chip" data-kind="reg" aria-pressed="true">Срок</button>
+        <button type="button" class="chip" data-kind="finalReg" aria-pressed="true">Запись на финал</button>
+        <button type="button" class="chip" data-kind="final" aria-pressed="true">Финал</button>
+      </div>
+    </div>
+    <div class="frow"><span class="flabel" id="fl-period">Период</span>
+      <div class="seg" role="group" aria-labelledby="fl-period">
+        <button type="button" data-period="today" aria-pressed="true">С сегодня</button>
+        <button type="button" data-period="season" aria-pressed="false">Весь сезон</button>
+      </div>
+    </div>
+    <div class="ftools"><span id="fsum"></span><button type="button" class="mini" id="reset">Сбросить фильтры</button></div>
+  </section>
+
+  <nav class="snav" aria-label="Разделы">
+    <a href="#s-now" data-jump="s-now">Сейчас<span class="badge" id="b-now"></span></a>
+    <a href="#s-season" data-jump="s-season">Сезон</a>
+    <a href="#s-finals" data-jump="s-finals">Финалы</a>
+    <a href="#s-olymp" data-jump="s-olymp">Олимпиады</a>
+    <a href="#s-out" data-jump="s-out">Исключённые</a>
+  </nav>
+
+  <section class="sec" id="s-now" aria-labelledby="h-now">
+    <div class="bh"><span class="bn" aria-hidden="true">1</span><div><h2 id="h-now">Куда записываться сейчас</h2><p>все открытые сроки по ближайшей дате; красным то, до чего не больше 2 дней</p></div></div>
+    <div id="gone"></div>
+    <ul class="rows" id="now-list"></ul>
+    <div id="next" class="blk"></div>
+  </section>
+
+  <section class="sec" id="s-season" aria-labelledby="h-season">
+    <div class="bh"><span class="bn" aria-hidden="true">2</span><div><h2 id="h-season">Сезон</h2><p>отборы, сроки, запись на финал и финалы по олимпиадам; красным дни, где туры накладываются</p></div></div>
+    <div class="gtools">
+      <div class="seg" role="group" aria-label="Вид">
+        <button type="button" data-view="gantt" aria-pressed="true">Шкала</button>
+        <button type="button" data-view="agenda" aria-pressed="false">Повестка по неделям</button>
+      </div>
+    </div>
+    <div id="v-gantt">
+      <div class="gleg"><span><i class="sw sw-q"></i>тур отбора</span><span><i class="sw sw-u"></i>даты уточнить</span><span><i class="sw sw-d"></i>срок</span><span><i class="sw sw-fr"></i>запись на финал</span><span id="leg-pin"></span><span><i class="sw sw-x"></i>туры накладываются</span></div>
+      <div class="gbox" style="margin-top:10px">
+        <p class="ghint">Листайте шкалу вправо, названия остаются слева.</p>
+        <div class="gscroll" id="gscroll"><div class="gt" id="gt"></div></div>
+        <div class="gdetail" id="gdetail" aria-live="polite"><span class="muted">Нажмите на полосу или отметку: покажу даты и подробности.</span></div>
+      </div>
+      <p class="gnodate" id="gnodate" style="margin-top:8px"></p>
+    </div>
+    <div id="v-agenda" class="agenda" hidden></div>
+  </section>
+
+  <section class="sec" id="s-finals" aria-labelledby="h-finals">
+    <div class="bh"><span class="bn" aria-hidden="true">3</span><div><h2 id="h-finals">Финалы и площадки</h2><p>заключительный этап только очно; в один день подсвечены коллизии</p></div></div>
+    <ul class="rows" id="final-list"></ul>
+    <div class="undated" id="undated"></div>
+    <div class="legend" id="legend"></div>
+    <div class="blk"><h3 class="sub">Ближайшие города</h3><ul class="trips" id="trips"></ul></div>
+  </section>
+
+  <section class="sec" id="s-olymp" aria-labelledby="h-olymp">
+    <div class="bh"><span class="bn" aria-hidden="true">4</span><div><h2 id="h-olymp">Олимпиады</h2><p>карточка: отбор, финал, площадки с доказательствами, этапы, действия, источники</p></div></div>
+    <div class="ftools"><span></span><button type="button" class="mini" id="expand">Раскрыть все</button></div>
+    <div id="cards" class="blk" style="gap:18px"></div>
+  </section>
+
+  <section class="sec" id="s-out" aria-labelledby="h-out">
+    <div class="bh"><span class="bn" aria-hidden="true">5</span><div><h2 id="h-out">Исключённые и пограничные</h2><p>почему не в календаре</p></div></div>
+    <div class="blk"><h3 class="sub">Исключены из профиля «физика»</h3><ul class="rows" id="excluded"></ul></div>
+    <div class="blk"><h3 class="sub">Не профиль «физика»</h3><ul class="rows" id="borderline"></ul></div>
+  </section>
+
+  <footer class="foot" id="foot"></footer>
+</main>
+
+<script id="olymp-data" type="application/json">__DATA__</script>
+<script>
+/*__CORE__*/
+</script>
+<script>
+/*__UIJS__*/
+</script>
+<script>
+(function () {
+  'use strict';
+  var DATA = JSON.parse(document.getElementById('olymp-data').textContent);
+  var O = window.OLY, U = window.UI, esc = U.esc, TZ = DATA.timezone;
+  var $ = function (s) { return document.querySelector(s); };
+  var $$ = function (s) { return Array.prototype.slice.call(document.querySelectorAll(s)); };
+  var MON = ['янв', 'фев', 'мар', 'апр', 'мая', 'июн', 'июл', 'авг', 'сен', 'окт', 'ноя', 'дек'];
+  var MONTH_NOM = ['январь', 'февраль', 'март', 'апрель', 'май', 'июнь', 'июль', 'август', 'сентябрь', 'октябрь', 'ноябрь', 'декабрь'];
+  var SEASON_START = '2026-09-01', SEASON_END = '2027-04-30';
+  var TRACKS = [
+    ['main', 'Основные', 'финал в Екатеринбурге или Тюмени есть в этом сезоне, был в прошлом или город назван в общем списке'],
+    ['reserve', 'Резерв', 'отбор доступен, финал в нашем городе не подтверждён'],
+    ['watch', 'Наблюдение', 'отбор доступен, местного финала в последние годы не было'],
+    ['nearby', 'Ближайшая площадка', 'финала в Екатеринбурге и Тюмени нет, только в ближайших городах'],
+    ['done', 'Завершена', 'сезон по физике уже закончился']
+  ];
+  var TRACK_NAME = {}; TRACKS.forEach(function (t) { TRACK_NAME[t[0]] = t[1]; });
+  var KINDS = ['qual', 'reg', 'finalReg', 'final'];
+  var KIND_RU = { qual: 'отбор', reg: 'срок', finalReg: 'запись на финал', final: 'финал' };
+  var ST = { urgent: 'срочно', open: 'открыто', check: 'проверить', later: 'позже', expired: 'закрыто' };
+  var FROM = { ekb: ['fromEkb', 'из Екатеринбурга'], tmn: ['fromTmn', 'из Тюмени'] };
+
+  var store = {
+    get: function (k, f) { try { var v = localStorage.getItem('olymp9full-' + k); return v == null ? f : JSON.parse(v); } catch (e) { return f; } },
+    set: function (k, v) { try { localStorage.setItem('olymp9full-' + k, JSON.stringify(v)); } catch (e) { } }
+  };
+  function defaults() {
+    return { city: 'both', levels: { 1: true, 2: true, 3: true }, tracks: { main: true, reserve: true, watch: true, nearby: true, done: true },
+      kinds: { qual: true, reg: true, finalReg: true, final: true }, period: 'today' };
+  }
+
+  /* Ссылка: #ekb, #tmn, проверка даты #t20261202; вместе: #tmn-t20261202 */
+  function parseHash() {
+    var r = { city: null, test: null, testTok: null };
+    location.hash.replace(/^#/, '').split('-').forEach(function (t) {
+      if (t === 'ekb' || t === 'tmn' || t === 'both') r.city = t;
+      var m = /^t(\d{4})(\d{2})(\d{2})(\d{2})?(\d{2})?$/.exec(t);
+      if (m) { r.test = { day: m[1] + '-' + m[2] + '-' + m[3], time: (m[4] || '12') + ':' + (m[5] || '00') }; r.testTok = t; }
+    });
+    return r;
+  }
+  var h = parseHash();
+  var F = store.get('filters', null);
+  if (!F || typeof F !== 'object' || !F.levels || !F.tracks || !F.kinds) F = defaults();
+  if (h.city) F.city = h.city;
+  if (['both', 'ekb', 'tmn'].indexOf(F.city) < 0) F.city = 'both';
+  var state = { test: h.test, testTok: h.testTok, open: {}, view: window.innerWidth < 760 ? 'agenda' : 'gantt' };
+  function clock() { return state.test || O.clockAt(new Date(), TZ); }
+  function save() { store.set('filters', F); }
+
+  /* ---------- выборка с фильтрами ---------- */
+  function ctxOf(o) {
+    if (!F.tracks[o.track] || !F.levels[o.level]) return null;
+    var vs = Object.keys(o.venues || {}).filter(function (c) { return F.city === 'both' || F.city === c; }).map(function (c) { return [c, o.venues[c]]; });
+    if (!vs.length && o.track !== 'nearby') return null;
+    var reserveCity = vs.length && !vs.some(function (x) { return x[1].state !== 'reserve'; });
+    var tag = o.track === 'watch' ? 'watch' : (o.track === 'reserve' || reserveCity) ? 'reserve' : (o.track === 'nearby' || o.track === 'done') ? o.track : null;
+    return { o: o, vs: vs, tag: tag };
+  }
+  function list() { return DATA.olympiads.map(ctxOf).filter(Boolean); }
+  function inPeriod(e, c) { return F.period === 'season' || !O.expired(e.e, e.endTime || e.time, c); }
+
+  /* ---------- мелкие куски разметки ---------- */
+  function pill(ctx) {
+    var t = ctx.tag;
+    return t ? '<span class="tp">' + esc(t === 'reserve' && ctx.o.track !== 'reserve' ? 'Финал не подтверждён' : TRACK_NAME[t]) + '</span>' : '';
+  }
+  function stPill(st) { return '<span class="st st-' + st + '">' + esc(ST[st] || st) + '</span>'; }
+  function dateCol(d) {
+    return d ? '<span class="d"><b>' + O.dayNum(d) + '</b><small>' + MON[+d.slice(5, 7) - 1] + ', ' + O.weekday(d) + '</small></span>' : '<span class="d"><span class="nd">без даты</span></span>';
+  }
+  function timeText(e) {
+    var a = e.time, b = e.endTime;
+    if (a && b && a !== b) return 'с ' + a + ' до ' + b;
+    if (a) return a;
+    if (b) return 'до ' + b;
+    return '';
+  }
+  function nearName(k) { return ((DATA.nearbyCities || {})[k] || { name: k }).name; }
+  function nearChip(k, v) {
+    var name = nearName(k), place = v.name && v.name !== name ? ', ' + v.name : '';
+    return '<span class="vc">' + U.pin(v.state) + '<span><b>' + esc(name) + '</b>' + esc(place) + '</span><span class="v ' + esc(v.state) + '">' + esc(O.VLABEL[v.state] || v.state) + '</span></span>';
+  }
+  function nearRow(k, v) {
+    var name = nearName(k), place = v.name && v.name !== name ? v.name : '';
+    return '<div class="vrow">' + U.pin(v.state) + '<div><div class="vline"><span class="vcity">' + esc(name) + '</span><span class="v ' + esc(v.state) + '">' + esc(O.VLABEL[v.state] || v.state) + '</span><span class="tp">рядом</span></div>' +
+      (place ? '<div class="vplace">' + esc(place) + '</div>' : '') + (v.detail ? '<div class="vdetail">' + esc(v.detail) + '</div>' : '') + '</div></div>';
+  }
+  function cityChips(o) {
+    var v = Object.keys(o.venues || {}).map(function (c) { return '<span class="vc">' + U.pin(o.venues[c].state) + '<span>' + esc(c === 'ekb' ? 'Екб' : 'Тюмень') + '</span></span>'; });
+    var n = Object.keys(o.nearbyVenues || {}).map(function (k) { return '<span class="vc">' + U.pin(o.nearbyVenues[k].state) + '<span>' + esc(nearName(k)) + '</span></span>'; });
+    return v.concat(n).join('');
+  }
+
+  /* ---------- 1. Сейчас ---------- */
+  function actionRow(it, c) {
+    var a = it.a, o = it.o, st = it.st, d = a.due;
+    var col = d ? dateCol(d) : (st === 'later' && a.openFrom ? '<span class="d"><small>с</small><b>' + O.dayNum(a.openFrom) + '</b><small>' + MON[+a.openFrom.slice(5, 7) - 1] + '</small></span>' : dateCol(null));
+    var when = st === 'later' && a.openFrom && a.openFrom > c.day ? (d ? O.fmtRange(a.openFrom, d) + (a.time ? ', до ' + a.time : '') : 'откроется ' + O.fmtDay(a.openFrom))
+      : d ? 'до ' + O.fmtDay(d) + (a.time ? ', ' + a.time : '') : '';
+    var left = d && st !== 'later' ? O.leftText(a, c) : '';
+    return '<li class="ar' + (it.hot ? ' hot' : '') + (it.ctx.tag ? ' tag' : '') + '">' + col + '<div>' +
+      '<div class="nm"><b>' + esc(o.short) + '</b>' + U.lvl(o) + pill(it.ctx) + stPill(st) + (a.mode === 'finalReg' || a.mode === 'qualified' ? '<span class="chk">если отбор пройден</span>' : '') + '</div>' +
+      '<div class="at"><b>' + esc(a.title) + '</b>' + (when ? ' · ' + esc(when) : '') + (left ? ' · <span class="left">' + esc(left) + '</span>' : '') + '</div>' +
+      (a.text ? '<p class="tx">' + esc(a.text) + '</p>' : '') +
+      (a.note ? '<p class="fnote">' + esc(a.note) + '</p>' : '') +
+      '<div class="links">' + U.extLink(a.url || o.primary, a.cta || 'Сайт олимпиады') + (a.source && a.source !== a.url ? U.extLink(a.source, 'Источник') : '') + '</div>' +
+      '</div></li>';
+  }
+  function renderNow(L, c) {
+    var g = O.groups(L, c);
+    $('#gone').innerHTML = g.expiredToday.length ? '<p class="gone"><b>Сегодня закрылось:</b> ' + g.expiredToday.map(function (it) { return esc(it.o.short) + ', ' + esc(O.lowerFirst(it.a.title)) + (it.a.time ? ' (в ' + esc(it.a.time) + ')' : ''); }).join('; ') + '.</p>' : '';
+    $('#now-list').innerHTML = g.now.length ? g.now.map(function (it) { return actionRow(it, c); }).join('') : '<li class="ar"><span></span><span class="muted">Открытых сроков для выбранных фильтров нет.</span></li>';
+    var part = function (title, arr) { return arr.length ? '<div class="blk"><h3 class="sub">' + esc(title) + '</h3><ul class="rows">' + arr.map(function (it) { return actionRow(it, c); }).join('') + '</ul></div>' : ''; };
+    $('#next').innerHTML = (g.opening.length || g.ifPassed.length || g.waiting.length ? '<div class="bh"><span class="bn" aria-hidden="true" style="background:transparent;color:var(--muted);border:2px solid var(--line-2)">→</span><div><h2>Дальше</h2><p>откроется позже, после отбора и без объявленных дат</p></div></div>' : '') +
+      part('Откроется позже', g.opening) + part('Если отбор пройден', g.ifPassed) + part('Ждём даты', g.waiting);
+    var hot = g.now.filter(function (it) { return it.hot; }).length, b = $('#b-now');
+    b.textContent = g.now.length || ''; b.hidden = !g.now.length; b.className = 'badge' + (hot ? ' hot' : '');
+  }
+
+  /* ---------- 2. Сезон: шкала и повестка ---------- */
+  /* События олимпиады плюс сроки действий, которых нет среди событий. */
+  function eventsOf(o) {
+    var out = o.events.map(function (e, i) { return { e: e, i: i }; });
+    o.actions.forEach(function (a) {
+      if (!a.due || ['register', 'check'].indexOf(a.mode) < 0) return;
+      if (o.events.some(function (e) { return (e.kind === 'reg' || e.kind === 'qual') && e.e === a.due; })) return;
+      out.push({ e: { s: a.due, e: a.due, kind: 'reg', title: a.title, uncertain: a.uncertain || a.mode === 'check', time: a.time, note: a.note || a.text, url: a.url }, i: -1 });
+    });
+    return out;
+  }
+  var GEV = [];
+  function shortD(s) { return O.dayNum(s) + '.' + s.slice(5, 7); }
+  function renderGantt(L, c) {
+    GEV = [];
+    var start = F.period === 'today' ? O.addDays(c.day, -2) : SEASON_START;
+    var end = SEASON_END;
+    if (start >= end) end = O.addDays(start, 60);
+    var days = O.distance(end, start), px = 8, W = Math.round(days * px);
+    var pos = function (s) { return 100 * O.distance(s, start) / days; };
+    var mid = function (s) { return 100 * (O.distance(s, start) + 0.5) / days; };
+    var dayW = 100 / days;
+    $('#gt').style.setProperty('--w', W + 'px');
+    var load = {};
+    if (F.kinds.qual) L.forEach(function (ctx) {
+      ctx.o.events.forEach(function (e) {
+        if (e.kind !== 'qual' || !e.s || !e.e || O.distance(e.e, e.s) > 6) return;
+        for (var d = e.s; d <= e.e; d = O.addDays(d, 1)) { (load[d] = load[d] || {})[ctx.o.id] = 1; }
+      });
+    });
+    var bg = '', head = '';
+    for (var i = 0; i < days; i++) {
+      var d = O.addDays(start, i), wd = new Date(O.stamp(d)).getUTCDay(), we = wd === 0 || wd === 6;
+      if (we) bg += '<i class="gwe" style="left:' + pos(d) + '%;width:' + dayW + '%"></i>';
+      if (load[d] && Object.keys(load[d]).length > 1) bg += '<i class="gclash" style="left:' + pos(d) + '%;width:' + dayW + '%"></i>';
+      var dn = O.dayNum(d), nearFirst = dn <= 3 || O.dayNum(O.addDays(d, 1)) === 1 || O.dayNum(O.addDays(d, 2)) === 1;
+      if (dn === 1 || (wd === 1 && !nearFirst)) head += '<span class="gday' + (we ? ' we' : '') + '" style="left:' + pos(d) + '%;width:' + dayW * 3 + '%">' + dn + '</span>';
+      if (dn === 1 || (i === 0 && dn < 20)) head += '<span class="gmon" style="left:' + pos(d) + '%">' + esc(MONTH_NOM[+d.slice(5, 7) - 1]) + '</span>';
+    }
+    var nowIn = c.day >= start && c.day < end, nowL = mid(c.day);
+    var nowLine = nowIn ? '<i class="gnow" style="left:' + nowL + '%"></i>' : '';
+    var html = '<div class="gr ghead"><div class="gl">Олимпиада</div><div class="gtrack">' + bg + head + nowLine + '</div></div>';
+    var rows = [], nodate = [];
+    L.forEach(function (ctx) {
+      var o = ctx.o, marks = '', n = 0, first = 99999;
+      eventsOf(o).forEach(function (x) {
+        var e = x.e;
+        if (!e.s || !e.e || !F.kinds[e.kind]) return;
+        var past = O.expired(e.e, e.endTime || e.time, c);
+        if ((past && F.period === 'today') || e.e < start || e.s >= end) return;
+        var id = GEV.push({ o: o, e: e }) - 1;
+        var lab = o.short + ': ' + e.title + ', ' + O.fmtRange(e.s, e.e);
+        var common = ' data-g="' + id + '" title="' + esc(lab) + '" aria-label="' + esc(lab) + '"';
+        var pc = past ? ' past' : '';
+        var hot = !past && O.distance(e.s, c.day) <= 2 && e.e >= c.day;
+        if (e.kind === 'qual' || e.kind === 'finalReg') {
+          var a = e.s < start ? start : e.s, b = O.addDays(e.e, 1) > end ? end : O.addDays(e.e, 1);
+          var Lp = pos(a), Wd = Math.max(dayW * 0.8, pos(b) - Lp);
+          var cls = e.kind === 'qual' ? 'gb gb-q' + (e.uncertain ? ' unc' : '') + (hot && O.distance(e.e, e.s) <= 6 ? ' hot' : '') : 'gb gb-fr';
+          marks += '<button type="button" class="' + cls + pc + '" style="left:' + Lp + '%;width:' + Wd + '%"' + common + '></button>';
+          var cap = (e.kind === 'qual' ? O.lowerFirst(e.title) : 'запись на финал') + ' ' + (e.s === e.e ? shortD(e.s) : shortD(e.s) + '–' + shortD(e.e));
+          marks += '<span class="gcap' + pc + '" style="left:' + Lp + '%' + (e.kind === 'qual' ? '' : ';top:26px;color:var(--muted)') + '">' + esc(cap) + '</span>';
+        } else if (e.kind === 'reg') {
+          marks += '<button type="button" class="gb gb-d' + (e.uncertain ? ' unc' : '') + (!past && O.distance(e.e, c.day) <= 2 ? ' hot' : '') + pc + '" style="left:' + mid(e.e) + '%"' + common + '></button>';
+          marks += '<span class="gcap low' + pc + '" style="left:calc(' + mid(e.e) + '% + 9px)">' + esc(shortD(e.e) + (e.time ? ' ' + e.time : '')) + '</span>';
+        } else if (e.kind === 'final') {
+          marks += '<button type="button" class="gb gb-f' + pc + '" style="left:' + mid(e.s) + '%"' + common + '>' + U.pin(e.uncertain ? 'general' : 'current') + '</button>';
+          marks += '<span class="gcap' + pc + '" style="left:calc(' + mid(e.s) + '% + 10px);top:18px;color:var(--accent)">финал ' + esc(shortD(e.s)) + '</span>';
+        }
+        n++;
+        var k = O.distance(e.s >= c.day ? e.s : e.e, c.day); if (e.kind !== 'final' && k >= 0 && k < first) first = k;
+      });
+      if (n) rows.push({ ctx: ctx, html: marks, first: first });
+      else nodate.push(o.short);
+    });
+    rows.sort(function (a, b) { return a.first - b.first || a.ctx.o.level - b.ctx.o.level; });
+    rows.forEach(function (r) {
+      var o = r.ctx.o;
+      var cities = r.ctx.vs.map(function (cv) { return (cv[0] === 'ekb' ? 'Екб' : 'Тюмень') + (cv[1].state === 'reserve' ? '?' : ''); });
+      if (!cities.length) cities = Object.keys(o.nearbyVenues || {}).map(nearName);
+      html += '<div class="gr"><div class="gl"><b>' + esc(o.short) + '</b><small><span class="pips">' + pipsHtml(o) + '</span>' + esc(cities.join(', ')) + '</small></div><div class="gtrack">' + bg + nowLine + r.html + '</div></div>';
+    });
+    $('#gt').innerHTML = rows.length ? html : '<p class="empty" style="margin:12px">В этом периоде событий нет.</p>';
+    $('#gnodate').textContent = nodate.length ? 'Без дат в этом периоде: ' + nodate.join(', ') + '.' : '';
+    $('#gdetail').innerHTML = '<span class="muted">Нажмите на полосу или отметку: покажу даты и подробности.</span>';
+    $('#leg-pin').innerHTML = U.pin('current') + 'финал';
+  }
+  function pipsHtml(o) { var n = 4 - o.level, p = ''; for (var i = 1; i <= 3; i++) p += '<i' + (i <= n ? ' class="on"' : '') + '></i>'; return p; }
+  function showG(id) {
+    var g = GEV[id]; if (!g) return;
+    var e = g.e, o = g.o, tt = timeText(e);
+    $('#gdetail').innerHTML = '<div><b>' + esc(o.short) + '</b> · ' + esc(KIND_RU[e.kind] || '') + '</div>' +
+      '<div>' + esc(e.title) + ': <b>' + esc(O.fmtRange(e.s, e.e)) + '</b>' + (tt ? ', ' + esc(tt) : '') + (e.uncertain ? ' (уточнить)' : '') + '</div>' +
+      (e.note ? '<div class="muted">' + esc(e.note) + '</div>' : '') +
+      '<div>' + U.extLink(e.url || o.primary, 'Сайт олимпиады') + '</div>';
+  }
+  function weekStart(d) { var wd = new Date(O.stamp(d)).getUTCDay(); return O.addDays(d, -((wd + 6) % 7)); }
+  function renderAgenda(L, c) {
+    var items = [];
+    L.forEach(function (ctx) {
+      eventsOf(ctx.o).forEach(function (x) {
+        var e = x.e;
+        if (!e.s || !F.kinds[e.kind] || !inPeriod(e, c)) return;
+        var ongoing = e.s < c.day && e.e >= c.day && F.period === 'today';
+        items.push({ ctx: ctx, e: e, past: O.expired(e.e, e.endTime || e.time, c), key: ongoing ? weekStart(c.day) : weekStart(e.s), ongoing: ongoing });
+      });
+    });
+    var sk = function (x) { return x.ongoing ? x.e.e : x.e.s; };
+    items.sort(function (a, b) { return a.key.localeCompare(b.key) || (a.ongoing ? 0 : 1) - (b.ongoing ? 0 : 1) || sk(a).localeCompare(sk(b)) || a.ctx.o.level - b.ctx.o.level; });
+    var html = '', cur = null, thisWeek = weekStart(c.day);
+    items.forEach(function (x) {
+      if (x.key !== cur) {
+        if (cur) html += '</ul></div>';
+        cur = x.key;
+        html += '<div class="wk' + (cur === thisWeek ? ' now' : '') + '"><h3>' + esc(O.fmtRange(cur, O.addDays(cur, 6))) + (cur === thisWeek ? ' · эта неделя' : '') + '</h3><ul class="ag">';
+      }
+      var e = x.e, o = x.ctx.o, tt = timeText(e);
+      html += '<li' + (x.past ? ' class="past"' : '') + '><span class="when">' + esc(x.ongoing ? 'идёт до ' + O.fmtDay(e.e) : O.fmtRange(e.s, e.e)) + (tt ? '<br><span class="muted" style="font-weight:500">' + esc(tt) + '</span>' : '') + '</span>' +
+        '<div><div class="what"><b>' + esc(o.short) + '</b><span class="ek k-' + esc(e.kind) + '">' + esc(KIND_RU[e.kind]) + '</span>' + pill(x.ctx) + '</div>' +
+        '<div>' + esc(e.title) + (e.uncertain ? ' <span class="chk">уточнить</span>' : '') + '</div>' +
+        (e.note ? '<p class="fnote">' + esc(e.note) + '</p>' : '') + '</div></li>';
+    });
+    if (cur) html += '</ul></div>';
+    $('#v-agenda').innerHTML = html || '<p class="empty">В этом периоде событий нет.</p>';
+  }
+
+  /* ---------- 3. Финалы ---------- */
+  function renderFinals(L, c) {
+    var dated = L.filter(function (ctx) { return ctx.o.finalDate && (F.period === 'season' || ctx.o.finalDate >= c.day); })
+      .map(function (ctx) { var f = O.finalOf(ctx.o); return { ctx: ctx, date: f.date, time: f.time, tentative: f.tentative }; })
+      .sort(function (a, b) { return a.date.localeCompare(b.date) || a.ctx.o.level - b.ctx.o.level; });
+    var byDate = {};
+    dated.forEach(function (f) { (byDate[f.date] = byDate[f.date] || []).push(f); });
+    $('#final-list').innerHTML = dated.map(function (x) {
+      var o = x.ctx.o, same = byDate[x.date].filter(function (g) { return g !== x; }), notes = [];
+      if (x.time) notes.push('начало в ' + x.time);
+      if (x.tentative) notes.push('дата предварительная');
+      if (x.date < c.day) notes.push('прошёл');
+      else if (!O.selectionOpen(o, c)) notes.push('отбор закончен');
+      if (o.finalQuality) notes.push('источник даты: ' + o.finalQuality);
+      if (x.ctx.tag === 'reserve' || x.ctx.tag === 'watch') notes.push(O.lowerFirst(O.tagNote(x.ctx)));
+      var nv = o.nearbyVenues || {};
+      return '<li class="fl' + (x.ctx.tag ? ' tag' : '') + (same.length ? ' clash' : '') + '">' + dateCol(x.date) + '<div>' +
+        '<div class="nm"><b>' + esc(o.short) + '</b>' + U.lvl(o) + pill(x.ctx) + '</div>' +
+        (same.length ? '<p class="fnote clash-note">В тот же день: ' + esc(same.map(function (s) { return s.ctx.o.short; }).join(', ')) + '</p>' : '') +
+        (x.ctx.vs.length ? '<div class="vrows">' + x.ctx.vs.map(function (cv) { return U.venueHtml(cv, true); }).join('') + '</div>' : '') +
+        (Object.keys(nv).length ? '<div class="near-line"><span class="muted">рядом:</span>' + Object.keys(nv).map(function (k) { return nearChip(k, nv[k]); }).join('') + '</div>' : '') +
+        (notes.length ? '<p class="fnote">' + esc(notes.join(' · ')) + '</p>' : '') + '</div></li>';
+    }).join('') || '<li class="fl"><span></span><span class="muted">Нет финалов для выбранных фильтров.</span></li>';
+    var und = L.filter(function (ctx) { return !ctx.o.finalDate; });
+    $('#undated').innerHTML = und.length ? '<b>Дата финала не объявлена</b><ul class="und">' + und.map(function (ctx) {
+      var f = ctx.o.final || ''; return '<li><b>' + esc(ctx.o.short) + '</b>' + (f && !/^не объявлена$/i.test(f.trim()) ? ': ' + esc(f) : '') + '</li>';
+    }).join('') + '</ul>' : '';
+    $('#legend').innerHTML = [['current', 'площадка этого сезона'], ['previous', 'площадка прошлого сезона, новый список не вышел'], ['general', 'город назван, отдельной площадки по физике пока нет'], ['reserve', 'финала по физике в городе пока не видно']]
+      .map(function (x) { return '<span class="lp">' + U.pin(x[0]) + esc(O.VLABEL[x[0]]) + '</span><span>' + esc(x[1]) + '</span>'; }).join('');
+    var NC = DATA.nearbyCities || {}, froms = F.city === 'both' ? ['ekb', 'tmn'] : [F.city];
+    $('#trips').innerHTML = Object.keys(NC).map(function (k) {
+      return '<li><b>' + esc(NC[k].name) + '</b>' + froms.map(function (f) { var t = NC[k][FROM[f][0]]; return t ? '<span><span class="muted">' + esc(FROM[f][1]) + ':</span> ' + esc(t) + '</span>' : ''; }).join('') + '</li>';
+    }).join('') + (DATA.nearbyNote ? '<li class="muted">' + esc(DATA.nearbyNote) + '</li>' : '');
+  }
+
+  /* ---------- 4. Карточки олимпиад ---------- */
+  function card(ctx, c) {
+    var o = ctx.o, f = O.finalOf(o), id = 'o' + o.id;
+    var evs = o.events.map(function (e) {
+      var tt = timeText(e);
+      return '<li><span class="when">' + esc(e.s ? O.fmtRange(e.s, e.e) : 'дата не объявлена') + (tt ? '<br><span class="muted" style="font-weight:500">' + esc(tt) + '</span>' : '') + '</span>' +
+        '<span><span class="ek k-' + esc(e.kind) + '">' + esc(KIND_RU[e.kind]) + '</span> ' + esc(e.title) + (e.uncertain ? ' <span class="chk">уточнить</span>' : '') + (e.note ? '<small>' + esc(e.note) + '</small>' : '') + '</span></li>';
+    }).join('');
+    var acts = o.actions.map(function (a) {
+      var st = O.status(a, c);
+      var when = a.due ? 'до ' + O.fmtDay(a.due) + (a.time ? ', ' + a.time : '') : a.openFrom ? 'с ' + O.fmtDay(a.openFrom) : 'без срока';
+      return '<li><div class="ah">' + stPill(st) + '<b>' + esc(a.title) + '</b><span class="muted">' + esc(when) + '</span></div>' + (a.text ? '<span>' + esc(a.text) + '</span>' : '') + (a.note ? '<span class="fnote">' + esc(a.note) + '</span>' : '') +
+        '<span class="links">' + U.extLink(a.url || o.primary, a.cta || 'Сайт олимпиады') + '</span></li>';
+    }).join('');
+    var venues = Object.keys(o.venues || {}).map(function (k) { return U.venueHtml([k, o.venues[k]], true); }).join('') +
+      Object.keys(o.nearbyVenues || {}).map(function (k) { return nearRow(k, o.nearbyVenues[k]); }).join('');
+    var links = [U.extLink(o.primary, 'Сайт олимпиады')].concat((o.extraLinks || []).map(function (l) { return U.extLink(l.url, l.title); }))
+      .concat((o.sources || []).map(function (s) { return U.extLink(s.url, s.title); }));
+    return '<details class="oc' + (ctx.tag ? ' tag' : '') + '" data-oc="' + id + '"' + (state.open[id] ? ' open' : '') + '><summary><div class="sl">' +
+      '<div class="sn"><b>' + esc(o.short) + '</b>' + U.lvl(o) + pill(ctx) + '</div>' +
+      '<div class="sm"><span class="no">№ ' + esc(o.number) + ' в Перечне</span><span>' + esc(f.date ? 'финал ' + O.fmtDay(f.date) + (f.tentative ? ' (предв.)' : '') : 'финал: дата не объявлена') + '</span>' + cityChips(o) + '</div>' +
+      '</div><svg class="chev" width="16" height="16" viewBox="0 0 16 16" aria-hidden="true"><path d="M3.5 6l4.5 4.5L12.5 6" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"/></svg></summary>' +
+      '<div class="ob"><p class="full-name">' + esc(o.name) + '</p><dl>' +
+      '<dt>Отбор</dt><dd>' + esc(o.qual || '') + '</dd>' +
+      '<dt>Финал</dt><dd>' + esc(o.final || 'дата не объявлена') + (o.finalQuality ? '<span class="fnote"> · источник: ' + esc(o.finalQuality) + '</span>' : '') + '</dd>' +
+      (venues ? '<dt>Площадки</dt><dd><div class="vrows">' + venues + '</div></dd>' : '') +
+      (o.evidence ? '<dt>Доказательство</dt><dd>' + esc(o.evidence) + '</dd>' : '') +
+      (o.notes ? '<dt>Правила и оговорки</dt><dd>' + esc(o.notes) + '</dd>' : '') +
+      (evs ? '<dt>Этапы</dt><dd><ul class="evs">' + evs + '</ul></dd>' : '') +
+      (acts ? '<dt>Действия</dt><dd><ul class="acl">' + acts + '</ul></dd>' : '') +
+      '<dt>Ссылки</dt><dd><div class="srcs">' + links.join('') + '</div></dd>' +
+      '</dl></div></details>';
+  }
+  function renderCards(L, c) {
+    var by = {};
+    L.forEach(function (ctx) { (by[ctx.o.track] = by[ctx.o.track] || []).push(ctx); });
+    $('#cards').innerHTML = TRACKS.filter(function (t) { return by[t[0]]; }).map(function (t) {
+      var arr = by[t[0]].sort(function (a, b) { return a.o.level - b.o.level || (a.o.finalDate || '9999').localeCompare(b.o.finalDate || '9999'); });
+      return '<div class="grp"><h3 class="gh">' + esc(t[1]) + '<span class="cnt">' + arr.length + '</span></h3><p class="gsub">' + esc(t[2]) + '</p>' + arr.map(function (ctx) { return card(ctx, c); }).join('') + '</div>';
+    }).join('') || '<p class="empty">Нет олимпиад для выбранных фильтров.</p>';
+    syncExpand();
+  }
+  function syncExpand() {
+    var all = $$('.oc'), open = all.filter(function (d) { return d.open; }).length;
+    $('#expand').textContent = all.length && open === all.length ? 'Свернуть все' : 'Раскрыть все';
+  }
+
+  /* ---------- 5. Исключённые и пограничные ---------- */
+  function renderOut() {
+    $('#excluded').innerHTML = (DATA.excluded || []).map(function (e) {
+      return '<li class="xl"><span class="no">№ ' + esc(e.number) + '</span><div><div class="nm"><b>' + esc(e.short) + '</b>' + U.lvl(e) + '</div>' +
+        (e.name && e.name !== e.short ? '<p class="fnote">' + esc(e.name) + '</p>' : '') + '<p class="tx">' + esc(e.reason) + '</p>' +
+        (e.url ? '<div class="links">' + U.extLink(e.url, 'Страница олимпиады') + '</div>' : '') + '</div></li>';
+    }).join('');
+    var ROMAN = function (s) { return String(s).replace(/\d/g, function (n) { return O.ROM[+n] || n; }); };
+    var lvlAny = function (e) { return typeof e.level === 'number' ? U.lvl(e) : e.level ? '<span class="lvl">' + esc(ROMAN(e.level)) + ' уровень</span>' : ''; };
+    $('#borderline').innerHTML = (DATA.borderline || []).map(function (e) {
+      return '<li class="xl"><span class="no">' + (e.number ? '№ ' + esc(e.number) : '') + '</span><div><div class="nm"><b>' + esc(e.short) + '</b>' + lvlAny(e) + '</div>' +
+        '<p class="fnote">профиль: ' + esc(e.profile) + '</p><p class="tx">' + esc(e.note) + '</p></div></li>';
+    }).join('');
+  }
+
+  /* ---------- шапка, подвал, фильтры ---------- */
+  function renderStatic() {
+    var tr = {}; DATA.olympiads.forEach(function (o) { tr[o.track] = (tr[o.track] || 0) + 1; });
+    var total = DATA.olympiads.length + (DATA.excluded || []).length;
+    $('#audit').innerHTML = '<p>' + esc(DATA.auditNote || '') + '</p>' +
+      '<div class="counts"><span class="cc">Профилей «физика»: <b>' + total + '</b></span>' +
+      TRACKS.filter(function (t) { return tr[t[0]]; }).map(function (t) { return '<span class="cc">' + esc(t[1]) + ': <b>' + tr[t[0]] + '</b></span>'; }).join('') +
+      '<span class="cc">Исключены: <b>' + (DATA.excluded || []).length + '</b></span></div>' +
+      '<div class="toplinks">' + U.extLink(DATA.levelSource, 'Перечень (приказ № 521)') + '<a href="index.html">Ученическая версия</a></div>';
+    $('#track-chips').innerHTML = TRACKS.map(function (t) { return '<button type="button" class="chip" data-track="' + t[0] + '" aria-pressed="true">' + esc(t[1]) + '</button>'; }).join('');
+    var d = DATA.registrationsAsOf || DATA.asOf;
+    $('#foot').innerHTML = '<p>Данные проверены ' + esc(O.fmtDay(d) + ' ' + d.slice(0, 4)) + '. Время везде уральское: Екатеринбург и Тюмень, UTC+5.</p>' +
+      ((DATA.crosscheck || []).length ? '<p>Сверка с другими календарями:</p><ul>' + DATA.crosscheck.map(function (x) { return '<li>' + U.extLink(x.url, x.title) + '</li>'; }).join('') + '</ul>' : '');
+  }
+  function syncFilters() {
+    $$('[data-city]').forEach(function (b) { b.setAttribute('aria-pressed', String(b.dataset.city === F.city)); });
+    $$('[data-level]').forEach(function (b) { b.setAttribute('aria-pressed', String(!!F.levels[b.dataset.level])); });
+    $$('[data-track]').forEach(function (b) { b.setAttribute('aria-pressed', String(!!F.tracks[b.dataset.track])); });
+    $$('[data-kind]').forEach(function (b) { b.setAttribute('aria-pressed', String(!!F.kinds[b.dataset.kind])); });
+    $$('[data-period]').forEach(function (b) { b.setAttribute('aria-pressed', String(b.dataset.period === F.period)); });
+    $$('[data-view]').forEach(function (b) { b.setAttribute('aria-pressed', String(b.dataset.view === state.view)); });
+    $('#v-gantt').hidden = state.view !== 'gantt';
+    $('#v-agenda').hidden = state.view !== 'agenda';
+  }
+
+  function clockHtml(c) { return 'Сейчас на Урале: <b>' + esc(O.fmtDay(c.day)) + ', ' + esc(c.time) + '</b>' + (state.test ? '<span class="test-flag">тестовая дата</span>' : ''); }
+  var lastDay = '';
+  function render() {
+    var c = clock(), L = list();
+    $('#clock').innerHTML = clockHtml(c);
+    syncFilters();
+    $('#fsum').textContent = 'Олимпиад по фильтрам: ' + L.length + ' из ' + DATA.olympiads.length;
+    renderNow(L, c); renderGantt(L, c); renderAgenda(L, c); renderFinals(L, c); renderCards(L, c);
+    lastDay = c.day + ' ' + c.time;
+  }
+
+  var root = document.documentElement;
+  function effectiveDark() { if (root.dataset.theme) return root.dataset.theme === 'dark'; try { return window.matchMedia('(prefers-color-scheme: dark)').matches; } catch (e) { return false; } }
+  function syncTheme() { $('#theme').setAttribute('aria-label', effectiveDark() ? 'Включить светлую тему' : 'Включить тёмную тему'); }
+  var saved = store.get('theme', null);
+  if (saved === 'dark' || saved === 'light') root.dataset.theme = saved;
+  $('#theme').addEventListener('click', function () { var n = effectiveDark() ? 'light' : 'dark'; root.dataset.theme = n; store.set('theme', n); syncTheme(); });
+  syncTheme();
+
+  renderStatic(); renderOut();
+
+  function toggle(obj, k) {
+    obj[k] = !obj[k];
+    if (!Object.keys(obj).some(function (x) { return obj[x]; })) obj[k] = true; // хотя бы один вариант включён
+  }
+  document.addEventListener('click', function (e) {
+    var t = e.target.closest('button, a');
+    if (!t) return;
+    var ds = t.dataset;
+    if (ds.city) { F.city = ds.city; save(); render(); return; }
+    if (ds.level) { toggle(F.levels, ds.level); save(); render(); return; }
+    if (ds.track) { toggle(F.tracks, ds.track); save(); render(); return; }
+    if (ds.kind) { toggle(F.kinds, ds.kind); save(); render(); return; }
+    if (ds.period) { F.period = ds.period; save(); render(); $('#gscroll').scrollLeft = 0; return; }
+    if (ds.view) { state.view = ds.view; syncFilters(); return; }
+    if (ds.g) { showG(+ds.g); return; }
+    if (ds.jump) { e.preventDefault(); var s = document.getElementById(ds.jump); if (s) s.scrollIntoView({ block: 'start' }); return; }
+    if (t.id === 'reset') { F = defaults(); save(); render(); return; }
+    if (t.id === 'expand') {
+      var all = $$('.oc'), open = !all.every(function (d) { return d.open; });
+      all.forEach(function (d) { d.open = open; state.open[d.dataset.oc] = open; });
+      syncExpand(); return;
+    }
+  });
+  /* Помним раскрытые карточки, чтобы они не схлопывались при пересчёте. */
+  document.addEventListener('toggle', function (e) {
+    var d = e.target;
+    if (d.classList && d.classList.contains('oc')) { state.open[d.dataset.oc] = d.open; syncExpand(); }
+  }, true);
+  window.addEventListener('hashchange', function () {
+    var r = parseHash(), ch = false;
+    if (r.city && r.city !== F.city) { F.city = r.city; ch = true; }
+    if ((r.testTok || null) !== (state.testTok || null)) { state.test = r.test; state.testTok = r.testTok; ch = true; }
+    if (ch) render();
+  });
+
+  render();
+  setInterval(function () {
+    if (state.test) return;
+    var c = clock();
+    $('#clock').innerHTML = clockHtml(c);
+    if (c.day + ' ' + c.time.slice(0, 2) !== lastDay.slice(0, 13)) render();
+  }, 60000);
+})();
+</script>

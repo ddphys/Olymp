@@ -3,7 +3,8 @@
 // Проверяет index.html (ученическая): ошибки консоли, статусы на 30.11, 02.12, 13.01 (подмена даты через #t...),
 // фильтр городов (Интернет-олимпиада только Тюмень, БИБН только Екатеринбург), блок «Ближайшие площадки»,
 // работу без localStorage, отсутствие горизонтального скролла на 390 px.
-// Проверяет full.html (полная): открывается без ошибок.
+// Проверяет full.html (полная): ошибки консоли, фильтры города и уровня, коллизия финалов 28.02,
+// исключённые профили, повестка, ширина на телефоне.
 const path = require('path');
 const { chromium } = require('playwright');
 
@@ -102,10 +103,42 @@ async function open(b, file, hash, opts = {}) {
 
   // Полная версия
   {
-    const { ctx, p, errs } = await open(b, 'full.html');
-    const main = await p.evaluate(() => document.querySelector('#stat-main')?.textContent);
-    check(!!main && errs.length === 0, 'full.html открывается, основных: ' + main + ' ' + errs.join('; '));
+    const { ctx, p, errs } = await open(b, 'full.html', 't20261130');
+    const r = await p.evaluate(() => ({
+      flag: !!document.querySelector('.test-flag'),
+      now: document.querySelectorAll('#now-list .ar').length,
+      cards: document.querySelectorAll('#cards .oc').length,
+      excluded: document.querySelectorAll('#excluded .xl').length,
+      clash: [...document.querySelectorAll('#final-list .fl.clash')].map(x => x.querySelector('.nm b').textContent),
+      gantt: document.querySelectorAll('#gt .gr').length,
+    }));
+    console.log('--- full.html', JSON.stringify(r));
+    check(r.flag && errs.length === 0, 'full.html открывается без ошибок ' + errs.join('; '));
+    check(r.cards === 20, 'full.html: карточек олимпиад 20 (' + r.cards + ')');
+    check(r.excluded === 3, 'full.html: исключённых 3 (' + r.excluded + ')');
+    check(['МОШ', 'БИБН', 'Будущее Сибири'].every(n => r.clash.includes(n)), 'full.html: коллизия 28.02 подсвечена');
+    check(r.now > 0 && r.gantt > 1, 'full.html: есть сроки и шкала');
+    for (const [city, has, hasNot] of [['ekb', 'БИБН', 'Интернет-олимпиада'], ['tmn', 'Интернет-олимпиада', 'БИБН']]) {
+      await p.click('[data-city="' + city + '"]'); await p.waitForTimeout(150);
+      const names = await p.evaluate(() => [...document.querySelectorAll('#cards .oc .sn b')].map(x => x.textContent));
+      check(names.includes(has) && !names.includes(hasNot), 'full.html, ' + city + ': есть ' + has + ', нет ' + hasNot);
+    }
+    await p.click('[data-city="both"]');
+    await p.click('[data-level="1"]'); await p.waitForTimeout(150);
+    const lv = await p.evaluate(() => [...document.querySelectorAll('#cards .oc .lvl')].map(x => x.textContent));
+    check(lv.length > 0 && !lv.some(t => t.startsWith('I уровень')), 'full.html: фильтр уровня убирает I уровень');
+    await p.click('#reset');
+    await p.click('[data-view="agenda"]'); await p.waitForTimeout(150);
+    check(await p.evaluate(() => !document.querySelector('#v-agenda').hidden && document.querySelectorAll('#v-agenda .ag li').length > 0), 'full.html: повестка по неделям');
     await ctx.close();
+    const m = await open(b, 'full.html', 't20261130', { viewport: { width: 390, height: 844 } });
+    await m.p.evaluate(() => document.querySelectorAll('.oc').forEach(d => d.open = true));
+    const [sw, w] = await m.p.evaluate(() => [document.documentElement.scrollWidth, window.innerWidth]);
+    check(sw <= w, 'full.html, телефон: ширина ' + sw + ' <= ' + w);
+    await m.ctx.close();
+    const ns = await open(b, 'full.html', 't20261130', { noStorage: true });
+    check(await ns.p.evaluate(() => document.querySelectorAll('#cards .oc').length) === 20 && ns.errs.length === 0, 'full.html без localStorage работает');
+    await ns.ctx.close();
   }
 
   await b.close();
