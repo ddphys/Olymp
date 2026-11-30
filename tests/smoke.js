@@ -1,0 +1,114 @@
+// Прогон обеих страниц в Chromium (Playwright). Падает с кодом 1, если что-то не так.
+// Запуск из корня репозитория: node tests/smoke.js
+// Проверяет index.html (ученическая): ошибки консоли, статусы на 30.11, 02.12, 13.01 (подмена даты через #t...),
+// фильтр городов (Интернет-олимпиада только Тюмень, БИБН только Екатеринбург), блок «Ближайшие площадки»,
+// работу без localStorage, отсутствие горизонтального скролла на 390 px.
+// Проверяет full.html (полная): открывается без ошибок.
+const path = require('path');
+const { chromium } = require('playwright');
+
+const root = path.resolve(__dirname, '..');
+const url = (f, hash) => 'file://' + path.join(root, f) + (hash ? '#' + hash : '');
+const fails = [];
+const check = (ok, msg) => { console.log((ok ? 'ok   ' : 'FAIL ') + msg); if (!ok) fails.push(msg); };
+
+async function open(b, file, hash, opts = {}) {
+  const ctx = await b.newContext({ viewport: opts.viewport || { width: 1100, height: 900 }, timezoneId: 'Asia/Yekaterinburg' });
+  if (opts.noStorage) {
+    await ctx.addInitScript(() => {
+      const boom = () => { throw new Error('localStorage отключён'); };
+      Object.defineProperty(window, 'localStorage', { get: boom });
+    });
+  }
+  const p = await ctx.newPage();
+  const errs = [];
+  p.on('pageerror', e => errs.push('pageerror: ' + e.message));
+  p.on('console', m => { if (m.type() === 'error' && !/ERR_FAILED|ERR_INTERNET|net::/.test(m.text())) errs.push('console: ' + m.text()); });
+  await p.route(/fonts\.(googleapis|gstatic)\.com/, r => r.abort()); // шрифты не нужны для проверки
+  await p.goto(url(file, hash));
+  await p.waitForTimeout(500);
+  return { ctx, p, errs };
+}
+
+(async () => {
+  const b = await chromium.launch();
+
+  // Статусы на трёх датах
+  for (const [label, tok] of [['30.11', 't20261130'], ['02.12', 't20261202'], ['13.01', 't20270113']]) {
+    const { ctx, p, errs } = await open(b, 'index.html', tok);
+    const info = await p.evaluate(() => ({
+      flag: !!document.querySelector('.test-flag'),
+      hot: [...document.querySelectorAll('#hot-body .card')].map(x => x.querySelector('.olymp').textContent + ': ' + x.querySelector('.verb').textContent),
+      week: document.querySelectorAll('#week-body .card').length,
+      later: document.querySelectorAll('#later-body .card').length,
+      finals: document.querySelectorAll('#final-list .fl').length,
+    }));
+    console.log('--- ' + label, JSON.stringify(info));
+    check(info.flag, label + ': тестовая дата применилась');
+    check(info.finals > 0, label + ': есть финалы');
+    check(errs.length === 0, label + ': нет ошибок ' + errs.join('; '));
+    await ctx.close();
+  }
+
+  // Фильтр городов
+  for (const [city, has, hasNot] of [['ekb', 'БИБН', 'Интернет-олимпиада'], ['tmn', 'Интернет-олимпиада', 'БИБН']]) {
+    const { ctx, p } = await open(b, 'index.html', city + '-finals-t20261130');
+    const names = await p.evaluate(() => [...document.querySelectorAll('#final-list .nm')].map(x => x.firstChild.textContent));
+    check(names.includes(has), city + ': в финалах есть ' + has);
+    check(!names.includes(hasNot), city + ': в финалах нет ' + hasNot);
+    await ctx.close();
+  }
+
+  // Ближайшие площадки: свёрнуты, ПВГ только там, ссылка #near открывает блок
+  {
+    const { ctx, p, errs } = await open(b, 'index.html', 'finals-t20261130');
+    const r = await p.evaluate(() => ({
+      open: document.querySelector('#near').open,
+      pvgNear: document.querySelector('#near-body').textContent.includes('Покори Воробьёвы горы!'),
+      pvgLists: ['#hot-body', '#week-body', '#later-body', '#final-list'].some(s => document.querySelector(s).textContent.includes('Покори')),
+      rows: document.querySelectorAll('#near-body .flist .fl').length,
+    }));
+    check(!r.open, 'ближайшие: свёрнуты по умолчанию');
+    check(r.pvgNear, 'ближайшие: ПВГ в блоке');
+    check(!r.pvgLists, 'ближайшие: ПВГ нет в общих списках');
+    check(r.rows > 0, 'ближайшие: есть олимпиады с площадками рядом (' + r.rows + ')');
+    check(errs.length === 0, 'ближайшие: нет ошибок');
+    await ctx.close();
+    const n = await open(b, 'index.html', 'near-t20261130');
+    check(await n.p.evaluate(() => document.querySelector('#near').open && !document.querySelector('#p-finals').hidden), '#near открывает блок на вкладке «Финалы»');
+    await n.ctx.close();
+  }
+
+  // Без localStorage
+  {
+    const { ctx, p, errs } = await open(b, 'index.html', 't20261130', { noStorage: true });
+    const n = await p.evaluate(() => document.querySelectorAll('#hot-body .card, #hot-body .empty').length);
+    check(n > 0 && errs.length === 0, 'без localStorage страница работает ' + errs.join('; '));
+    await ctx.close();
+  }
+
+  // Телефон: нет горизонтального скролла, кнопки не меньше 44 px
+  for (const tab of ['hot', 'finals', 'cal']) {
+    const { ctx, p } = await open(b, 'index.html', tab + '-t20261130', { viewport: { width: 390, height: 844 } });
+    if (tab === 'finals') await p.evaluate(() => { document.querySelector('#near').open = true; });
+    const [sw, w] = await p.evaluate(() => [document.documentElement.scrollWidth, window.innerWidth]);
+    check(sw <= w, 'телефон, вкладка ' + tab + ': ширина ' + sw + ' <= ' + w);
+    if (tab === 'hot') {
+      const small = await p.evaluate(() => [...document.querySelectorAll('.btn, .done-btn')].filter(x => { const h = x.getBoundingClientRect().height; return h > 0 && h < 44; }).length);
+      check(small === 0, 'телефон: кнопки не ниже 44 px');
+    }
+    await ctx.close();
+  }
+
+  // Полная версия
+  {
+    const { ctx, p, errs } = await open(b, 'full.html');
+    const main = await p.evaluate(() => document.querySelector('#stat-main')?.textContent);
+    check(!!main && errs.length === 0, 'full.html открывается, основных: ' + main + ' ' + errs.join('; '));
+    await ctx.close();
+  }
+
+  await b.close();
+  console.log(fails.length ? '\nПровалено: ' + fails.length : '\nВсё в порядке');
+  process.exit(fails.length ? 1 : 0);
+})();
