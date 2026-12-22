@@ -22,7 +22,7 @@ MODES = {'register', 'check', 'round', 'finalReg', 'watch', 'qualified'}
 STATES = {'current', 'previous', 'general', 'reserve'}
 TRACKS = {'main', 'reserve', 'watch', 'done', 'nearby'}
 DATE = re.compile(r'^\d{4}-\d{2}-\d{2}$')
-TIME = re.compile(r'^\d{2}:\d{2}$')
+TIME = re.compile(r'^(?:[01]\d|2[0-3]):[0-5]\d$')
 err = []
 
 allo = d['olympiads'] + d['excluded']
@@ -59,6 +59,9 @@ for o in d['olympiads']:
         if a['mode'] not in MODES: err.append(f'{n}: mode {a["mode"]}')
         for f in ('due', 'openFrom'):
             if a[f] and not DATE.match(a[f]): err.append(f'{n}: {f} {a[f]}')
+        open_time = a.get('openTime')
+        if open_time is not None and (not a['openFrom'] or not isinstance(open_time, str) or not TIME.fullmatch(open_time)):
+            err.append(f'{n}: openTime {open_time!r} требует даты открытия и времени ЧЧ:ММ')
 
 if err:
     print('ОШИБКИ:'); [print(' -', e) for e in err]; sys.exit(1)

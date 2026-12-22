@@ -7,6 +7,8 @@
 // исключённые профили, повестка, ширина на телефоне.
 const path = require('path');
 const { chromium } = require('playwright');
+const O = require('../src/core');
+const data = require('../data/calendar-data.json');
 
 const root = path.resolve(__dirname, '..');
 const url = (f, hash) => 'file://' + path.join(root, f) + (hash ? '#' + hash : '');
@@ -22,6 +24,7 @@ async function open(b, file, hash, opts = {}) {
     });
   }
   const p = await ctx.newPage();
+  if (opts.clock) await p.clock.install({ time: opts.clock });
   const errs = [];
   p.on('pageerror', e => errs.push('pageerror: ' + e.message));
   p.on('console', m => { if (m.type() === 'error' && !/ERR_FAILED|ERR_INTERNET|net::/.test(m.text())) errs.push('console: ' + m.text()); });
@@ -33,6 +36,37 @@ async function open(b, file, hash, opts = {}) {
 
 (async () => {
   const b = await chromium.launch();
+
+  // Время открытия по Уралу и окончание очного события.
+  {
+    const day = '2027-02-01';
+    const action = { key: 'test-final-reg', mode: 'finalReg', openFrom: day, openTime: '12:00', due: '2027-03-12' };
+    const o = { actions: [action], events: [] };
+    const before = { day, time: '11:59' };
+    const at = { day, time: '12:00' };
+    check(O.groups([{ o }], before).opening.length === 1 && O.groups([{ o }], at).now.length === 1,
+      'запись на финал открывается в назначенное время');
+    check(O.clockStatusKey([o], before) !== O.clockStatusKey([o], at), 'наступление времени открытия обновляет статус');
+    const final = { kind: 'final', s: day, e: day, time: '12:00' };
+    check(!O.eventExpired(final, at) && O.eventExpired({ ...final, endTime: '15:00' }, { day, time: '15:00' }),
+      'начало очного финала без известной длительности не скрывает его с графика');
+    check(O.eventTimeText({ ...final, e: '2027-03-12', endTime: '12:00' }) === 'начало в 12:00, окончание в 12:00',
+      'время начала и окончания видно при одинаковых часах в разные дни');
+  }
+
+  // Преподавательская страница обновляет список в минуту закрытия без перезагрузки.
+  {
+    const o = data.olympiads.find(o => o.actions.some(a => a.key === 'engineer'));
+    const a = o.actions.find(a => a.key === 'engineer');
+    const deadline = Date.parse(a.due + 'T' + a.time + ':00+05:00');
+    const { ctx, p } = await open(b, 'full.html', '', { clock: new Date(deadline - 60000) });
+    const row = p.locator('#now-list .ar').filter({ hasText: a.title });
+    check(await row.count() === 1, 'преподавательская страница показывает срок до его окончания');
+    await p.clock.runFor(62000);
+    check(await row.count() === 0 && (await p.locator('#gone').innerText()).includes(o.short),
+      'статус на преподавательской странице меняется в минуту окончания');
+    await ctx.close();
+  }
 
   // Статусы на трёх датах
   for (const [label, tok] of [['30.11', 't20261130'], ['02.12', 't20261202'], ['13.01', 't20270113']]) {
