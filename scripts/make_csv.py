@@ -21,7 +21,7 @@ for o in d['olympiads']:
         else:
             st = 'впереди'
         a, b = e.get('time'), e.get('endTime')
-        if a and b and a != b:
+        if a and b and (a != b or e['s'] != e['e']):
             t = f'с {a} до {b}'
         elif a:
             t = a

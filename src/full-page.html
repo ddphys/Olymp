@@ -325,7 +325,7 @@ h1{font-family:var(--display);font-weight:600;font-size:clamp(24px,6.6vw,32px);l
     ['main', 'Основные', 'финал в Екатеринбурге или Тюмени есть в этом сезоне, был в прошлом или город назван в общем списке'],
     ['reserve', 'Резерв', 'отбор доступен, финал в нашем городе не подтверждён'],
     ['watch', 'Наблюдение', 'отбор доступен, местного финала в последние годы не было'],
-    ['nearby', 'Ближайшая площадка', 'финала в Екатеринбурге и Тюмени нет, только в ближайших городах'],
+    ['nearby', 'Ближайшая площадка', 'площадку финала рассматриваем в одном из ближайших городов'],
     ['done', 'Завершена', 'сезон по физике уже закончился']
   ];
   var TRACK_NAME = {}; TRACKS.forEach(function (t) { TRACK_NAME[t[0]] = t[1]; });
@@ -372,7 +372,7 @@ h1{font-family:var(--display);font-weight:600;font-size:clamp(24px,6.6vw,32px);l
     return { o: o, vs: vs, tag: tag };
   }
   function list() { return DATA.olympiads.map(ctxOf).filter(Boolean); }
-  function inPeriod(e, c) { return F.period === 'season' || !O.expired(e.e, e.endTime || e.time, c); }
+  function inPeriod(e, c) { return F.period === 'season' || !O.eventExpired(e, c); }
 
   /* ---------- мелкие куски разметки ---------- */
   function pill(ctx) {
@@ -383,13 +383,6 @@ h1{font-family:var(--display);font-weight:600;font-size:clamp(24px,6.6vw,32px);l
   function stPill(st) { return '<span class="st st-' + st + '">' + esc(ST[st] || st) + '</span>'; }
   function dateCol(d) {
     return d ? '<span class="d"><b>' + O.dayNum(d) + '</b><small>' + MON[+d.slice(5, 7) - 1] + ', ' + O.weekday(d) + '</small></span>' : '<span class="d"><span class="nd">без даты</span></span>';
-  }
-  function timeText(e) {
-    var a = e.time, b = e.endTime;
-    if (a && b && a !== b) return 'с ' + a + ' до ' + b;
-    if (a) return a;
-    if (b) return 'до ' + b;
-    return '';
   }
   function nearName(k) { return ((DATA.nearbyCities || {})[k] || { name: k }).name; }
   function nearChip(k, v) {
@@ -411,7 +404,7 @@ h1{font-family:var(--display);font-weight:600;font-size:clamp(24px,6.6vw,32px);l
   function actionRow(it, c) {
     var a = it.a, o = it.o, st = it.st, d = a.due;
     var col = d ? dateCol(d) : (st === 'later' && a.openFrom ? '<span class="d"><small>с</small><b>' + O.dayNum(a.openFrom) + '</b><small>' + MON[+a.openFrom.slice(5, 7) - 1] + '</small></span>' : dateCol(null));
-    var when = st === 'later' && a.openFrom && a.openFrom > c.day ? (d ? O.fmtRange(a.openFrom, d) + (a.time ? ', до ' + a.time : '') : 'откроется ' + O.fmtDay(a.openFrom))
+    var when = st === 'later' && O.opensLater(a, c) ? O.openingText(a)
       : d ? 'до ' + O.fmtDay(d) + (a.time ? ', ' + a.time : '') : '';
     var left = d && st !== 'later' ? O.leftText(a, c) : '';
     return '<li class="ar' + (it.hot ? ' hot' : '') + (it.ctx.tag ? ' tag' : '') + '">' + col + '<div>' +
@@ -481,7 +474,7 @@ h1{font-family:var(--display);font-weight:600;font-size:clamp(24px,6.6vw,32px);l
       eventsOf(o).forEach(function (x) {
         var e = x.e;
         if (!e.s || !e.e || !F.kinds[e.kind]) return;
-        var past = O.expired(e.e, e.endTime || e.time, c);
+        var past = O.eventExpired(e, c);
         if ((past && F.period === 'today') || e.e < start || e.s >= end) return;
         var id = GEV.push({ o: o, e: e }) - 1;
         var lab = o.short + ': ' + e.title + ', ' + O.fmtRange(e.s, e.e);
@@ -523,7 +516,7 @@ h1{font-family:var(--display);font-weight:600;font-size:clamp(24px,6.6vw,32px);l
   function pipsHtml(o) { var n = 4 - o.level, p = ''; for (var i = 1; i <= 3; i++) p += '<i' + (i <= n ? ' class="on"' : '') + '></i>'; return p; }
   function showG(id) {
     var g = GEV[id]; if (!g) return;
-    var e = g.e, o = g.o, tt = timeText(e);
+    var e = g.e, o = g.o, tt = O.eventTimeText(e);
     $('#gdetail').innerHTML = '<div><b>' + esc(o.short) + '</b> · ' + esc(KIND_RU[e.kind] || '') + '</div>' +
       '<div>' + esc(e.title) + ': <b>' + esc(O.fmtRange(e.s, e.e)) + '</b>' + (tt ? ', ' + esc(tt) : '') + (e.uncertain ? ' (уточнить)' : '') + '</div>' +
       (e.note ? '<div class="muted">' + esc(e.note) + '</div>' : '') +
@@ -537,7 +530,7 @@ h1{font-family:var(--display);font-weight:600;font-size:clamp(24px,6.6vw,32px);l
         var e = x.e;
         if (!e.s || !F.kinds[e.kind] || !inPeriod(e, c)) return;
         var ongoing = e.s < c.day && e.e >= c.day && F.period === 'today';
-        items.push({ ctx: ctx, e: e, past: O.expired(e.e, e.endTime || e.time, c), key: ongoing ? weekStart(c.day) : weekStart(e.s), ongoing: ongoing });
+        items.push({ ctx: ctx, e: e, past: O.eventExpired(e, c), key: ongoing ? weekStart(c.day) : weekStart(e.s), ongoing: ongoing });
       });
     });
     var sk = function (x) { return x.ongoing ? x.e.e : x.e.s; };
@@ -549,7 +542,7 @@ h1{font-family:var(--display);font-weight:600;font-size:clamp(24px,6.6vw,32px);l
         cur = x.key;
         html += '<div class="wk' + (cur === thisWeek ? ' now' : '') + '"><h3>' + esc(O.fmtRange(cur, O.addDays(cur, 6))) + (cur === thisWeek ? ' · эта неделя' : '') + '</h3><ul class="ag">';
       }
-      var e = x.e, o = x.ctx.o, tt = timeText(e);
+      var e = x.e, o = x.ctx.o, tt = O.eventTimeText(e);
       html += '<li' + (x.past ? ' class="past"' : '') + '><span class="when">' + esc(x.ongoing ? 'идёт до ' + O.fmtDay(e.e) : O.fmtRange(e.s, e.e)) + (tt ? '<br><span class="muted" style="font-weight:500">' + esc(tt) + '</span>' : '') + '</span>' +
         '<div><div class="what"><b>' + esc(o.short) + '</b><span class="ek k-' + esc(e.kind) + '">' + esc(KIND_RU[e.kind]) + '</span>' + pill(x.ctx) + '</div>' +
         '<div>' + esc(e.title) + (e.uncertain ? ' <span class="chk">уточнить</span>' : '') + '</div>' +
@@ -599,13 +592,14 @@ h1{font-family:var(--display);font-weight:600;font-size:clamp(24px,6.6vw,32px);l
   function card(ctx, c) {
     var o = ctx.o, f = O.finalOf(o), id = 'o' + o.id;
     var evs = o.events.map(function (e) {
-      var tt = timeText(e);
+      var tt = O.eventTimeText(e);
       return '<li><span class="when">' + esc(e.s ? O.fmtRange(e.s, e.e) : 'дата не объявлена') + (tt ? '<br><span class="muted" style="font-weight:500">' + esc(tt) + '</span>' : '') + '</span>' +
         '<span><span class="ek k-' + esc(e.kind) + '">' + esc(KIND_RU[e.kind]) + '</span> ' + esc(e.title) + (e.uncertain ? ' <span class="chk">уточнить</span>' : '') + (e.note ? '<small>' + esc(e.note) + '</small>' : '') + '</span></li>';
     }).join('');
     var acts = o.actions.map(function (a) {
       var st = O.status(a, c);
-      var when = a.due ? 'до ' + O.fmtDay(a.due) + (a.time ? ', ' + a.time : '') : a.openFrom ? 'с ' + O.fmtDay(a.openFrom) : 'без срока';
+      var when = a.openFrom && (a.openTime || !a.due) ? O.openingText(a)
+        : a.due ? 'до ' + O.fmtDay(a.due) + (a.time ? ', ' + a.time : '') : 'без срока';
       return '<li><div class="ah">' + stPill(st) + '<b>' + esc(a.title) + '</b><span class="muted">' + esc(when) + '</span></div>' + (a.text ? '<span>' + esc(a.text) + '</span>' : '') + (a.note ? '<span class="fnote">' + esc(a.note) + '</span>' : '') +
         '<span class="links">' + U.extLink(a.url || o.primary, a.cta || 'Сайт олимпиады') + '</span></li>';
     }).join('');
@@ -684,14 +678,14 @@ h1{font-family:var(--display);font-weight:600;font-size:clamp(24px,6.6vw,32px);l
   }
 
   function clockHtml(c) { return 'Сейчас на Урале: <b>' + esc(O.fmtDay(c.day)) + ', ' + esc(c.time) + '</b>' + (state.test ? '<span class="test-flag">тестовая дата</span>' : ''); }
-  var lastDay = '';
+  var lastSig = '';
   function render() {
     var c = clock(), L = list();
     $('#clock').innerHTML = clockHtml(c);
     syncFilters();
     $('#fsum').textContent = 'Олимпиад по фильтрам: ' + L.length + ' из ' + DATA.olympiads.length;
     renderNow(L, c); renderGantt(L, c); renderAgenda(L, c); renderFinals(L, c); renderCards(L, c);
-    lastDay = c.day + ' ' + c.time;
+    lastSig = O.clockStatusKey(DATA.olympiads, c);
   }
 
   var root = document.documentElement;
@@ -743,8 +737,8 @@ h1{font-family:var(--display);font-weight:600;font-size:clamp(24px,6.6vw,32px);l
   setInterval(function () {
     if (state.test) return;
     var c = clock();
-    $('#clock').innerHTML = clockHtml(c);
-    if (c.day + ' ' + c.time.slice(0, 2) !== lastDay.slice(0, 13)) render();
-  }, 60000);
+    if (O.clockStatusKey(DATA.olympiads, c) !== lastSig) render();
+    else $('#clock').innerHTML = clockHtml(c);
+  }, 30000);
 })();
 </script>

@@ -24,26 +24,26 @@
      calStart: начало события в календаре; calFromEvent: в календарь ставится сам тур. */
   var COPY = {
     'sibir': { verb: 'Зарегистрироваться', line: 'По физике нужно записаться до начала тура 6 декабря. Общая регистрация до 12 декабря включает другие предметы.' },
-    'spbu': { verb: 'Написать отбор', line: 'Регистрация до 1 декабря, 18:00. Задания можно сдать до 2 декабря, 01:59. Итоги 25 декабря.' },
+    'spbu': { verb: 'Написать отбор' },
     'lomonosov': { verb: 'Написать отбор', line: 'Заявку и работу принимают до 4 декабря, 14:00. Для полной 24-часовой попытки начни не позже 3 декабря, 14:00.' },
     'pvg': { verb: 'Создать учётную запись и пройти отбор', line: 'Отбор с 15 декабря, 14:00, до 15 января, 14:00. Одна попытка, до 72 часов без паузы.' },
     'step': { verb: 'Выбрать II волну', line: 'Выбери II волну в ЛК заранее. Загрузи скан или фото каждого решения до конца 235 минут, иначе ответ за эту задачу аннулируют.' },
     'bibn': { verb: 'Зарегистрироваться на отбор', line: 'Форма на olymp.usp.ru до 20:00, потом скан подписанного согласия на почту УрФУ до 21:00.', contact: 'fizteh.olymp@urfu.ru' },
     'rosatom': { verb: 'Написать дистанционный отбор', line: 'В ЛК МИФИ с 10 декабря до 26 декабря, 01:59 по Уралу. На тур 3 часа, одна попытка.' },
-    'ormo': { verb: 'Написать отбор', line: 'Финал по физике 27 февраля, запись не нужна. Расписание своей площадки проверь перед поездкой.' },
+    'ormo': { verb: 'Написать отбор', line: 'На отборе 120 минут. Если связь прервётся, можно вернуться, но таймер продолжит идти.' },
     'bel': { verb: 'Написать отбор', line: 'Список площадок утвердят до 24 января. При записи на финал проверь физику на площадке ТюмГУ.', calStart: '12:30' },
     'gaz': { verb: 'Написать отбор', line: 'Выбери физику, 9 класс. На онлайн-тест одна попытка. Перед стартом проверь лимит времени в ЛК.' },
     'engineer': { verb: 'Написать дистанционный отбор', line: 'В ЛК МИФИ с 10 декабря до 26 декабря, 01:59 по Уралу. Из нескольких отборочных туров засчитают лучший.' },
     'internet-first': { verb: 'Посмотреть итоги I тура', line: 'Окончательные результаты 9 класса опубликованы 2 декабря.' },
-    'internet-second': { verb: 'Написать II тур', line: 'Можно участвовать впервые. Если писал I тур, используй тот же логин, чтобы баллы сложились.' },
-    'kfu-final': { verb: 'Записаться на финал', line: 'Если прошёл отбор, запишись с компьютера с 25 декабря до 31 декабря, 01:59. Финал в Тюмени 21 января в 16:00.' },
-    'spbu-final': { verb: 'Записаться на финал', line: 'Запись с 30 декабря и не позднее чем за 5 рабочих дней до финала. Финал 13 февраля в 14:00.' },
-    'vs-final': { verb: 'Записаться на финал', line: 'Только если отбор пройден. Посмотреть, есть ли площадка по физике в Екатеринбурге или Тюмени.' },
+    'internet-second': { verb: 'Написать II тур', line: 'Новым участникам можно зарегистрироваться заранее. Если писал I тур, используй тот же логин, чтобы баллы сложились.' },
+    'kfu-final': { verb: 'Записаться на финал', line: 'Запишись с компьютера и выбери Тюмень. Площадка может заполниться до дедлайна. Финал 21 января в 16:00 в ФМШ, ул. 30 лет Победы, 102.' },
+    'spbu-final': { verb: 'Записаться на финал', line: 'Запись с 30 декабря и не позднее чем за 5 рабочих дней до финала. В расписании для 9 класса пока указан Санкт-Петербург.' },
+    'vs-final': { verb: 'Записаться на финал' },
     'mosh-final': { verb: 'Проверить допуск', line: 'Для 9 класса проходной балл — 16. Проверь статус «Приглашён на очный этап» в ЛК.' },
-    'fiztech-final': { verb: 'Проверить допуск', line: 'Проверь список прошедших для 9 класса и диплом в ЛК. Финал по физике 13 февраля. МФТИ ещё объявит сроки записи.' },
-    'kurchatov': { verb: 'Ждём расписание', line: 'Отбор ожидается в декабре–январе, финал по физике — в марте. Регистрация ещё не открылась.' },
-    'omo': { verb: 'Ждём расписание', line: 'График нового сезона ожидается в январе.' },
-    'ehope-alt': { verb: 'Ждём доп. отборы', line: 'Запись на «Идеи энергетики» ожидается в 20-х числах декабря. Другие доп. отборы пройдут в январе–феврале.' }
+    'fiztech-final': { verb: 'Записаться на финал', line: 'Выбери площадку в ЛК. Загрузи школьную справку с печатью от 1 октября 2026 или позже и анкету участника по физике.' },
+    'kurchatov': { verb: 'Пройти онлайн-отбор', line: 'Регистрация уже открыта. Задания доступны 9–16 января, на работу 4 часа с момента старта.' },
+    'omo': { verb: 'Ждём расписание' },
+    'ehope-alt': { verb: 'Проверить дополнительные отборы' }
   };
   var VERB_BY_MODE = { register: 'Зарегистрироваться', check: 'Проверить', round: 'Написать тур', finalReg: 'Записаться на финал', watch: 'Ждём расписание', qualified: 'Проверить допуск' };
 
@@ -73,6 +73,20 @@
     if (a.getUTCMonth() === b.getUTCMonth()) return a.getUTCDate() + '–' + b.getUTCDate() + ' ' + MONTHS[b.getUTCMonth()];
     return 'с ' + fmtDay(s) + ' по ' + fmtDay(e);
   }
+  function eventTimeText(e) {
+    if (e.time && e.endTime && (e.s !== e.e || e.time !== e.endTime)) {
+      return 'начало в ' + e.time + ', окончание в ' + e.endTime;
+    }
+    if (e.endTime) return 'до ' + e.endTime;
+    return e.time || '';
+  }
+  function openingText(a) {
+    if (!a.openTime) {
+      return a.due ? fmtRange(a.openFrom, a.due) + (a.time ? ', до ' + a.time : '') : 'с ' + fmtDay(a.openFrom);
+    }
+    return 'с ' + fmtDay(a.openFrom) + ', ' + a.openTime +
+      (a.due ? ' до ' + fmtDay(a.due) + (a.time ? ', ' + a.time : '') : '');
+  }
   function plural(n, one, few, many) {
     var n10 = n % 10, n100 = n % 100;
     if (n10 === 1 && n100 !== 11) return one;
@@ -93,10 +107,17 @@
   function expired(end, time, clock) {
     return !!end && (end < clock.day || (end === clock.day && !!time && clock.time >= time));
   }
+  function eventExpired(e, clock) {
+    return expired(e.e, e.endTime || (e.kind === 'reg' ? e.time : null), clock);
+  }
+  function opensLater(a, clock) {
+    return !!a.openFrom && (a.openFrom > clock.day ||
+      (a.openFrom === clock.day && !!a.openTime && a.openTime > clock.time));
+  }
   function status(a, clock) {
     if (a.mode === 'watch' || a.mode === 'qualified') return 'later';
     if (expired(a.due, a.time, clock)) return 'expired';
-    if (a.openFrom && a.openFrom > clock.day) return 'later';
+    if (opensLater(a, clock)) return 'later';
     if (a.uncertain || a.mode === 'check') return 'check';
     if (a.due && distance(a.due, clock.day) <= 2) return 'urgent';
     return 'open';
@@ -104,6 +125,21 @@
   /* Красный: до срока не больше 2 дней, независимо от «проверить». */
   function isHot(a, st, clock) {
     return ACTIVE.indexOf(st) >= 0 && !!a.due && distance(a.due, clock.day) <= 2;
+  }
+  function clockStatusKey(olympiads, clock) {
+    var day = clock.day, parts = [day];
+    olympiads.forEach(function (o) {
+      o.actions.forEach(function (a) {
+        var dueToday = a.due === day && a.time;
+        if (!dueToday && !(a.openFrom === day && a.openTime)) return;
+        var st = status(a, clock);
+        parts.push(dueToday && ACTIVE.indexOf(st) >= 0 ? clock.time : st);
+      });
+      o.events.forEach(function (e) {
+        if (e.e === day) parts.push(eventExpired(e, clock));
+      });
+    });
+    return parts.join('|');
   }
   function leftText(a, clock) {
     if (!a.due) return '';
@@ -156,6 +192,7 @@
     return out;
   }
   function dueKey(it) { return (it.a.due || '9999-12-31') + ' ' + (it.a.time || '23:59'); }
+  function openingKey(it) { return it.a.openFrom + ' ' + (it.a.openTime || '00:00'); }
 
   function groups(list, clock) {
     var all = items(list, clock);
@@ -164,8 +201,8 @@
       return dueKey(x).localeCompare(dueKey(y)) || tagRank(x.ctx) - tagRank(y.ctx) || x.a.rank - y.a.rank || x.o.level - y.o.level;
     });
     var expiredToday = all.filter(function (it) { return it.st === 'expired' && it.a.due === clock.day; });
-    var opening = all.filter(function (it) { return it.st === 'later' && it.a.openFrom && it.a.openFrom > clock.day; })
-      .sort(function (x, y) { return x.a.openFrom.localeCompare(y.a.openFrom) || x.o.level - y.o.level; });
+    var opening = all.filter(function (it) { return it.st === 'later' && opensLater(it.a, clock); })
+      .sort(function (x, y) { return openingKey(x).localeCompare(openingKey(y)) || x.o.level - y.o.level; });
     var ifPassed = all.filter(function (it) {
       return !it.a.due && ((it.st === 'later' && it.a.mode === 'qualified') || (active(it) && it.a.mode === 'finalReg'));
     }).sort(function (x, y) { return x.o.level - y.o.level; });
@@ -177,7 +214,7 @@
 
   /* Отбор ещё можно пройти: есть будущий или неназначенный тур либо незакрытое действие отбора. */
   function selectionOpen(o, clock) {
-    var ev = o.events.some(function (e) { return e.kind === 'qual' && (!e.e || !expired(e.e, e.endTime, clock)); });
+    var ev = o.events.some(function (e) { return e.kind === 'qual' && !eventExpired(e, clock); });
     var act = o.actions.some(function (a) { return ['register', 'round', 'check'].indexOf(a.mode) >= 0 && status(a, clock) !== 'expired'; });
     return ev || act;
   }
@@ -211,7 +248,7 @@
     list.forEach(function (ctx) {
       ctx.o.events.forEach(function (e) {
         if (e.kind !== 'qual' || !e.s || !e.e) return;
-        if (expired(e.e, e.endTime, clock)) return;
+        if (eventExpired(e, clock)) return;
         if (distance(e.e, e.s) > 6 || distance(e.s, clock.day) > 21) return;
         evs.push({ ctx: ctx, e: e });
       });
@@ -234,7 +271,7 @@
     list.forEach(function (ctx) {
       ctx.o.events.forEach(function (e) {
         if (e.kind !== 'qual' || !e.s || !e.e) return;
-        if (expired(e.e, e.endTime, clock)) return;
+        if (eventExpired(e, clock)) return;
         if (distance(e.e, e.s) > 6 || distance(e.s, clock.day) > 21) return;
         if (ctx.o.actions.some(function (a) { return a.openFrom === e.s; })) return;
         out.push({ ctx: ctx, o: ctx.o, e: e });
@@ -258,13 +295,13 @@
       if (typeOf(it.a) === 'write') (soon ? out.write : out.writeLater).push(x); else (soon ? out.reg : out.regLater).push(x);
     });
     g.opening.forEach(function (it) {
-      var x = { kind: 'opening', it: it, o: it.o, ctx: it.ctx, key: it.a.key, sort: it.a.openFrom + ' 00:00' };
+      var x = { kind: 'opening', it: it, o: it.o, ctx: it.ctx, key: it.a.key, sort: openingKey(it) };
       (typeOf(it.a) === 'write' ? out.writeLater : out.regLater).push(x);
     });
     list.forEach(function (ctx) {
       ctx.o.events.forEach(function (e, i) {
         if (e.kind !== 'qual' || !e.s || !e.e) return;
-        if (expired(e.e, e.endTime, clock) || distance(e.e, e.s) > 6) return;
+        if (eventExpired(e, clock) || distance(e.e, e.s) > 6) return;
         if (ctx.o.actions.some(function (a) { return a.openFrom === e.s; })) return;
         var x = { kind: 'round', ctx: ctx, o: ctx.o, e: e, idx: i, key: 'ev-' + ctx.o.id + '-' + i, sort: e.s + ' 00:00',
           hot: distance(e.s, clock.day) <= 2 };
@@ -292,7 +329,7 @@
   }
   function firstSentence(s) { return String(s || '').split(/\.\s/)[0].replace(/\.$/, ''); }
   function firstUpcomingQual(o, clock) {
-    return o.events.filter(function (e) { return e.kind === 'qual' && e.s && e.e && !expired(e.e, e.endTime, clock); })[0] || null;
+    return o.events.filter(function (e) { return e.kind === 'qual' && e.s && e.e && !eventExpired(e, clock); })[0] || null;
   }
   function entryForEvent(o, e, idx) {
     return {
@@ -348,7 +385,7 @@
     list.forEach(function (ctx) {
       ctx.o.events.forEach(function (e, i) {
         if (e.kind !== 'qual' || !e.s || !e.e) return;
-        if (expired(e.e, e.endTime, clock) || distance(e.e, e.s) > 6) return;
+        if (eventExpired(e, clock) || distance(e.e, e.s) > 6) return;
         if (ctx.o.actions.some(function (a) { return a.openFrom === e.s; })) return;
         push(entryForEvent(ctx.o, e, i));
       });
@@ -415,7 +452,8 @@
   var api = {
     MONTHS: MONTHS, ROM: ROM, CITY: CITY, VLABEL: VLABEL, venueWhy: venueWhy, ACTIVE: ACTIVE,
     stamp: stamp, distance: distance, addDays: addDays, fmtDay: fmtDay, fmtRange: fmtRange, dayNum: dayNum, monthName: monthName, weekday: weekday,
-    plural: plural, clockAt: clockAt, expired: expired, status: status, isHot: isHot, leftText: leftText,
+    plural: plural, clockAt: clockAt, expired: expired, eventExpired: eventExpired, eventTimeText: eventTimeText,
+    openingText: openingText, opensLater: opensLater, status: status, isHot: isHot, leftText: leftText, clockStatusKey: clockStatusKey,
     copyFor: copyFor, context: context, rows: rows, tagNote: tagNote, items: items, groups: groups,
     selectionOpen: selectionOpen, finalOf: finalOf, finals: finals, clusters: clusters, upcomingRounds: upcomingRounds,
     entryFor: entryFor, entryForEvent: entryForEvent, calEntries: calEntries, gcalUrl: gcalUrl, icsText: icsText,
