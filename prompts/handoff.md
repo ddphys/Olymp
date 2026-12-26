@@ -1,3 +1,3 @@
-# Передача задачи между сессиями
+# Hand off work between sessions
 
-Открой [действующую инструкцию](../docs/prompts/handoff.md) и следуй ей.
+Follow the [current instructions](../docs/prompts/handoff.md).

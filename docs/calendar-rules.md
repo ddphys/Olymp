@@ -1,29 +1,41 @@
-# Правила календаря
+# Calendar rules
 
-## Правила отбора олимпиад
+## Selection
 
-Решения преподавателя. Не менять без его согласия.
+These are the teacher's decisions. Obtain the teacher's consent before changing them.
 
-- Только профиль **«физика»** из действующего Перечня олимпиад (сезон 2026/27: приказ Минобрнауки № 521 от 31.08.2026). Уровень брать именно для физики. Остальные профили (инженерные, «естественные науки» и т. п.) идут в `borderline`.
-- 9 класс должен допускаться и на отбор, и на финал.
-- Финал должен быть в **Екатеринбурге** или **Тюмени**, достаточно одного города. Отдельная группа **«Ближайшие площадки»**: Челябинск, Пермь, Нижний Тагил (`nearbyCities`, `nearbyVenues`, `track: "nearby"`). Дальние города (самолёт, ночной поезд) не берём.
-- Тюмень ≠ Тюменская область, Екатеринбург ≠ Свердловская область.
-- Заключительный этап только очный (Порядок проведения олимпиад, приказ № 16 от 16.01.2026). Дистанционный финал прошлых лет не считается площадкой у нас.
-- **Правило 6 сезонов:** если по официальным источникам очного финала по физике в Екатеринбурге и Тюмени не было 6 сезонов подряд, его не будет и в этом. Такой олимпиаде ставятся `localOdds: "unlikely"`, короткое пояснение `localOddsNote` и `localLast`: по каждому городу из `venues` сезон, когда финал у нас был последний раз (`"2019/20"`), или `"never"`, если его не было ни в одном найденном сезоне. У ученика такая карточка стоит в конце списка с меткой «можно пропустить» и перечёркнутыми городами.
-- Наоборот: если финал у нас был в прошлые сезоны регулярно, олимпиада идёт в основные с площадкой `state: "previous"`, даже если список этого сезона ещё не вышел.
+- Use only the **physics** profile on the current official list of school olympiads (2026/27, Ministry of Science and Higher Education Order No. 521 of 2026-08-31). Use the level assigned to physics. Put other profiles such as engineering and natural sciences in `borderline`.
+- Grade 9 must be eligible for both qualifying rounds and the final.
+- Require a final in **Yekaterinburg** or **Tyumen**. Either city suffices. Keep Chelyabinsk, Perm and Nizhny Tagil in a separate nearby group (`nearbyCities`, `nearbyVenues`, `track: "nearby"`). Exclude distant cities requiring a flight or overnight train.
+- Tyumen Oblast does not establish a venue in Tyumen. The same applies to Sverdlovsk Oblast and Yekaterinburg.
+- Finals must be in person under the olympiad procedure (Order No. 16 of 2026-01-16). Past remote finals do not count as local venues.
+- **Six-season rule.** If official sources show no in-person physics final in either city for six consecutive seasons, assume none this season. Set `localOdds: "unlikely"`, add a short `localOddsNote` and record the last local season (e.g. `"2019/20"`) in `localLast` for each city in `venues`. Use `"never"` if no season found had a final there. The student card appears last, marked as skippable with the cities crossed out.
+- If the final regularly took place locally, keep the olympiad in the main group with `state: "previous"` even before this season's list appears.
 
-## Правила для данных
+## Data and evidence
 
-- Только даты текущего сезона. Прошлогодние даты не переносить даже как «примерно». Нет даты: `null`, на сайте будет «дата не объявлена».
-- Каждая новая или изменённая дата и площадка подтверждается ссылкой в `sources` этой олимпиады. Метки в `title`: `ОФ` — официальный сайт или документ организатора, `OR` — olimpiada.ru, `UCH` — Учёба.ру, `ПРОШЛ` — прошлый сезон. Пример: `ОФ: новость 05.12.2026, перенос II тура`.
-- **Подтверждение** — только официальный сайт, документ (положение, регламент, приказ, список площадок) или официальная группа ВК / канал Телеграм организатора. Учёба.ру, Ботай, Школково и другие агрегаторы используются только как подсказка, где искать. Площадку или дату по ним не подтверждать.
-- Метки площадок (`state`): `current` — площадка этого сезона подтверждена; `previous` — была в прошлом сезоне, новый список не вышел; `general` — город назван в общем списке без отдельной площадки по физике; `reserve` — финал у нас не подтверждён.
-- Время в данных местное: Урал, UTC+5. Московское время +2 часа. Если часовой пояс в источнике не указан, брать более раннее время и писать об этом в `note`.
-- Поле `key` у действий не менять: это постоянный идентификатор карточки.
-- **Формат отбора** (главное на карточке ученика): у события `kind: "qual"` поле `format`: `where` ("онлайн" / "очно, физтех УрФУ, ул. Мира, 21"), `duration` ("120 мин"), `start` (когда можно начать: "в любое время до 21 декабря", "6 декабря, время старта не указано"), `attempts` ("1 попытка, без паузы"), `tips` (короткие советы: таймер, на бумаге и фото, калькулятор, что подготовить), `source` (официальная страница с правилами). Только из официальных правил тура. Не нашёл = `null`, не выдумывать.
-- Если источники противоречат друг другу, молча не выбирать: оставить осторожный вариант (`uncertain: true`), а вопрос вынести в отчёт преподавателю.
-- Тексты для ученика лежат в `src/core.js` (объект `COPY`, по `key` действия). Если факт изменился (время закрытия, длительность), обновить и строку там.
+- Use only current-season dates. Never reuse last year's dates, even as estimates. Set unknown dates to `null` so the site shows that no date has been announced.
+- Link every new or changed date and venue in the olympiad's `sources`. Keep the exact `title` prefixes `ОФ` (official organizer site or document), `OR` (olimpiada.ru), `UCH` (Ucheba.ru) and `ПРОШЛ` (previous season). Example — `ОФ: новость 05.12.2026, перенос II тура`.
+- Confirm facts only from the official site, official documents (rules, regulations, orders, venue lists) or the organizer's official VK group or Telegram channel. Ucheba.ru, Botay, Shkolkovo and other aggregators provide leads only. Never use them to confirm a date or venue.
+- Set venue `state` to `current` for a confirmed venue this season, `previous` for last season's venue pending the new list, `general` for a city on the general list without a separate physics venue, or `reserve` for an unconfirmed local final.
+- Store Ural time (UTC+5). Add two hours to Moscow time. If the source omits the time zone, use the earlier time and explain in `note`.
+- Keep each action's `key` unchanged. It permanently identifies the card.
+- When sources conflict, use the cautious option with `uncertain: true` and ask the teacher in the report. Never choose silently.
+- If a fact such as closing time or duration changes, update the matching student text in `src/core.js` under `COPY` by action `key`.
 
-## Интернет
+### Qualifying rounds
 
-Сессии нужен доступ к сайтам организаторов. Для облачных сессий есть окружение «Olymp». Если сайт не открывается из-за сетевых правил, ничего не подставлять из памяти: записать сайт в «не удалось проверить» и предложить открыть этот хост.
+The student card highlights `format` for each `kind: "qual"` event. Use only official round rules. Set unknown values to `null` and never guess.
+
+| Field | What to record |
+| --- | --- |
+| `where` | Online or in person, including the venue (e.g. UrFU Institute of Physics and Technology, 21 Mira Street) |
+| `duration` | Length, e.g. 120 minutes |
+| `start` | When the student can start, e.g. anytime through December 21 or December 6 with no start time given |
+| `attempts` | Number and pause policy, e.g. one attempt without pauses |
+| `tips` | Brief advice on timers, paper solutions and photos, calculators and preparation |
+| `source` | Official rules page |
+
+## Network access
+
+The session needs access to organizer sites. Use the **Olymp** cloud environment. If network policy blocks a site, list it under **Could not verify** and suggest allowing that host. Never fill gaps from memory.

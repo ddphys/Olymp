@@ -1,90 +1,94 @@
-# Олимпиады по физике: правила для ИИ
+# Physics olympiads — AI instructions
 
-<!-- Общий блок: одинаков во всех репозиториях. Меняется только во всех сразу. -->
-## Когда применять
+<!-- Shared block. Keep identical across repositories. Change only in all repositories together. -->
+## Scope
 
-Эти правила — для работы с файлами репозитория. В обычном разговоре или консультации просто ответь на вопрос. Просьба объяснить не даёт права менять файлы.
+Apply these rules when working on repository files. For conversation or advice, answer the question. A request for an explanation does not authorize file changes.
 
-## Начало задачи
+## Start a task
 
-1. Прочитай `STATE.md` и раздел «Про этот проект».
-2. Если задача относится к направлению с планом в `docs/`, прочитай план.
-3. Сохраняй чужие незавершённые правки. `docs/archive/` и длинную историю открывай только по конкретному вопросу.
+1. Read `STATE.md` and the **About this project** section.
+2. If the workstream has a plan in `docs/`, read it.
+3. Preserve others' unfinished edits. Open `docs/archive/` or long histories only to answer a specific question.
 
-## Состояние проекта (STATE.md)
+## Project status (STATE.md)
 
-В корне репозитория лежит `STATE.md` — короткая сводка «где мы сейчас». Файл есть всегда, даже если работы нет.
+Always keep a short `STATE.md` at the repository root, even when idle.
 
-**В начале задачи.** Сравни коммит из строки «Актуально на» с последними коммитами `main`. Если после него были изменения, сначала сверь сводку с ними и только потом опирайся на неё. Если сводка расходится с файлами, ветками или PR, скажи об этом пользователю.
+**At the start**, compare the commit on the **As of** line with recent `main` commits. Reconcile any later changes before relying on the summary. Tell the user if it conflicts with files, branches or PRs.
 
-**В конце сессии, если что-то изменилось.** Обнови `STATE.md` в том же PR, что и работу. Меняй только строки своего направления, чтобы параллельные PR не конфликтовали. Обнови строку «Актуально на».
+**At session end**, if anything changed, update `STATE.md` in the same PR. Edit only your workstream's lines to avoid conflicts with parallel PRs. Update the **As of** line.
 
-**Как вести:**
-- До ~40 строк. Подробности — в плане направления, в `STATE.md` только статус, следующий шаг и ссылка.
-- Статусы только из списка: `в работе`, `ждёт решения`, `ждёт внешнего` (сервер, данные, доступ), `отложено`. Завершённое удаляй: история есть в Git и в плане.
-- В разделе «Незавершённое в Git» перечисли открытые PR и ветки с несклеенной работой. Слитые ветки не пиши.
+- Keep it to about 40 lines or fewer. Give only status, next step and a link. Put details in the workstream plan.
+- Use only **In progress**, **Awaiting decision**, **Waiting on external input** (server, data or access) or **Deferred**. Remove completed items. Git and the plan retain the history.
+- Under **Unfinished work in Git**, list open PRs and branches with unmerged work. Omit merged branches.
 
-## Предпочтения и ограничения
+## Preferences and constraints
 
-Сохраняй предпочтение как постоянное правило только при явном указании пользователя. Разовую просьбу применяй в её исходных границах. Для временного ограничения укажи, к чему оно относится и при каком событии его пересмотреть. Если старое правило существенно сужает выбор сейчас, покажи его пользователю в момент выбора и назови вариант, который оно исключает. Постоянные решения владельца записывай в таблицу «Договорённости» раздела «Про этот проект».
+Save a permanent preference only when the user explicitly requests it. Keep one-off requests within their original scope. For temporary limits, state what they cover and when to reconsider them. When an old rule materially narrows a current choice, show the user the rule and the option it excludes at decision time. Record permanent owner decisions in the **Agreements** table under **About this project**.
 
-## Как не повторять ошибки
+## Prevent repeated mistakes
 
-Смотри на цель работы. Например, в объяснении может быть верный ответ, но пропущен шаг, без которого ученик не сможет решить похожую задачу. Такую ошибку лучше заметить на первом примере.
+Check the goal on the first example. An explanation may give the right answer yet omit a step the student needs to solve a similar problem.
 
-Если ошибка может повториться, разберись в причине и измени то, что к ней привело. Это может быть выбор метода, порядок объяснения, формулировка задания, рисунок или код. Сохрани полезный вывод там, где он пригодится в следующий раз. Если прежнее правило не помогло, уточни его. Для разовой правки отдельное правило не нужно.
+If a mistake could recur, identify and fix its cause. Reconsider the method, explanation sequence, task wording, diagram or code. Save useful lessons where they will help next time. Refine an ineffective rule. A one-off fix needs no separate rule.
 
-## Git, проверки и слияние
+## Git, checks and merging
 
-- Ветка от свежего `main` → коммиты → PR в `main`. Напрямую в `main` не пушить.
-- PR создавай сам, не дожидаясь отдельной просьбы: это постоянное указание владельца.
-- При изменении кода или данных выполни проверки из раздела «Про этот проект». При правке только документации проверь изменённые ссылки и `git diff --check`.
-- Когда проверки зелёные (и CI, если он есть), агент сливает PR сам.
-- Правила для ИИ (`AGENTS.md`, `CLAUDE.md`, `docs/prompts/`) агент сливает сам, как и остальные PR.
-- Исключение: PR, меняющие то, что в «Договорённостях» отмечено как решение владельца, сливает только владелец, если он сам не поручил это изменение. Такой PR оставь открытым и сообщи о нём.
-- Если слияние публикует сайт, скажи об этом в отчёте.
-- Различай «сохранено в файлах», «закоммичено» и «на GitHub» (в ветке или в `main`). Если записать в файлы нельзя, дай текст для переноса вручную.
+- Branch from the latest `main`, commit and open a PR into `main`. Never push directly to `main`.
+- Open the PR without waiting for a separate request. This is a standing owner instruction.
+- For code or data changes, run the checks under **About this project**. For documentation only, check changed links and run `git diff --check`.
+- Merge the PR yourself once checks and any CI pass. This includes AI instructions (`AGENTS.md`, `CLAUDE.md` and `docs/prompts/`).
+- **Exception.** Only the owner merges changes to decisions reserved to the owner in **Agreements**, unless the owner explicitly requested that change. Otherwise leave the PR open and notify the user.
+- If merging publishes the site, mention it in the report.
+- Distinguish saved files, local commits and GitHub changes (branch or `main`). If you cannot write files, provide the text for manual transfer.
 
-## Личные данные
+## Personal data
 
-Не записывай в файлы, коммиты и PR имена учеников, их ответы, фотографии и секреты.
+Keep student names, answers, photos and secrets out of files, commits and PRs.
 
-## Файлы
+## Files
 
-Всё, что попало в Git, остаётся в истории навсегда. Поэтому:
-- Материал храни текстом (Markdown). Схемы и графики — в SVG или кодом.
-- Фото добавляй только сжатыми, до 300 КБ.
-- PDF, сканы, видео и другие крупные файлы в репозиторий не добавляй. Они хранятся на Google Диске владельца, в репозитории — ссылка.
-- Собираемые файлы (например, PDF из текста) не коммить, а собирай из исходников. Исключение — страницы, которые публикуются прямо из репозитория; они названы в «Про этот проект».
-- Уже добавленные крупные файлы не переноси и не вычищай из истории без решения владельца.
+Anything committed stays in Git history permanently.
 
-## Команды
+- Store material as Markdown. Use SVG or code for diagrams and charts.
+- Add only compressed photos up to 300 KB.
+- Keep PDFs, scans, videos and other large files on the owner's Google Drive. Commit only links.
+- Build generated files such as PDFs from source. Commit only the generated pages explicitly listed under **About this project** for publication directly from the repository.
+- Do not move existing large files or remove them from history without the owner's decision.
 
-Эти фразы работают с любым ИИ-помощником. Если помощник сам не читает инструкции, попроси его открыть `AGENTS.md` на GitHub.
+## Commands
 
-- **Ревизия проекта** — выполни [ревизию](docs/prompts/project-review.md).
-- **Передача контекста** — режим «Передаю» из [инструкции передачи](docs/prompts/handoff.md).
-- **Принять контекст** — режим «Принимаю» из [той же инструкции](docs/prompts/handoff.md).
-<!-- Конец общего блока -->
+These phrases work with any AI assistant. If it does not read instructions automatically, ask it to open `AGENTS.md` on GitHub.
 
-## Про этот проект
+- **Project review** — run the [review](docs/prompts/project-review.md).
+- **Hand off context** — use **Sending** in the [handoff instructions](docs/prompts/handoff.md).
+- **Accept context** — use **Receiving** in the [same instructions](docs/prompts/handoff.md).
+<!-- End shared block -->
 
-[Календарь РСОШ для 9 класса](https://ddphys.github.io/Olymp/) публикуется из `main` в GitHub Pages. `index.html` предназначен ученику, `full.html` — преподавателю.
-Источники страниц — `data/calendar-data.json` и `src/`. Страницы генерируются, вручную их не редактируют.
+## About this project
 
-Проверки при изменении кода или данных, по порядку:
-1. `python3 scripts/validate.py`
-2. `node build.js`
-3. `python3 scripts/make_csv.py`
-4. `node tests/smoke.js` (Playwright). Для просмотра на заданную дату используй фрагмент `#tГГГГММДД` на любой странице.
+GitHub Pages publishes the [grade 9 RSOS calendar](https://ddphys.github.io/Olymp/) from `main`. Generate `index.html` for students and `full.html` for teachers from `data/calendar-data.json` and `src/`. Never edit the generated pages by hand.
 
-Для преподавателя есть [инструкция](ИНСТРУКЦИЯ.md). Отвечай на вопросы о работе с сайтом по ней и обновляй её при изменениях процесса.
-В описании PR с изменениями календаря дай таблицу «Олимпиада | Что | Было | Стало | Источник», список непроверенного и вопросы преподавателю. Отчёты и черновики добавляй в репозиторий только по его просьбе.
+Run these checks in order for code or data changes.
 
-### Договорённости
+```bash
+python3 scripts/validate.py
+node build.js
+python3 scripts/make_csv.py
+node tests/smoke.js
+```
 
-| Правило | На что распространяется | Когда пересмотреть |
+Append `#tYYYYMMDD` to either page to preview a date.
+
+Use the [teacher guide](ИНСТРУКЦИЯ.md) to answer site questions and update it when the workflow changes.
+
+For calendar changes, include an `Olympiad | What | Before | After | Source` table, unverified items and questions for the teacher in the PR description. Add reports or drafts to the repository only at the teacher's request.
+
+### Agreements
+
+| Rule | Scope | When to reconsider |
 | --- | --- | --- |
-| Соблюдать [правила отбора, данных и источников](docs/calendar-rules.md). | Отбор олимпиад, география финалов, подтверждение сведений и представление данных. | При согласии преподавателя на изменение правил. |
+| Follow the [selection, data and source rules](docs/calendar-rules.md). | Olympiad selection, finals geography, verification and data presentation. | When the teacher agrees to change the rules. |
 
-Порядок обновления сезона и дат: [аудит сезона](.claude/commands/season-audit.md) и [проверка сроков](.claude/commands/update-dates.md).
+Follow the [season audit](.claude/commands/season-audit.md) and [deadline check](.claude/commands/update-dates.md) procedures.

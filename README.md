@@ -1,116 +1,106 @@
-# Олимпиады по физике · 9 класс · 2026/27
+# Grade 9 physics olympiads · 2026/27
 
-Сайт для ученика: на какие перечневые олимпиады (РСОШ, профиль «физика») регистрироваться, что сделать срочно, где и когда заключительный этап. Отбор можно писать где угодно (обычно онлайн), а финал должен быть в **Екатеринбурге** или **Тюмени**. Ближайшие площадки (Челябинск, Пермь, Нижний Тагил) идут отдельным блоком, вторым приоритетом.
+The student calendar shows which physics olympiads on the Russian Council of School Olympiads (RSOS) list to enter, what needs attention and when and where finals take place. Qualifying rounds can be taken anywhere, usually online. Finals must be in **Yekaterinburg** or **Tyumen**. A separate, lower-priority section covers nearby Chelyabinsk, Perm and Nizhny Tagil.
 
-**Преподавателю: что делать и какие команды писать Claude — в [ИНСТРУКЦИЯ.md](ИНСТРУКЦИЯ.md).**
+**Teachers** — see the [teacher guide](ИНСТРУКЦИЯ.md) for site instructions and Claude commands.
 
-**Последняя сверка расписаний 22.12.2026.** Перед регистрацией сверяйте срок с сайтом организатора по ссылке в карточке олимпиады.
+**Schedules last checked on December 22, 2026.** Before registering, confirm the deadline on the organizer's site linked from the olympiad card.
 
-Сервер, база данных и установка пакетов не нужны: каждая страница — один самодостаточный HTML-файл с вшитыми данными.
+Each page is a standalone HTML file with embedded data. Viewing requires no server, database or package installation.
 
-## Команды для работы с ИИ
+## Working with an AI assistant
 
-| Что написать в чате | Что сделает помощник |
+Point new assistants to [AGENTS.md](AGENTS.md). To resume, include a link to the working PR or status summary.
+
+| Message | Result |
 | --- | --- |
-| Ревизия проекта | Сверит документацию с файлами проекта и проверит, актуальны ли ограничения. |
-| Передача контекста | Подготовит сводку и сообщение для продолжения работы в новом чате. |
-| Принять контекст | Сверит сводку с рабочей веткой и уточнит, с какого шага продолжить. |
+| Project review | Compare documentation with project files and check whether constraints still apply. |
+| Hand off context | Prepare a summary and a message for the next chat. |
+| Accept context | Check the summary against the working branch and identify where to resume. |
 
-Если помощник впервые открывает проект, укажите ему [AGENTS.md](AGENTS.md). Для команды «Принять контекст» приложите ссылку на рабочий PR или сводку.
+## Pages
 
-## Две страницы
+- **Student** (`index.html`) — Urgent, This Week, Later, Finals and Schedule tabs. Each card shows the action, deadline, qualifying duration, online or in-person format, start window, attempts and a line about the final. Expand Details for more. Nearby venues start collapsed at the end of Finals.
+- **Teacher** (`full.html`) — filter by city, level, group, event type and period. See open deadlines, upcoming items, a season timeline or weekly agenda, finals conflicts and cards for all 20 olympiads with venue evidence, stages, actions and sources. Also lists excluded and borderline profiles.
 
-| Страница | Для кого | Что там |
-|---|---|---|
-| `index.html` | ученик | Вкладки «Срочно», «На этой неделе», «Потом», «Финалы», «График». Компактные карточки: что сделать, срок, короткие факты об отборе (сколько минут, онлайн или очно, когда можно начать, сколько попыток), строка про финал; остальное под кнопкой «Подробнее». В конце «Финалов» свёрнутый блок «Ближайшие площадки» |
-| `full.html` | преподаватель | Фильтры (город, уровень, группа, тип события, период). Все открытые сроки и «Дальше». Шкала сезона или повестка по неделям. Финалы с коллизиями. Карточки всех 20 олимпиад: площадки с доказательствами, этапы, действия, источники. Исключённые и пограничные профили |
+The student page has no link to the teacher page. Anyone with its direct URL can open `full.html` because the repository is public.
 
-С ученической страницы ссылки на полную нет, но репозиторий публичный, поэтому `full.html` тоже открывается по прямой ссылке.
+## Repository map
 
-## Что в репозитории
+| Path | Purpose |
+| --- | --- |
+| `index.html`, `full.html` | Generated pages. Run `node build.js`. Never edit by hand. |
+| `data/calendar-data.json` | Source of truth for olympiads, stages, actions, venues and exclusions |
+| `data/calendar-2026-27.csv` | Calendar for Excel or Google Sheets |
+| `src/` | Student `page.html`, teacher `full-page.html`, shared deadlines and status logic in `core.js`, plus `ui.js` and `ui.css` |
+| `build.js` | Combines `src/` and the calendar JSON into both pages |
+| `scripts/validate.py` | Checks all 23 profiles, dates and fields |
+| `scripts/make_csv.py` | Regenerates the CSV |
+| `tests/smoke.js` | Checks both pages in a browser with Playwright |
+| `.nojekyll` | Tells GitHub Pages to serve files as stored |
 
-| Путь | Что это |
-|---|---|
-| `index.html`, `full.html` | Готовые страницы. **Собираются** командой `node build.js`, руками не править |
-| `data/calendar-data.json` | **Источник истины.** Олимпиады, этапы, действия, площадки, исключённые |
-| `data/calendar-2026-27.csv` | Тот же календарь таблицей (для Excel / Google Sheets) |
-| `src/` | Исходники: `page.html` (ученическая), `full-page.html` (полная), общие `core.js` (сроки и статусы), `ui.js`, `ui.css` |
-| `build.js` | Склеивает `src/` и `data/calendar-data.json` в `index.html` и `full.html` |
-| `scripts/validate.py` | Проверка данных: все 23 профиля на месте, даты и поля в порядке |
-| `scripts/make_csv.py` | Пересобирает CSV |
-| `tests/smoke.js` | Прогон обеих страниц в браузере (Playwright) |
-| `.nojekyll` | Чтобы GitHub Pages отдавал файлы как есть |
+## Publish on GitHub Pages
 
-## Как опубликовать на GitHub Pages
+1. Confirm all files are on `main`.
+2. In **Settings → Pages**, set **Source** to **Deploy from a branch**. Choose **main** and **/ (root)**, then **Save**.
+3. After 1–2 minutes, copy the site URL from that page for the student. Append `full.html` for the teacher.
 
-1. Убедиться, что всё лежит в ветке `main`.
-2. **Settings → Pages**. В поле **Source** выбрать **Deploy from a branch**, ветку **main**, папку **/ (root)**, нажать **Save**.
-3. Через 1-2 минуты там же появится адрес сайта. Его и отправлять ученику. Полная версия: тот же адрес + `full.html`.
+## Direct links
 
-## Полезные ссылки на разделы
+Append these fragments to the student URL.
 
-К адресу ученической страницы можно добавить хвост:
+| Fragment | Effect |
+| --- | --- |
+| `#ekb`, `#tmn` | Select Yekaterinburg or Tyumen |
+| `#week`, `#later`, `#finals`, `#cal` | Open This Week, Later, Finals or Schedule, respectively |
+| `#near` | Open Finals with nearby venues expanded |
+| `#tmn-cal`, `#ekb-near` | Combine city and section |
+| `#t20261205` | Preview December 5, 2026. For testing only. Never send this link to the student. |
 
-- `#ekb` или `#tmn` сразу выбирает город;
-- `#week`, `#later`, `#finals`, `#cal` открывают вкладку «На этой неделе», «Потом», «Финалы» или «График»;
-- `#near` открывает вкладку «Финалы» с развёрнутым блоком «Ближайшие площадки»;
-- части можно сочетать: `#tmn-cal`, `#ekb-near`;
-- `#t20261205` показывает, как страница будет выглядеть 5 декабря. Это для проверки, ученику такую ссылку не отправлять.
+The teacher page supports `#ekb`, `#tmn` and `#t20261205` and remembers filters in the browser.
 
-У полной версии работают `#ekb`, `#tmn` и `#t20261205`. Фильтры она запоминает в браузере.
+## Update the calendar
 
-## Как обновить данные
+1. Edit calendar data only in `data/calendar-data.json`. Use double quotes and no trailing commas.
+2. Run the following from the repository root. The last command requires Playwright. The browser check is optional for a local preview. Agents must follow [project checks](AGENTS.md) for code or data changes.
 
-1. Править только `data/calendar-data.json`. Это JSON: только двойные кавычки, без лишних запятых.
-2. Запустить из корня репозитория:
-   ```bash
-   python3 scripts/validate.py
-   ```
-   ```bash
-   node build.js
-   ```
-   ```bash
-   python3 scripts/make_csv.py
-   ```
-   По желанию проверка в браузере (нужен Playwright):
-   ```bash
-   node tests/smoke.js
-   ```
-3. Закоммитить `data/`, `index.html` и `full.html`.
+```bash
+python3 scripts/validate.py
+node build.js
+python3 scripts/make_csv.py
+node tests/smoke.js
+```
 
-Правила для данных:
+3. Commit `data/`, `index.html` and `full.html`.
 
-- Только даты сезона 2026/27. Прошлогодние даты не переносить даже как «примерно». Нет даты: `null`, на странице будет «дата не объявлена».
-- Каждую новую дату подтверждать ссылкой в `sources` олимпиады.
-- Не менять поле `key` у действия: это его постоянный идентификатор на странице.
-- Формат отбора: у события `kind: "qual"` поле `format` = `where` (онлайн / очно, где), `duration` ("120 мин"), `start` (когда можно начать), `attempts` ("1 попытка"), `tips` (советы для «Подробнее»), `source`. Неизвестное = `null`. Это главное, что ученик видит на карточке, поэтому только из официальных правил.
-- События хранятся в `events` с датами `s` и `e`, типом `kind` (`qual` / `reg` / `finalReg` / `final`) и полями `uncertain`, `time`, `endTime`. У действий в `actions` есть срок `due`, время закрытия `time`, дата открытия `openFrom`, необязательное время открытия `openTime`, `mode` и `rank`. Площадкам в `venues` и `nearbyVenues` ставится статус `state` (`current` для 26/27, `previous` для 25/26, `general` для города из общего списка, `reserve` пока подтверждения нет).
-- Группа олимпиады: `track` = `main` / `reserve` / `watch` / `done` / `nearby` (финал только на ближайшей площадке).
-- `localOdds: "unlikely"` + `localOddsNote` + `localLast`: финала в Екатеринбурге и Тюмени, скорее всего, не будет. Правило: если по официальным источникам за последние 6 сезонов очного финала по физике у нас не было. В `localLast` по городам указан сезон последнего финала у нас (`"2019/20"`) или `"never"`. У ученика такие карточки стоят в конце каждого списка с меткой «можно пропустить» и перечёркнутыми городами, в счётчики вкладок не входят. Ссылки на архивы кладутся в `sources`.
+Follow the [calendar rules](docs/calendar-rules.md).
 
-## Команды для Claude: обновление и аудит
+- Use only 2026/27 dates. Never estimate from last season. Use `null` for unannounced dates. Link every new date in the olympiad's `sources`. Keep action `key` values stable.
+- For `kind: "qual"`, the student card highlights `format`. Use official rules only. Record `where` (online or in person and location), `duration` (e.g. 120 minutes), `start` (start window), `attempts` (e.g. one attempt), `tips` (advice under Details) and `source`. Use `null` for unknowns.
+- Each entry in `events` has dates `s` and `e`, `kind` (`qual`, `reg`, `finalReg` or `final`), `uncertain`, `time` and `endTime`. Entries in `actions` use `due`, closing `time`, `openFrom`, optional `openTime`, `mode` and `rank`.
+- In `venues` and `nearbyVenues`, `state` is `current` (26/27), `previous` (25/26), `general` (city on the general list) or `reserve` (unconfirmed).
+- Set `track` to `main`, `reserve`, `watch`, `done` or `nearby` (final only at a nearby venue).
+- If official sources show no in-person physics final in either Yekaterinburg or Tyumen for the last six seasons, set `localOdds: "unlikely"`, give a `localOddsNote` and record each city's last final season (e.g. `"2019/20"`) or `"never"` in `localLast`. Add archive links to `sources`. The student sees these cards last in each list, marked as skippable with crossed-out cities. Tab counts exclude them.
 
-В репозитории лежат две команды Claude Code (`.claude/commands/`). Правила отбора олимпиад и проверки источников находятся в [AGENTS.md](AGENTS.md).
+## Claude Code commands
 
-| Команда | Когда | Что делает |
-|---|---|---|
-| `/update-dates` | раз в неделю или перед важным сроком | Сверяет сроки с официальными сайтами, новостями, ВК и Телеграмом организаторов, правит данные, собирает сайт, открывает PR с таблицей «было → стало → источник» |
-| `/update-dates СПбГУ, Росатом` | точечно | То же, только для названных олимпиад |
-| `/season-audit` | раз в сезон, обычно в сентябре–октябре, когда выйдет новый Перечень | Полный факт-чек с нуля: Перечень, допуск 9 класса, даты, площадки финала за 6 сезонов, правило «можно пропустить», переход сайта на новый сезон |
-| `/season-audit 2027/28` | то же для конкретного сезона | |
+Both commands live in `.claude/commands/`. See [AGENTS.md](AGENTS.md) for selection and evidence rules.
 
-Как запустить в облаке (claude.ai/code, приложение Claude):
-1. Новая сессия → репозиторий `ddphys/Olymp` → окружение **Olymp** (в нём открыт доступ к сайтам организаторов).
-2. Написать `/update-dates` или `/season-audit` и отправить.
-3. Claude проверит, соберёт сайт и откроет pull request. После успешных проверок обычное обновление сливает агент. Изменения инструкций ИИ или решений преподавателя сливает преподаватель. После слияния сайт обновляется автоматически.
+| Command | When | Result |
+| --- | --- | --- |
+| `/update-dates` | Weekly or before key deadlines | Check organizer sites, news, VK and Telegram. Update data, build the site and open a PR with a before → after → source table. |
+| `/update-dates СПбГУ, Росатом` | As needed | Check only the named olympiads. |
+| `/season-audit` | Once a season, usually September–October when the new list appears | Recheck the official list, grade 9 eligibility, dates, six seasons of finals venues and the skip rule from scratch. Move the site to the new season. |
+| `/season-audit 2027/28` | For a specific season | Run the same audit for that season. |
 
-Как запустить на своём компьютере: склонировать репозиторий, в папке запустить `claude` и набрать ту же команду.
+In claude.ai/code or the Claude app, start a new session with **ddphys/Olymp** and the **Olymp** environment, which allows organizer sites. Send `/update-dates` or `/season-audit`. Locally, clone the repository, run `claude` in its directory and send the same command.
 
-## Как работает ученическая страница
+Claude verifies the information, builds the site and opens a PR. Under [AGENTS.md](AGENTS.md), the agent merges ordinary updates and AI instructions after checks pass. The teacher merges changes to reserved decisions unless the teacher explicitly requested the change. This supersedes the earlier instruction to leave all AI rule changes to the teacher. The site updates automatically after merge.
 
-- Время считается по Уралу (`Asia/Yekaterinburg`, UTC+5) и пересчитывается само, даже если страница открыта долго.
-- «Срочно»: до срока не больше 3 дней; «На этой неделе»: 4-7 дней; остальное в «Потом».
-- Красным выделено только то, до чего не больше 2 дней.
-- Резерв и наблюдение показаны пунктирной рамкой с подписью, что финал в городе пока не подтверждён или его там в последние годы не было.
-- Выбранный город и тема хранятся только в браузере ученика. Без `localStorage` страница тоже работает.
-- Шрифты Golos Text и Unbounded грузятся с Google Fonts. Без интернета страница откроется системным шрифтом.
+## Student page behavior
+
+- The clock uses Ural time (`Asia/Yekaterinburg`, UTC+5) and updates even if the page stays open.
+- Urgent covers deadlines up to 3 days away, This Week covers 4–7 days and Later covers the rest. Only deadlines within 2 days appear in red.
+- Reserve and watch cards have dashed borders. Their labels explain that the local final is unconfirmed or has not been held there recently.
+- The student's browser alone stores city and theme preferences. The page also works without `localStorage`.
+- Golos Text and Unbounded load from Google Fonts. Offline, the page uses a system font.
