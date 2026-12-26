@@ -1,11 +1,11 @@
-# Ревизия проекта
+# Project review
 
-Цель: документы, которые читает следующая сессия, соответствуют реальному состоянию проекта.
+Check that the next session's documentation reflects the actual project.
 
-1. Прочитай `AGENTS.md`, `CLAUDE.md`, `README.md`, `STATE.md` и планы в `docs/` (кроме `docs/archive/`).
-2. Сверь `STATE.md` с Git: открытые PR, ветки, не слитые в `main`, последние коммиты, статусы этапов в планах и реальную реализацию. Найди несклеенные ветки, которых нет в `STATE.md`.
-3. Сверь общий блок `AGENTS.md` и `docs/prompts/` с эталоном в `ddphys/edu` (ветка `main`). Расхождения внеси в отчёт. В одном репозитории их не правь: общий блок меняется только во всех сразу.
-4. Проверь ограничения и предпочтения. Для каждого, которое влияет на текущий выбор, установи источник, область действия и причину. Проверь, не закончился ли этап, ради которого его ввели. Отличай прямое требование пользователя от предположения агента. Давность записи сама по себе ничего не доказывает. Для спорных дай таблицу: «правило и где записано | какой вариант исключает | основание для пересмотра | оставить, сузить или снять».
-5. Если ошибка повторилась, разбери один пример. Что помешало достичь цели? Где это можно было заметить раньше? Предложи одно изменение, которое поможет в следующий раз.
-6. Сам можно: исправить битую ссылку с известным адресатом, объединить дубли с одинаковым смыслом, убрать из `STATE.md` и планов завершённое, если завершение подтверждено файлами или проверкой. Остальное предложи на согласование.
-7. В конце перечисли изменения и решения, которые остаются за владельцем. Если спорного нет, достаточно одной строки. Отдельный журнал ревизий не заводи.
+1. Read `AGENTS.md`, `CLAUDE.md`, `README.md`, `STATE.md` and the plans in `docs/`, excluding `docs/archive/`.
+2. Check `STATE.md` against open PRs, branches unmerged into `main`, recent commits, milestone status in plans and the actual implementation. Identify unlisted branches with unmerged work.
+3. Compare the shared block in `AGENTS.md` and `docs/prompts/` with the reference on `ddphys/edu` at `main`. Report differences. Never fix them in just one repository. Change the shared block only across all repositories together.
+4. For each constraint or preference affecting a current choice, establish its source, scope and rationale. Check whether the relevant phase has ended. Distinguish explicit user requirements from agent assumptions. Age alone proves nothing. Tabulate disputed cases using `Rule and location | Option excluded | Reason to reconsider | Keep, narrow or remove`.
+5. If an error recurred, examine one example. What prevented success? Where could you have caught it earlier? Propose one change to prevent recurrence.
+6. On your own, you may repair a broken link with a known target, combine duplicates with identical meaning and remove completed work from `STATE.md` and plans when files or checks confirm completion. Submit everything else for approval.
+7. End with a list of changes and outstanding owner decisions. One line suffices if nothing is disputed. Do not create a separate review log.

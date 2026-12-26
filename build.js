@@ -1,18 +1,18 @@
-// Сборка сайта: склеивает src/ и data/calendar-data.json в две самодостаточные страницы:
-//   src/page.html      -> index.html (ученическая)
-//   src/full-page.html -> full.html  (полная, для преподавателя)
-// Запуск: node build.js   (нужен Node.js 16+, больше ничего ставить не надо)
+// Embed src/ and data/calendar-data.json in two standalone pages.
+//   src/page.html      -> index.html (student)
+//   src/full-page.html -> full.html  (teacher)
+// Run node build.js with Node.js 16+ and no extra packages.
 const fs = require('fs');
 const path = require('path');
 
 const dir = __dirname;
 const read = (f) => fs.readFileSync(path.join(dir, 'src', f), 'utf8');
 
-// Данные берём из data/calendar-data.json (источник истины).
-// Проверяем, что это корректный JSON, иначе падаем с понятной ошибкой.
+// Use data/calendar-data.json as the source of truth.
+// Report invalid JSON before building either page.
 const dataText = fs.readFileSync(path.join(dir, 'data', 'calendar-data.json'), 'utf8').trim();
 try { JSON.parse(dataText); } catch (e) {
-  console.error('Ошибка в data/calendar-data.json: ' + e.message);
+  console.error('Invalid data/calendar-data.json: ' + e.message);
   process.exit(1);
 }
 
@@ -28,12 +28,12 @@ function build(template, out) {
     .replace('/*__UIJS__*/', () => read('ui.js'))
     .replace('__DATA__', () => dataText.replace(/</g, '\\u003c'));
 
-  // Всё до <main> (title, meta, шрифты, стили) уходит в <head>, остальное в <body>.
+  // Put the title, metadata, fonts and styles before <main> in <head>, the rest in <body>.
   const cut = page.indexOf('<main');
   const headPart = page.slice(0, cut).trim();
   const body = page.slice(cut);
 
-  // Заголовок страницы и описание берём из шаблона для превью ссылки в мессенджерах.
+  // Use the template title and description for link previews in messaging apps.
   const title = (headPart.match(/<title>([^<]*)<\/title>/) || [])[1] || 'Олимпиады по физике';
   const desc = (headPart.match(/<meta name="description" content="([^"]*)"/) || [])[1] || '';
 
@@ -57,7 +57,7 @@ ${body}
 `;
 
   fs.writeFileSync(path.join(dir, out), html);
-  console.log('Готово: ' + out + ' (' + Math.round(html.length / 1024) + ' КБ)');
+  console.log('Built: ' + out + ' (' + Math.round(html.length / 1024) + ' KB)');
 }
 
 build('page.html', 'index.html');

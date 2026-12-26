@@ -1,10 +1,10 @@
-"""Строит data/calendar-2026-27.csv из data/calendar-data.json (статус событий на сегодня по Уралу)."""
+"""Build data/calendar-2026-27.csv from data/calendar-data.json using today's event status in Ural time."""
 import json, csv, sys
 from pathlib import Path
 ROOT = Path(__file__).resolve().parent.parent
 d = json.load(open(ROOT / 'data' / 'calendar-data.json', encoding='utf-8'))
 import datetime as _dt
-TODAY = _dt.datetime.now(_dt.timezone(_dt.timedelta(hours=5))).strftime('%Y-%m-%d')  # дата по Уралу
+TODAY = _dt.datetime.now(_dt.timezone(_dt.timedelta(hours=5))).strftime('%Y-%m-%d')  # Ural date
 KIND = {'qual': 'отбор', 'reg': 'срок', 'finalReg': 'запись на финал', 'final': 'финал'}
 TR = {'main': 'основная', 'reserve': 'резерв', 'watch': 'наблюдение', 'done': 'завершена', 'nearby': 'ближайшая площадка'}
 VS = {'current': '26/27', 'previous': '25/26', 'general': 'уточнить', 'reserve': 'резерв'}

@@ -1,22 +1,22 @@
-# Состояние проекта
+# Project status
 
-Актуально на 2026-12-22. Сверено с `f03b480` в `main`, включено обновление календаря от 22 декабря.
+As of 2026-12-26. Checked against `82ffb3d` on `main`. Calendar evidence is from the December 22 update.
 
-## Направления
+## Workstreams
 
-| Направление | Статус | Следующий шаг | Подробности |
+| Workstream | Status | Next step | Details |
 | --- | --- | --- | --- |
-| Календарь 2026/27 | в работе | Сверены 23 профиля. Следующие сроки — результаты отборов 25 декабря и закрытие записи «Физтеха» 26 декабря. | [Календарь](data/calendar-data.json) |
-| Площадки финалов | ждёт внешнего | КФУ подтвердил адрес ФМШ в Тюмени. Ждём местные списки МИФИ и МФТИ и уточнение даты «Будущего Сибири» у НГТУ и УрФУ. | [Правила подтверждения](docs/calendar-rules.md) |
+| 2026/27 calendar | In progress | All 23 profiles checked. Follow up on December 25 qualifying results and the December 26 Phystech registration deadline. | [Calendar](data/calendar-data.json) |
+| Finals venues | Waiting on external input | KFU confirmed the FMS address in Tyumen. Await local lists from MEPhI and MIPT and clarification from NSTU and UrFU on the Future of Siberia date. | [Evidence rules](docs/calendar-rules.md) |
 
-## Незавершённое в Git
+## Unfinished work in Git
 
-Нет
+None.
 
-## Ждёт решения владельца
+## Awaiting owner decision
 
-Нет.
+None.
 
-## Следующий шаг
+## Next step
 
-Проверить итоги отборов и открытие записи КФУ 25 декабря. В январе проверить запись на финалы «Шага в будущее» и «Будущего Сибири», следить за публикацией графика ОМО по физике.
+Check the December 25 qualifying results and opening of KFU registration. In January, check finals registration for Step into the Future and Future of Siberia. Watch for the OMO physics schedule.
