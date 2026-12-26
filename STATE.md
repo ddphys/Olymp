@@ -1,6 +1,6 @@
 # Project status
 
-As of 2026-12-26. Checked against `82ffb3d` on `main`. Calendar evidence is from the December 22 update.
+As of 2026-12-27. Checked command aliases against `04a1daf` on `main`. Calendar evidence is from the December 22 update.
 
 ## Workstreams
 

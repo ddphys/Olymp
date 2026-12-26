@@ -68,6 +68,8 @@ These phrases work with any AI assistant. If it does not read instructions autom
 
 ## About this project
 
+Accept the [original Olymp command phrases](https://github.com/ddphys/Olymp/blob/82ffb3de492105f9577aa12c14ecda3a1d60de35/AGENTS.md#L65-L67) as aliases for **Project review**, **Hand off context** and **Accept context**, in that order.
+
 GitHub Pages publishes the [grade 9 RSOS calendar](https://ddphys.github.io/Olymp/) from `main`. Generate `index.html` for students and `full.html` for teachers from `data/calendar-data.json` and `src/`. Never edit the generated pages by hand.
 
 Run these checks in order for code or data changes.
