@@ -1,46 +1,46 @@
 ---
-description: Verify olympiad dates and deadlines against official sites, news, VK and Telegram. Update the site and open a PR.
-argument-hint: "[optional olympiads, e.g. SPbU, Rosatom]"
+description: Сверить даты и сроки олимпиад по официальным сайтам, новостям, ВКонтакте и Telegram. Обновить сайт и открыть PR.
+argument-hint: "[необязательно, например СПбГУ, Росатом]"
 ---
 
-Read `AGENTS.md`, then the [data and source rules](../../docs/calendar-rules.md). Bring deadlines in `data/calendar-data.json` up to date using official sources and open a pull request.
+Прочитайте `AGENTS.md`, затем [правила работы с данными и источниками](../../docs/calendar-rules.md). Обновите сроки в `data/calendar-data.json` по официальным данным и откройте PR.
 
-Requested olympiads — $ARGUMENTS
+Выбранные олимпиады — $ARGUMENTS
 
-If blank, check every entry in `olympiads` except `track: "done"`.
+Без аргументов проверьте все записи `olympiads`, кроме `track: "done"`.
 
-## 1. Prepare
+## 1. Подготовка
 
-Get the current Ural date and time (`Asia/Yekaterinburg`). Create `update-dates-YYYY-MM-DD` from the latest `main`. Work in urgency order, nearest first.
+Определите текущие дату и время на Урале (`Asia/Yekaterinburg`). Создайте ветку `update-dates-YYYY-MM-DD` от свежей `main`. Начните с ближайших сроков.
 
-1. Actions with `due` in the next 30 days and `qual`, `reg` or `finalReg` events in that window.
-2. Anything with `uncertain: true`, `mode: "check"` or `"watch"`, `due: null` or `finalDate: null`.
-3. Everything else.
+1. Действия с `due` в ближайшие 30 дней и события `qual`, `reg` или `finalReg` в этом интервале.
+2. Все записи с `uncertain: true`, `mode: "check"` или `"watch"`, `due: null` либо `finalDate: null`.
+3. Остальные.
 
-## 2. Check each olympiad
+## 2. Проверка каждой олимпиады
 
-Consult sources in order.
+Проверяйте по порядку.
 
-1. Official site — `primary`, `sources` marked `ОФ`, `actions[].url` and `actions[].source`. Check the past month of news and this season's schedule, rules and regulations.
-2. Official VK group and Telegram channel of the organizer or university. Look for links in the official site footer. Public Telegram channels use `https://t.me/s/<channel>`.
-3. The olympiad page and news on olimpiada.ru, only for leads to official evidence.
+1. Официальный сайт — `primary`, помеченные `ОФ` записи `sources`, `actions[].url` и `actions[].source`. Изучите новости за месяц, расписание, правила и регламент текущего сезона.
+2. Официальная группа ВКонтакте и канал Telegram организатора или вуза. Ищите ссылки внизу официального сайта. Для открытых каналов используйте `https://t.me/s/<channel>`.
+3. Страница олимпиады и новости на olimpiada.ru — только для поиска официальных подтверждений.
 
-Check qualifying dates, registration deadlines, closing times, extensions and rescheduling. For each round, check duration in minutes, freedom to choose a start time, attempts, pauses, paper solutions or answer entry, permitted aids (calculator, reference materials) and preparation. Record these in `format` per the [calendar rules](../../docs/calendar-rules.md).
+Сверьте даты отбора, сроки регистрации, точное время закрытия, продления и переносы. Для каждого тура уточните продолжительность в минутах, возможность выбрать время старта, число попыток, паузы, оформление решения на бумаге или ввод ответа, разрешённые средства (калькулятор, справочные материалы) и подготовку. Запишите в `format` по [правилам календаря](../../docs/calendar-rules.md).
 
-Check when finals registration opens and closes, this season's final date and physics finals venues in Yekaterinburg, Tyumen, Chelyabinsk, Perm and Nizhny Tagil. List inaccessible sites under **Could not verify**. Never fill gaps from memory.
+Проверьте начало и окончание регистрации на финал, дату финала этого сезона и площадки по физике в Екатеринбурге, Тюмени, Челябинске, Перми и Нижнем Тагиле. Перечислите недоступные сайты в разделе «Не удалось проверить». Не заполняйте пробелы по памяти.
 
-## 3. Edit data
+## 3. Правки данных
 
-- Change only officially supported facts in `events` (`s`, `e`, `time`, `endTime`, `uncertain`, `note` and qualifying `format` including duration, online or in person, start window, attempts and tips), `actions` (`due`, `time`, `openFrom`, `uncertain`, `note`, `text`), `finalDate`, `final`, `finalQuality`, `venues` and `nearbyVenues`.
-- Add a labeled, dated reference to the olympiad's `sources` for each change.
-- For a confirmed local venue this season, set `state: "current"`. If `localOdds: "unlikely"` was set, remove `localOdds`, `localOddsNote` and `localLast` and highlight this important reversal separately in the report.
-- If a venue is withdrawn or the official list omits our cities, set `state: "reserve"` and report it.
-- When sources conflict, use the cautious option with `uncertain: true` and ask in the report. Never decide silently.
-- If times, duration or conditions change the meaning of student text, update `COPY[key]` in `src/core.js`.
-- Set `registrationsAsOf` to today only after checking all olympiads.
-- Leave the olympiad roster, `track`, selection rules and design unchanged. These require `/season-audit` or a separate teacher decision.
+- Меняйте только официально подтверждённые факты в `events` (`s`, `e`, `time`, `endTime`, `uncertain`, `note`, а также `format` отбора с длительностью, очным или дистанционным форматом, окном старта, попытками и советами), `actions` (`due`, `time`, `openFrom`, `uncertain`, `note`, `text`), `finalDate`, `final`, `finalQuality`, `venues` и `nearbyVenues`.
+- Каждую правку подкрепите в `sources` олимпиады ссылкой с названием и датой.
+- Для подтверждённой местной площадки этого сезона укажите `state: "current"`. Если стояло `localOdds: "unlikely"`, удалите `localOdds`, `localOddsNote` и `localLast`. Отдельно выделите это важное изменение в отчёте.
+- Если площадку отменили или в официальном списке нет наших городов, укажите `state: "reserve"` и сообщите об этом.
+- При противоречии источников выберите осторожный вариант с `uncertain: true`. Задайте вопрос в отчёте. Не принимайте решение молча.
+- Если время, длительность или условия меняют смысл текста для ученика, обновите `COPY[key]` в `src/core.js`.
+- Ставьте сегодняшнюю дату в `registrationsAsOf` только после проверки всех олимпиад.
+- Состав олимпиад, `track`, отбор и дизайн не меняйте. Для этого нужна команда `/season-audit` или отдельное решение преподавателя.
 
-## 4. Build and verify
+## 4. Сборка и проверка
 
 ```bash
 python3 scripts/validate.py
@@ -49,15 +49,15 @@ python3 scripts/make_csv.py
 node tests/smoke.js
 ```
 
-Fix failures. Open `index.html#tYYYYMMDD` with today's date at 390 px. Visually check deadlines on the Urgent and This Week tabs.
+Устраните ошибки. Откройте `index.html#tYYYYMMDD` на сегодняшнюю дату при ширине 390 пикселей. Проверьте отображение сроков на вкладках «Срочно» и «На этой неделе».
 
-## 5. Deliver
+## 5. Результат
 
-Commit, push the branch and open a PR into `main`. Include these sections.
+Сделайте коммит, отправьте ветку и откройте PR в `main`. В описание включите следующие разделы.
 
-- **Changes** — table with `Olympiad | What | Before | After | Source`.
-- **Urgent for the student** — what closes in the next 7 days.
-- **Could not verify** — inaccessible sites and missing information.
-- **Questions for the teacher** — conflicts and disputed venues.
+- **Изменения** — таблица `Olympiad | What | Before | After | Source`.
+- **Срочно для ученика** — что закрывается в ближайшие 7 дней.
+- **Не удалось проверить** — недоступные сайты и недостающие сведения.
+- **Вопросы преподавателю** — противоречия и спорные площадки.
 
-Keep the chat reply short. Give the change count, urgent items this week and the PR link.
+В чате кратко укажите число правок, срочные дела этой недели и ссылку на PR.

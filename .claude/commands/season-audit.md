@@ -1,68 +1,68 @@
 ---
-description: Audit the season from scratch, including the official list, every physics olympiad, six seasons of finals venues and current dates. Update the data and open a PR.
-argument-hint: "[season, e.g. 2027/28, defaulting to the current season]"
+description: Проверить сезон с нуля по официальному перечню, всем олимпиадам по физике, площадкам за шесть сезонов и текущим датам. Обновить данные и открыть PR.
+argument-hint: "[сезон, например 2027/28, по умолчанию текущий]"
 ---
 
-Independently verify the entire calendar. Read `AGENTS.md`, then the [calendar rules](../../docs/calendar-rules.md). Recheck every entry in `data/calendar-data.json` against official sources. Assume nothing is correct.
+Независимо проверьте весь календарь. Прочитайте `AGENTS.md`, затем [правила календаря](../../docs/calendar-rules.md). Заново сверьте каждую запись `data/calendar-data.json` с официальными источниками. Ничего не принимайте на веру.
 
-Season requested — $ARGUMENTS
+Сезон — $ARGUMENTS
 
-If blank, use today's date and the September–August academic year. You may assign one or two olympiads per parallel subagent. Give each the [source rules](../../docs/calendar-rules.md) and the response format in step 2.
+Без аргументов определите сезон по сегодняшней дате. Учебный год идёт с сентября по август. При параллельной работе можно поручить каждому агенту одну или две олимпиады. Передайте [правила проверки источников](../../docs/calendar-rules.md) и формат ответа из пункта 2.
 
-## 1. Establish the official list and season rules
+## 1. Перечень и правила сезона
 
-1. Find the current Ministry of Science and Higher Education order approving the list of school olympiads and their levels. Record its number, date, Ministry of Justice registration and effective date from the official text on publication.pravo.gov.ru, ConsultantPlus or the ministry site.
-2. List **every physics profile** with its official olympiad number and physics level. Identify additions, removals and level changes since last season.
-3. Check for changes to olympiad procedures, especially the final format (currently in person only).
-4. List related profiles such as natural sciences and engineering in `borderline` and explain why each falls outside physics.
+1. Найдите действующий приказ Минобрнауки России об утверждении перечня олимпиад школьников и их уровней. По официальному тексту на publication.pravo.gov.ru, в КонсультантПлюс или на сайте министерства укажите номер, дату, регистрацию в Минюсте и дату вступления в силу.
+2. Перечислите **все профили по физике** с официальным номером олимпиады и уровнем по физике. Отметьте добавления, исключения и изменения уровней с прошлого сезона.
+3. Проверьте изменения порядка проведения, особенно формат финала (сейчас только очный).
+4. В `borderline` перечислите смежные профили, включая естественные и инженерные науки. Для каждого объясните, почему он не относится к физике.
 
-## 2. Report on each physics olympiad
+## 2. Сведения по каждой олимпиаде
 
-Link every fact. Collect the following for each olympiad.
+Подтвердите ссылкой каждый факт.
 
-- **Grade 9 eligibility** for both qualifying rounds and the final under this season's rules or regulations.
-- **Current-season dates** for registration, qualifying rounds, finals registration and the final. Never carry dates over.
-- **Each qualifying round's format** per the [calendar rules](../../docs/calendar-rules.md) (`format`). Check online or in-person participation, minutes, start-time flexibility, attempts, pauses, paper solutions or answer entry, permitted aids and preparation.
-- **This season's physics finals venues**, if published, in Yekaterinburg, Tyumen, Chelyabinsk, Perm and Nizhny Tagil.
-- **Six seasons of in-person physics finals** in those five cities. Give each city and season exactly one code from the table.
+- Допуск девятиклассников к отбору и финалу по правилам или регламенту этого сезона.
+- Даты регистрации, отбора, регистрации на финал и финала именно этого сезона. Не переносите даты из прошлого сезона.
+- Формат каждого отбора по [правилам календаря](../../docs/calendar-rules.md) (`format`). Проверьте очное или дистанционное участие, длительность в минутах, выбор времени старта, попытки, паузы, решения на бумаге или ввод ответов, разрешённые средства и подготовку.
+- Опубликованные площадки финала по физике этого сезона в Екатеринбурге, Тюмени, Челябинске, Перми и Нижнем Тагиле.
+- Очные финалы по физике за шесть сезонов в этих пяти городах. Для каждого города в каждом сезоне укажите ровно один код.
 
-| Code | Evidence |
+| Код | Подтверждение |
 | --- | --- |
-| `Ф` | Physics final held in this city |
-| `ОБЩ` | City on the general list, physics unconfirmed |
-| `НЕТ` | List accessible, city absent |
-| `ДИСТ` | Remote final |
-| `?` | Document not found |
+| `Ф` | В городе прошёл финал по физике |
+| `ОБЩ` | Город в общем списке, физика не подтверждена |
+| `НЕТ` | Список доступен, города нет |
+| `ДИСТ` | Дистанционный финал |
+| `?` | Документ не найден |
 
-Search official archives, past regulations and venue lists, organizer news, the yearly olimpiada.ru event archive and the organizer's VK and Telegram accounts. Use Ucheba.ru and Botay only for leads. Apply the official confirmation rules.
+Изучите официальные архивы, старые регламенты и списки площадок, новости организаторов, ежегодный архив событий olimpiada.ru, официальные страницы организаторов во ВКонтакте и Telegram. Учёба.ру и Ботай используйте только для поиска источников. Соблюдайте правила официального подтверждения.
 
-## 3. Classify
+## 3. Классификация
 
-| Group | Criteria |
+| Группа | Критерий |
 | --- | --- |
-| `main` | Local physics final confirmed this season, held locally before (`previous`), or city officially listed (`general`) |
-| `reserve` | Qualifying round available, local final unconfirmed and evidence insufficient for the six-season rule |
-| `watch` | Qualifying round available, no recent local final, continue monitoring |
-| `nearby` | Neither Yekaterinburg nor Tyumen hosts a final, but Chelyabinsk, Perm or Nizhny Tagil does |
-| `done` | Physics season over |
-| `excluded` | State the reason — grade 9 ineligible, only distant finals, or profile outside physics on the official list |
+| `main` | Местный финал по физике подтверждён в этом сезоне, проходил раньше (`previous`) или город есть в официальном списке (`general`) |
+| `reserve` | Отбор доступен, местный финал не подтверждён, данных для правила шести сезонов недостаточно |
+| `watch` | Отбор доступен, недавних местных финалов нет, наблюдение продолжается |
+| `nearby` | Финала нет ни в Екатеринбурге, ни в Тюмени, но он есть в Челябинске, Перми или Нижнем Тагиле |
+| `done` | Сезон по физике завершён |
+| `excluded` | Укажите причину — девятиклассников не допускают, финалы только далеко или профиль по официальному перечню не относится к физике |
 
-If official sources show no local in-person physics final for six consecutive seasons, set `localOdds: "unlikely"` and add `localOddsNote`. In `localLast` record the last local final season (e.g. `"2019/20"`) or `"never"` for each city in `venues`.
+Если официальные источники за шесть сезонов подряд подтверждают отсутствие местного очного финала по физике, установите `localOdds: "unlikely"` и добавьте `localOddsNote`. Для каждого города в `venues` укажите в `localLast` последний сезон местного финала (например, `"2019/20"`) или `"never"`.
 
-Flag disputed cases under **Questions for the teacher**. Do not decide them yourself.
+Спорные случаи вынесите в «Вопросы преподавателю». Не решайте их самостоятельно.
 
-## 4. Update and check
+## 4. Обновление и проверка
 
-Use a `season-audit-YYYY-MM-DD` branch from the latest `main`. Rewrite `data/calendar-data.json` using its existing schema. Keep the same `key` for unchanged actions. Cite every date and venue in `sources`.
+Создайте ветку `season-audit-YYYY-MM-DD` от свежей `main`. Перепишите `data/calendar-data.json` по действующей схеме. Для неизменившихся действий сохраните `key`. Подтвердите каждую дату и площадку в `sources`.
 
-When the season changes, update all of the following.
+При смене сезона обновите следующие данные.
 
-- Data — `season`, `auditedAt`, `auditNote`, `asOf`, `registrationsAsOf`, `levelSource`.
-- `scripts/validate.py` — `PERECHEN` (number to level) and expected profile count.
-- `src/core.js` — `VLABEL` for the current and previous seasons (26/27 and 25/26) and stale `COPY` entries.
-- `src/page.html` and `src/full-page.html` — 2026/27 season labels, `SEASON_START` and `SEASON_END`.
-- `scripts/make_csv.py` — CSV filename.
-- `tests/smoke.js` — test dates and expected olympiads.
+- В данных — `season`, `auditedAt`, `auditNote`, `asOf`, `registrationsAsOf`, `levelSource`.
+- В `scripts/validate.py` — `PERECHEN` (соответствие номера и уровня) и ожидаемое число профилей.
+- В `src/core.js` — `VLABEL` для текущего и предыдущего сезонов (26/27 и 25/26) и устаревшие записи `COPY`.
+- В `src/page.html` и `src/full-page.html` — обозначения сезона 2026/27, `SEASON_START` и `SEASON_END`.
+- В `scripts/make_csv.py` — имя CSV.
+- В `tests/smoke.js` — тестовые даты и ожидаемые олимпиады.
 
 ```bash
 python3 scripts/validate.py
@@ -71,16 +71,16 @@ python3 scripts/make_csv.py
 node tests/smoke.js
 ```
 
-Visually inspect both pages at 390 px and 1100 px.
+Осмотрите обе страницы при ширине 390 и 1100 пикселей.
 
-## 5. Deliver
+## 5. Результат
 
-Commit and open a PR into `main`. Include all of the following in the description.
+Сделайте коммит и откройте PR в `main`. Включите в описание все разделы.
 
-- **Official list** — order, all physics profiles and levels, changes since last season.
-- **Olympiad summary** — table with `Olympiad | No. | Level | Group (track) | Final | Local venue | Reason`.
-- **Six-season venue matrix** — separate Yekaterinburg, Tyumen and nearby cities using the codes in step 2.
-- **Changes since the previous data version** — before → after → source.
-- **Could not verify** and **Questions for the teacher**.
+- **Официальный перечень** — приказ, все профили по физике и уровни, изменения за сезон.
+- **Сводка олимпиад** — таблица `Olympiad | No. | Level | Group (track) | Final | Local venue | Reason`.
+- **Матрица площадок за шесть сезонов** — раздельно Екатеринбург, Тюмень и ближайшие города с кодами из пункта 2.
+- **Изменения с прошлой версии данных** — было → стало → источник.
+- **Не удалось проверить** и **Вопросы преподавателю**.
 
-Add a separate report file only if the teacher requests one.
+Создавайте отдельный файл отчёта только по просьбе преподавателя.
