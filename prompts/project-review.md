@@ -1,3 +1,3 @@
-# Review documentation and current constraints
+# Ревизия документации и ограничений
 
-Follow the [current instructions](../docs/prompts/project-review.md).
+Следуйте [актуальной инструкции](../docs/prompts/project-review.md).

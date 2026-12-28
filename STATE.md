@@ -1,24 +1,26 @@
 # Состояние проекта
 
-Правила языка проверены 28.12.2026 относительно `main` на `04a1daff`. См. [инструкции](AGENTS.md).
+Инструкции на 28.12.2026 сверены с `d463bfd1`. См. [правила проекта](AGENTS.md). Сведения о содержании ниже сохраняют даты исходных проверок.
 
-As of 2026-12-26. Checked against `82ffb3d` on `main`. Calendar evidence is from the December 22 update.
+На 26.12.2026 состояние сверено с `82ffb3d`. Сведения о календаре относятся к обновлению 22 декабря.
 
-## Workstreams
+<a id="workstreams"></a>
+## Направления
 
-| Workstream | Status | Next step | Details |
-| --- | --- | --- | --- |
-| 2026/27 calendar | In progress | All 23 profiles checked. Follow up on December 25 qualifying results and the December 26 Phystech registration deadline. | [Calendar](data/calendar-data.json) |
-| Finals venues | Waiting on external input | KFU confirmed the FMS address in Tyumen. Await local lists from MEPhI and MIPT and clarification from NSTU and UrFU on the Future of Siberia date. | [Evidence rules](docs/calendar-rules.md) |
+- **Календарь 2026/27** — `in progress`. Проверены все 23 профиля. Уточнить итоги отбора 25 декабря и срок регистрации на «Физтех» 26 декабря. [Календарь](data/calendar-data.json)
+- **Площадки финалов** — `awaiting external input`. КФУ подтвердил адрес ФМС в Тюмени. Нужны местные списки МИФИ и МФТИ, а также уточнение даты «Будущего Сибири» у НГТУ и УрФУ. [Правила проверки](docs/calendar-rules.md)
 
-## Unfinished work in Git
+<a id="unfinished-work-in-git"></a>
+## Незавершённая работа в Git
 
-None.
+[PR № 24](https://github.com/ddphys/Olymp/pull/24) касается прежних команд. Сверить их с русскими командами в `AGENTS.md` до слияния.
 
-## Awaiting owner decision
+<a id="awaiting-owner-decision"></a>
+## Решения владельца
 
-None.
+Нет.
 
-## Next step
+<a id="next-step"></a>
+## Следующий шаг
 
-Check the December 25 qualifying results and opening of KFU registration. In January, check finals registration for Step into the Future and Future of Siberia. Watch for the OMO physics schedule.
+Проверить результаты отбора 25 декабря и открытие регистрации КФУ. В январе проверить регистрацию на финалы «Шаг в будущее» и «Будущее Сибири». Следить за расписанием ОМО по физике.

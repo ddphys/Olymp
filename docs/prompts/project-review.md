@@ -1,11 +1,11 @@
-# Project review
+# Ревизия проекта
 
-Check that the next session's documentation reflects the actual project.
+Сверьте документы с текущим состоянием проекта для следующего сеанса.
 
-1. Read `AGENTS.md`, `CLAUDE.md`, `README.md`, `STATE.md` and the plans in `docs/`, excluding `docs/archive/`.
-2. Check `STATE.md` against open PRs, branches unmerged into `main`, recent commits, milestone status in plans and the actual implementation. Identify unlisted branches with unmerged work.
-3. Compare the shared block in `AGENTS.md` and `docs/prompts/` with the reference on `ddphys/edu` at `main`. Report differences. Never fix them in just one repository. Change the shared block only across all repositories together.
-4. For each constraint or preference affecting a current choice, establish its source, scope and rationale. Check whether the relevant phase has ended. Distinguish explicit user requirements from agent assumptions. Age alone proves nothing. Tabulate disputed cases using `Rule and location | Option excluded | Reason to reconsider | Keep, narrow or remove`.
-5. If an error recurred, examine one example. What prevented success? Where could you have caught it earlier? Propose one change to prevent recurrence.
-6. On your own, you may repair a broken link with a known target, combine duplicates with identical meaning and remove completed work from `STATE.md` and plans when files or checks confirm completion. Submit everything else for approval.
-7. End with a list of changes and outstanding owner decisions. One line suffices if nothing is disputed. Do not create a separate review log.
+1. Прочитайте `AGENTS.md`, `CLAUDE.md`, `README.md`, `STATE.md` и планы в `docs/`, кроме `docs/archive/`.
+2. Сопоставьте `STATE.md` с открытыми PR, невлитыми ветками, последними коммитами, этапами плана и реализацией. Найдите неучтённые ветки с работой, которой ещё нет в `main`.
+3. Сравните общие правила `AGENTS.md` и `docs/prompts/` с образцом в `main` репозитория `ddphys/edu`. Сообщите о расхождениях. Учитывайте язык проекта. Общие правила меняйте одновременно во всех копиях. Не исправляйте расхождения в одном репозитории отдельно.
+4. Для каждого ограничения или предпочтения, влияющего на текущий выбор, укажите источник, область, причину и завершён ли соответствующий этап. Отличайте требования пользователя от предположений агента. Давность сама по себе ничего не доказывает. Сведите спорные правила в таблицу с местом записи, исключённым вариантом, поводом для пересмотра и рекомендацией (оставить, сузить или снять).
+5. На одном примере повторяющейся ошибки разберите, что помешало успеху и где её можно было заметить раньше. Предложите одну меру профилактики.
+6. Самостоятельно можно исправить битую ссылку с известным адресом, объединить равнозначные повторы и убрать из `STATE.md` и планов завершённые задачи, если результат подтверждают файлы или проверки. Остальное предложите владельцу на согласование.
+7. В конце перечислите изменения и вопросы, которые решает владелец. Если спорных пунктов нет, достаточно одной строки. Не ведите отдельный журнал ревизий.

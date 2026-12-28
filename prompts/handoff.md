@@ -1,3 +1,3 @@
-# Hand off work between sessions
+# Передача контекста
 
-Follow the [current instructions](../docs/prompts/handoff.md).
+Следуйте [актуальной инструкции](../docs/prompts/handoff.md).
