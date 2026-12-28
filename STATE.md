@@ -1,4 +1,6 @@
-# Project status
+# Состояние проекта
+
+Правила языка проверены 28.12.2026 относительно `main` на `04a1daff`. См. [инструкции](AGENTS.md).
 
 As of 2026-12-26. Checked against `82ffb3d` on `main`. Calendar evidence is from the December 22 update.
 
